@@ -1,0 +1,126 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 55668147
+- CreatedAt: 2019-04-13 17:31:31
+- Tags: <javascript><html>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Is there a way to include images that are of "mp4" and "webM" format from an api call?
+
+<p>Good morning everyone! </p>
+
+<p>I'm currently accessing an API to display a random image of dogs. Now, it's working; however, the function only shows the images that are ".gif" or ".img" format. If the images are of ".mp4" or "WebM" format, then the feature won't display the image.</p>
+
+<p>I've tried to create an if statement that will allow me to access the ".mp4" and ".WebM" images, should they appear. In theory, it works. I've used .split to access the last part of the file, whether it's ".mp4" or "WebM," however, no changes are being made in comparison to what I initially need for it to do, (which is to display the image, regardless of its file type). The code that I'm posting is as far as I've managed to get in regards to progress. I'm stuck on how to proceed forward with it.</p>
+
+<pre><code>const userAction = async () =&gt; {
+    const response = await fetch('https://random.dog/woof.json');
+    const myJson = await response.json();
+    return myJson.url
+};
+
+
+function button() {
+    document.getElementById('btn').onclick = async function () {
+        const src = await userAction();
+        const img = document.createElement('img');
+        img.src = src;
+        img.width = 500;
+        img.height = 500;
+        img.alt = "doggo";
+        img.id = 'doggo_image';
+        let pieces = src.split(".");
+
+        // Need to figure this part out
+        if (pieces[pieces.length-1] === "mp4" || pieces[pieces.length-1] === "webM") {
+            let video = document.createElement("video");
+            document.body.append(video);
+        } else {
+
+        }
+
+        const current_image = document.getElementById(img.id);
+        if (current_image) {
+            document.body.replaceChild(img, current_image);
+        } else {
+            document.body.appendChild(img);
+        }
+    };
+}
+</code></pre>
+
+<p>I'm expecting for the code to print the image if it's mp4, webM, or img. Right now, it's currently only printing img files from the api.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-04-13 17:33:10) [OTHER] You create the `<video>` element but you do nothing to associate it with the URL.
+- (2019-04-13 17:36:40) [ASKER] How would Id o that? Could you provide me with an example?
+
+[ACCEPTED ANSWER]
+<p>You are not associating the video element with the source of the video.</p>
+
+<p>So before appending the element to the DOM, you need to add the src:</p>
+
+<pre><code>        let video = document.createElement("video");
+        video.src = src;
+        document.body.append(video);
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2019-04-13 21:29:48) [ASKER] Sweet! Thank you so much. It's now displaying mp4 pictures and Webm. Any recommendations on improving this code to display the image? This way, it replaces the file regardless of if it's "img", "webM", or "mp4." 
+
+       `const current_image = document.getElementById(img.id);
+        if (current_image) {
+        document.body.replaceChild(img, current_image);
+        } else {
+            document.
+...(TRUNCATED)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

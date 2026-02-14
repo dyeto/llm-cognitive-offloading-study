@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I've written a recursive function to find the greatest value in a given array. I'm wondering how to"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "I searched the internet for code that solves this with recursion and could not find any code that"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "It returns the correct answer for the arrays I tested with, but can I be sure it always"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "If the array has just one value, that value is returned, which is correct"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2024-02-18 20:28:01) [OTHER] Even if it works for small lists, you\u2019re going to run into the stack limit"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How to prove correctness of code that finds the maximum number in an array recursively?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

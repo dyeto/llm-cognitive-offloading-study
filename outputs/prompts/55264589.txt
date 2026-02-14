@@ -1,0 +1,98 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 55264589
+- CreatedAt: 2019-03-20 15:34:18
+- Tags: <sql><postgresql><sql-like><contains>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I write a contains query in Postgres that spans two tables?
+
+<p>I'm using Postgres 9.5.  I have a table with a <code>label</code> column ...</p>
+
+<pre><code>    Table "public.article"
+             Column             |           Type           |                           Modifiers                            
+--------------------------------+--------------------------+----------------------------------------------------------------
+    ...
+ label                          | text                     | 
+</code></pre>
+
+<p>Then I have another table with specific words ...</p>
+
+<pre><code>mydb=&gt; \d keyword;
+                                 Table "public.keyword"
+ Column |          Type          |                          Modifiers                           
+--------+------------------------+--------------------------------------------------------------
+ id     | integer                | not null default nextval('keyword_id_seq'::regclass)
+ word   | character varying(200) | not null
+</code></pre>
+
+<p>How do I write a query that checks if the <code>article</code>'s <code>label</code> contains (in a case-insensitive way) one of the <code>word</code>s from the <code>keyword</code> table?  I'm open to changing the data types of each if that helps speed things up.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-03-20 15:43:05) [OTHER] please share some sample data, expected output & what you have tried?
+
+[ACCEPTED ANSWER]
+<p>You can use <code>ILIKE</code> for case insensitive pattern matching:</p>
+
+<pre><code>SELECT a.label
+FROM article AS a
+   JOIN keyword AS k
+      ON a.label ILIKE '%' || l.word || '%';
+</code></pre>
+
+<p>If both tables are big, this will be slow, as only a nested loop join can be used. I don't think that can be avoided.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-03-20 15:51:16) [OTHER] target=question
+- (2019-03-20 15:51:16) [OTHER] target=question
+- (2019-03-20 20:34:04) [OTHER] target=question
+
+Now produce the JSON only.

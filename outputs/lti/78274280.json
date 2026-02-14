@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am facing below issue while publishing messages to various topics from one java service"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "com.google.common.util.concurrent.Futures$CallbackListener.run(Futures.java:1074)\\n\\tat"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "exception is com.google.api.gax.rpc.PermissionDeniedException"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "failed.; nested exception is"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

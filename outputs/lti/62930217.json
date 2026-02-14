@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm trying to run a script that requires SciPy to be able to use the stats module. When"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "I read somewhere I needed to install Numpy first so I did it using this pip command here"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I read somewhere I needed to install Numpy first so I did it using this pip command here"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Python: ModuleNotFoundError: No module named 'stats'"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "What can I do next?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

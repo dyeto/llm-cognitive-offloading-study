@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "For example, I have a use case where I'd like to create or update a document, but in"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "Using set to only update a subset of write properties in a Firestore transaction"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "If that's the intended behaviour of SetOption is there another way to achieve this?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,106 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 54862092
+- CreatedAt: 2019-02-25 08:23:47
+- Tags: <java><spring><spring-boot><spring-test><spring-bean>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Spring tests - use real bean to create test bean
+
+<p>I use Spring, and created a test which loads the context using SpringRunner.</p>
+
+<p>I have a bean which looks like this:</p>
+
+<pre><code>@Bean
+public Properties kafkaStreamsProperties(){
+    final Properties props = new Properties();
+    props.put("A", "B");
+    props.put("C", "D");
+
+    return props;
+}
+</code></pre>
+
+<p>I would like to extend it in my testing to also contain a property "E" --> "F".</p>
+
+<p>I can easily do it in an inner @TestConfiguration class as follows:</p>
+
+<pre><code>public class test{
+    public static class MyConfig{
+        @Bean
+        public Properties kafkaStreamsProperties(){
+            final Properties props = new Properties();
+            props.put("A", "B");
+            props.put("C", "D");
+            props.put("E", "F");
+            return props;
+        }
+    }
+}
+</code></pre>
+
+<p>But then when I change the production code, I'll have to "remember" changing the test too. Is there any way I can get the actual bean from the context and "replace" it with mine (using the actual one)?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-02-25 08:35:47) [OTHER] I think you can use @EnableConfigurationProperties so you can reach same properties from test as well as main app.
+- (2019-02-25 12:02:22) [OTHER] If you wanna just change properties you also can override required properties in test by using for example: `@TestPropertySource(properties = {"A=B", "C=D", "E=F"})`
+
+[ACCEPTED ANSWER]
+<p>In Spring Test you have <a href="https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-testing.html" rel="nofollow noreferrer">@MockBean</a> to mock a bean or <code>@SpyBean</code> to Spy a bean:</p>
+<blockquote>
+<p>Spring Boot includes a @MockBean annotation that can be used to define a Mockito mock for a bean inside your ApplicationContext. You can use the annotation to add new beans or replace a single existing bean definition.</p>
+<p>Additionally, you can use @SpyBean to wrap any existing bean with a Mockito spy</p>
+</blockquote>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-06-20 09:12:55) [OTHER] target=answer
+
+Now produce the JSON only.

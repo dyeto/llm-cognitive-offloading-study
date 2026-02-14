@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Needs to reconstruct Win32 `BITMAP` object from raw pixel data."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Tried creating `BITMAP b` and filling fields from pixel buffer."},
+  "MO": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EV": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Responds with concrete test code and constraints in comments."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

@@ -1,0 +1,176 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 76695840
+- CreatedAt: 2023-07-15 21:26:28
+- Tags: <javascript><html><marquee>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+I have a problem with the marquee Effect. Adding a margin when it goes off-screen affects other elements in marquee
+
+<p>I apologize if my question seems silly, but I have been trying hard to solve this problem with an HTML unordered list that includes a marquee element. Using JavaScript, I have set it up to display details when hovering over an <code>&lt;a&gt;</code> tag, but since the marquee is continuously moving, only half of the details appear when part of the text is off-screen. I tried to fix this by using a for loop to detect when the section goes off-screen and add a margin, but it causes issues with the second marquee. Even when it's fully on-screen and I hover over it, it still takes a margin.</p>
+<p>I tried deleting the second marquee tried using for loop</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const details = document.querySelectorAll('.details');
+setInterval(() =&gt; {
+  details.forEach((detail) =&gt; {
+    const detailPosition = detail.getBoundingClientRect();
+
+    if (detailPosition.left &lt;= -50) {
+      detail.style.marginLeft = "30rem";
+    }
+
+  });
+}, 1);</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;div class="marquee"&gt;
+  &lt;ul class="marquee__content"&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;Oblon Firm and Attorneys Recognized by IP STARS from Managing IP&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;FIRM NEWS &lt;/h2&gt;
+          &lt;p&gt;Founder, Norman Oblon, Named an Intellectual Property Trailblazer by The National Law Journal&lt;/p&gt;
+          &lt;button&gt;More+&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;Oblon and Firm's Attorneys Highly Ranked in 2023 IAM Patent 1000&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;ARTICLE &lt;/h2&gt;
+          &lt;p&gt; Show Me the Money – USPTO Fee Proposals Include Fee Provisions to Impact Applicant Behavior &lt;/p&gt;
+          &lt;button&gt;More+&lt;/button&gt;
+
+
+        &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;CAFC Addresses Requirements for Award of Attorneys' Fees&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;ARTICLE &lt;/h2&gt;
+          &lt;p&gt; CAFC Addresses Requirements for Award of Attorneys' Fees &lt;/p&gt;
+          &lt;button&gt;More+&lt;/button&gt;
+        &lt;/div&gt;
+
+
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;!-- Mirrors the content above --&gt;
+  &lt;ul class="marquee__content"&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;Oblon Firm and Attorneys Recognized by IP STARS from Managing IP&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;FIRM NEWS &lt;/h2&gt;
+          &lt;p&gt;Founder, Norman Oblon, Named an Intellectual Property Trailblazer by The National Law Journal&lt;/p&gt;
+          &lt;button&gt;More+&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;Oblon and Firm's Attorneys Highly Ranked in 2023 IAM Patent 1000&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;ARTICLE &lt;/h2&gt;
+          &lt;p&gt; Show Me the Money – USPTO Fee Proposals Include Fee Provisions to Impact Applicant Behavior &lt;/p&gt;
+          &lt;button&gt;More+&lt;/button&gt;
+
+
+        &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div class="link-container"&gt;
+        &lt;a&gt;CAFC Addresses Requirements for Award of Attorneys' Fees&lt;/a&gt;
+        &lt;div class="details"&gt;
+          &lt;h2&gt;ARTICLE &lt;/h2&gt;
+          &lt;p&gt; CAFC Addresses Requirements for Award of Attorneys' Fees &lt;/p&gt;
+          &lt;button&gt;More+&lt;/but
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-07-15 21:28:44) [OTHER] Please don't use [`<marquee>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/marquee)! It is deprecated, and for good reason.
+- (2023-07-15 21:29:41) [OTHER] @DarrylNoakes They're not
+- (2023-07-15 21:30:49) [OTHER] @j08691 Expand, please?
+- (2023-07-15 21:31:55) [OTHER] @DarrylNoakes Do you see a marquee element anywhere in the code?
+- (2023-07-15 21:32:15) [ASKER] I don't use a marquee I made the same effect with CSS
+- (2023-07-15 21:34:11) [OTHER] Can the title please be changed, then? Sorry for the confusion, I was in a rush and didn't read the code; I assumed the title would be accurate.
+- (2023-07-15 21:36:55) [ASKER] @Darryl Noakes i changed it does it look better ?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2023-07-15 22:38:44)
+<p>I solved the problem I don't even know how but it worked for me I added a condition that when the element is fully out of screen reset the margin to 0</p>
+<pre><code>setInterval(() =&gt; {
+  details.forEach((detail) =&gt; {
+    const detailPosition = detail.getBoundingClientRect();
+
+    if (detailPosition.left &lt;= -50) {
+      detail.style.marginLeft = `30rem`
+    }
+    if (detailPosition.left &gt;= 600 ) {
+      detail.style.marginLeft = `0px`;
+    }
+  
+
+  });
+}, 1);
+</code></pre>
+<p>600 is the width of the details div</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-07-15 21:30:21) [OTHER] target=question
+- (2023-07-15 21:36:27) [ASKER] target=question
+- (2023-07-15 22:39:15) [ASKER] target=answer
+
+Now produce the JSON only.

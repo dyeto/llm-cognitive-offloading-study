@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have 3 $_GET parameters in the url which I use for filtering json files"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "$customOrders = glob($_SERVER['DOCUMENT_ROOT'].'/data/custombuild/json/*.json'); // array of all custom build json data"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "How can I do this efficiently? Filtering by date works fine in code above, but it looks like"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "How can I do this efficiently? Filtering by date works fine in code above, but it looks like"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How can I do this efficiently? Filtering by date works fine in code above, but it looks like"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

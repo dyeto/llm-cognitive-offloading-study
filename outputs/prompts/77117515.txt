@@ -1,0 +1,111 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 77117515
+- CreatedAt: 2023-09-16 11:14:43
+- Tags: <c++><templates><enable-if>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How does std::enable_if work when toggling functions?
+
+<p>I read about <code>std::enable_if</code> at <a href="https://en.cppreference.com/w/cpp/types/enable_if" rel="nofollow noreferrer">cppreference</a>.</p>
+<p>It describes right and wrong way of using it.</p>
+<pre><code>/* 1st Example : WRONG */
+ 
+struct T
+{
+    enum { int_t, float_t } type;
+ 
+    template&lt;typename Integer,
+             typename = std::enable_if_t&lt;std::is_integral&lt;Integer&gt;::value&gt;&gt;
+    T(Integer) : type(int_t) {}
+ 
+    template&lt;typename Floating,
+             typename = std::enable_if_t&lt;std::is_floating_point&lt;Floating&gt;::value&gt;&gt;
+    T(Floating) : type(float_t) {} // error: treated as redefinition
+};
+ 
+/* 2nd Example : RIGHT */
+ 
+struct T
+{
+    enum { int_t, float_t } type;
+ 
+    template&lt;typename Integer,
+             std::enable_if_t&lt;std::is_integral&lt;Integer&gt;::value, bool&gt; = true&gt;
+    T(Integer) : type(int_t) {}
+ 
+    template&lt;typename Floating,
+             std::enable_if_t&lt;std::is_floating_point&lt;Floating&gt;::value, bool&gt; = true&gt;
+    T(Floating) : type(float_t) {} // OK
+};
+</code></pre>
+<p>But I couldn't understand why the second example works.</p>
+<p>In the first example even if default argument of template is different, it is not treated as different template function. So compiler generates error of re-definition of function. This is my understaing.</p>
+<p>But the second example also looks similar case as the first example to me.
+How does the second example works?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-09-16 11:32:15) [OTHER] Second snippet must use `std::enable_if`. If you notice the typo in your question, we can proceed.
+- (2023-09-16 12:49:25) [OTHER] In the second example the template parameters are not considered equivalent because `std::enable_if_t<std::is_integral<Integer>::value, bool>` and `std::enable_if_t<std::is_floating_point<Floating>::value, bool>` are not equivalent. So you have definitions for two distinct function templates and no error. Types/kinds of template parameters are part of the function template signature, but default t
+...(TRUNCATED)
+- (2023-09-16 14:30:29) [ASKER] @user17732522 I think that both ```std::enable_if<std::is_integral<Integer>::value, bool>``` and ```std::enable_if<std::is_floating_point<Floating>::value, bool>``` result in ```bool``` type after the compiler process ```std::enable_if```.  So I consider these two types are same. Am I wrong?
+- (2023-09-16 14:39:13) [OTHER] @myoldgrandpa No, after substitution one of them is ill-formed and doesn't result in anything. However, that's irrelevant. The compiler has to decide whether _the templates themselves_ are equivalent. That can't possibly depend on the particular type used for `Integer`/`Floating`, so the rule is that the template parameter, if dependent, is equivalent only if, except for the naming of entities suc
+...(TRUNCATED)
+- (2023-09-16 14:47:10) [OTHER] The precise (but quite technical) rules are in https://eel.is/c++draft/temp.over.link, specifically starting with https://eel.is/c++draft/temp.over.link#6.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-09-16 11:17:29) [OTHER] target=question
+- (2023-09-16 11:17:29) [OTHER] target=question
+- (2023-09-16 11:54:00) [ASKER] target=question
+
+Now produce the JSON only.

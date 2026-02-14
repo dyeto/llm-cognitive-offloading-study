@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Problem comes from the fact that IEEE 754 comparisons involving NaN(s) are weird and do not provide total"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "// Now spaceship defaulting works"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2019-12-22 15:29:30) [ASKER] @Deduplicator fixed my link(sorry for it being broken) there it says how fp NaNs are"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

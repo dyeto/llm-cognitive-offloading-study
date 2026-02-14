@@ -1,0 +1,112 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 60400306
+- CreatedAt: 2020-02-25 17:34:14
+- Tags: <java><android><permissions><android-permissions><android-api-levels>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Can't access external storage in API-29
+
+<p>The following code works well in the lower API-29. But when using API-29, it gives access denied to external storage error.</p>
+<pre><code>public void persistFile(byte[] bytes, String path, String fileName) throws IOException {
+    OutputStream fOut = null;
+    File picDirectory = new File(path);
+    File file = new File(path, fileName); 
+    fOut = new FileOutputStream(file);
+    fOut.write(bytes); 
+    fOut.flush();  
+    fOut.close();  
+}
+</code></pre>
+<p>AndroidManifest.xml</p>
+<pre><code>&lt;manifest&gt;
+   &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot;/&gt;
+&lt;/manifest&gt;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2020-02-25 18:12:33)
+<p>On Android 10 file paths outside of your App's private directories are worthless by default, you can temporarily enable requestLegacyExternalStorage until Android 11 (which is now out in preview)</p>
+
+<p>See <a href="https://developer.android.com/training/data-storage" rel="nofollow noreferrer">https://developer.android.com/training/data-storage</a></p>
+
+<p>Going forward it is probably best just to use Media Store or Storage Access Framework</p>
+
+<p><a href="https://developer.android.com/training/data-storage/shared" rel="nofollow noreferrer">https://developer.android.com/training/data-storage/shared</a> </p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2020-02-25 17:34:14)
+<p>Add <code>android:requestLegacyExternalStorage=&quot;true&quot;</code> in manifest application tag.</p>
+<pre><code>&lt;manifest ... &gt;
+  &lt;!-- This attribute is &quot;false&quot; by default on apps targeting
+       Android 10 or higher. --&gt;
+  &lt;application android:requestLegacyExternalStorage=&quot;true&quot; ... &gt;
+    ...
+  &lt;/application&gt;
+&lt;/manifest&gt;
+</code></pre>
+
+[Other Answer 2 Comments]
+  - (2020-02-26 15:45:46) [OTHER] Sorry, I misspoke: this should not work on Android 11 once your `targetSdkVersion` rises to `30` or higher (or `"R"` in the current developer preview). See https://developer.android.com/preview/privacy/storage#scoped-storage
+  - (2020-02-26 15:49:48) [ASKER] Thank you. I see it. :(
+
+[EDIT EVENTS] (limited)
+- (2020-02-25 17:40:24) [ASKER] target=question
+- (2020-02-25 18:05:15) [ASKER] target=question
+- (2022-02-27 08:18:48) [OTHER] target=question
+- (2022-02-27 08:18:48) [OTHER] target=question
+- (2022-02-27 17:22:59) [OTHER] target=answer
+
+Now produce the JSON only.

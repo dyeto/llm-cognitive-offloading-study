@@ -1,0 +1,142 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 66821858
+- CreatedAt: 2021-03-26 17:41:06
+- Tags: <python><pandas><isnull>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Pandas DataFrame Isnull Multiple Columns at Once
+
+<p>Given the following:</p>
+<pre><code>import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({'a':[np.nan,1,2],'b':[np.nan,np.nan,4]})
+
+     a    b
+0  NaN  NaN
+1  1.0  NaN
+2  2.0  4.0
+</code></pre>
+<p>How do I return rows where both columns 'a' and 'b' are null without having to use <code>pd.isnull</code> for each column?</p>
+<p>Desired result:</p>
+<pre><code>     a    b
+0  NaN  NaN
+</code></pre>
+<p>I know this works (but it's not how I want to do it):</p>
+<pre><code>df.loc[(pd.isnull(df['a']) &amp; (pd.isnull(df['b'])]
+</code></pre>
+<p>I tried this:</p>
+<pre><code>df.loc[pd.isnull(df[['a', 'b']])]
+</code></pre>
+<p>...but got the following error:</p>
+<pre><code>ValueError: Cannot index with multidimensional key
+</code></pre>
+<p>Thanks in advance!</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You are close:</p>
+<pre><code>df[~pd.isnull(df[['a', 'b']]).all(1)]
+</code></pre>
+<p>Or</p>
+<pre><code>df[df[['a','b']].isna().all(1)]
+</code></pre>
+<p>How about:</p>
+<pre><code>df.dropna(subset=['a','b'], how='all')
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2021-03-26 17:45:52) [OTHER] @DanceParty2 was just about to update. Done!
+- (2021-03-26 17:46:59) [ASKER] Perfect! Thanks so much. Also, what does .all(1) do?
+- (2021-03-26 17:47:57) [OTHER] that's shorthand for `all(axis=1)`, i.e. checking row-wise, default is `axis=0`, checking column-wise.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=4, created_at=2021-03-26 17:49:12)
+<p>With your shown samples, please try following. Using <code>isnull</code> function here.</p>
+<pre><code>mask1 = df['a'].isnull()
+mask2 = df['b'].isnull()
+df[mask1 &amp; mask2]
+</code></pre>
+<hr />
+<hr />
+<p>Above answer is with creating 2 variables for better understanding. In case you want to use conditions inside df itself and don't want to create condition variables(<code>mask1</code> and <code>mask2</code> in this case) then try following.</p>
+<pre><code>df[df['a'].isnull() &amp; df['b'].isnull()]
+</code></pre>
+<p>Output will be as follows.</p>
+<pre><code>    a   b
+0   NaN NaN
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=2, created_at=2021-03-26 17:45:49)
+<p>You can use <code>dropna()</code> with parameter as <code>how=all</code></p>
+<pre><code>df.dropna(how='all')
+</code></pre>
+<p>Output:</p>
+<pre><code>   a    b
+1  1.0  NaN
+2  2.0  4.0
+</code></pre>
+<p>Since the question was updated, you can then create masking either using <code>df.isnull()</code> or using <code>df.isna()</code> and filter accordingly.</p>
+<pre><code>df[df.isna().all(axis=1)]
+   a   b
+0 NaN NaN
+</code></pre>
+
+[Other Answer 2 Comments]
+  - (2021-03-26 18:01:01) [OTHER] The question was updated.. I'll update the answer accordingly
+
+[EDIT EVENTS] (limited)
+- (2021-03-26 17:45:01) [OTHER] target=answer
+- (2021-03-26 17:53:40) [ASKER] target=question
+- (2021-03-26 17:55:08) [OTHER] target=answer
+- (2021-03-26 18:06:01) [OTHER] target=answer
+
+Now produce the JSON only.

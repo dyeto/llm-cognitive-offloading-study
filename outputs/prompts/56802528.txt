@@ -1,0 +1,149 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 56802528
+- CreatedAt: 2019-06-28 07:17:52
+- Tags: <c#><.net><reflection>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Get property names from class method
+
+<p>Is there a way to get the names of the properties inside the GetPKs method? maybe using reflection? </p>
+
+<p>so in the example below I need to somehow get an object[] that returns "Id", "Id2". Id3 will be ignored. I don't need the values but the Id names</p>
+
+<pre><code>public class MyClass
+{ 
+     public int Id; 
+     public int Id2;
+     public int Id3;
+     public object[] GetPKs() =&gt; new object[] { Id, Id2 };
+ }
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-06-28 07:20:59) [OTHER] could you please post more context code. Where is `Id` and `Id2` declared?
+- (2019-06-28 07:35:23) [OTHER] You would have to decompile the code. Not trivial, why do you need to know the names of the *things* that provided the values for that array?
+- (2019-06-28 07:44:26) [ASKER] yes I need the name of the variables: Id and Id2 in this case
+- (2019-06-28 08:06:54) [OTHER] That sounds a little bit like an X/Y problem. How and why do those values end up in this array, and why do you need the names? What is your aim to achieve
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-06-28 13:27:35)
+<p>The problem is, that your <code>Id</code>,<code>Id2</code> and <code>Id3</code> are just integer values, so if <code>Id2==Id3</code> you don't know what you have to print out, <code>Id2</code> or <code>Id3</code>
+If we <strong>assume</strong>, that all your properties are different, you could go this way:</p>
+
+<pre><code>public class MyClass
+{ 
+     public int Id; 
+     public int Id2;
+     public int Id3;
+     public object[] GetPKs() =&gt; new object[] { Id, Id2 };
+     public IEnumerable&lt;string&gt; GetPNames() 
+     {
+        var allProperties = GetType().GetProperties().Select(x=&gt;new {x.Name, Value = x.GetValue(this)});
+        var allFields = GetType().GetFields().Select(x=&gt;new {x.Name, Value = x.GetValue(this)});
+        var dict = allProperties.Concat(allFields).ToDictionary(x=&gt;x.Value, x=&gt;x.Name);
+        foreach(var value in GetPKs())
+        {
+            yield return dict[value];
+        }
+     }
+}
+</code></pre>
+
+<p>That codes iterates over fields and over properties. If you have only fields, you could simplify it:</p>
+
+<pre><code>public class MyClass
+{ 
+     public int Id; 
+     public int Id2;
+     public int Id3;
+     public object[] GetPKs() =&gt; new object[] { Id, Id2 };
+     public IEnumerable&lt;string&gt; GetPNames() 
+     {          
+        var allFields = GetType().GetFields()
+                                 .Select(x=&gt;new {x.Name, Value = x.GetValue(this)});
+        var dict = allFields.ToDictionary(x=&gt;x.Value, x=&gt;x.Name);
+        foreach(var value in GetPKs())
+        {
+            yield return dict[value];
+        }
+     }
+}
+</code></pre>
+
+<p>Perhaps better way would be to store not objects, but expressions, pointing to your fields. In that case, you could extract field names from expression, doesn't matter what values they have.</p>
+
+<pre><code>public class MyClass
+{ 
+     public int Id; 
+     public int Id2;
+     public int Id3;
+     public Expression&lt;Func&lt;MyClass,object&gt;&gt;[] GetPKs() 
+                       =&gt; new Expression&lt;Func&lt;MyClass,object&gt;&gt;[] { x=&gt;Id, x=&gt;Id2 };
+     public IEnumerable&lt;string&gt; GetPNames()
+     {
+        return GetPKs().Select(expr =&gt;
+              ((MemberExpression)((UnaryExpression)expr.Body).Operand).Member.Name);
+     }
+}
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-06-28 07:19:37) [OTHER] target=question
+- (2019-06-28 07:40:18) [ASKER] target=question
+- (2019-06-28 07:46:35) [ASKER] target=question
+- (2019-06-28 13:38:01) [OTHER] target=answer
+- (2019-06-28 14:05:17) [OTHER] target=question
+- (2019-06-28 14:05:59) [OTHER] target=answer
+
+Now produce the JSON only.

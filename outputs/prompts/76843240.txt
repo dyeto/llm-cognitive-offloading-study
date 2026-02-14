@@ -1,0 +1,210 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 76843240
+- CreatedAt: 2023-08-05 19:32:33
+- Tags: <reactjs>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+The value of the prop I send does not change. if it's successfully logged in, prop must be true in navbar.I'm getting 200 ok from the backend
+
+<p>I set isLoggedIn to in this code .</p>
+<p>Login.js</p>
+<p><code>`</code></p>
+<pre><code>import axios from 'axios'
+import React, { useState } from 'react'
+import {  NavLink,useNavigate } from 'react-router-dom'
+export default function LoginPage() {
+  const [username,setUsername]=useState(&quot;&quot;)
+  const [password,setPassword]=useState(&quot;&quot;)
+  const [isLoggedIn, setIsLogged] = useState(false)
+ 
+  const navigate = useNavigate();
+  function checkInformations(){
+    axios.post(&quot;/api/auth/login&quot;,{
+      username :username,
+      password:password
+    })
+    .then(response=&gt;{
+      if(response.status===200){
+        setIsLogged(true)
+        console.log(&quot;Success&quot;)
+        navigate(&quot;/&quot;)
+      }
+      
+    })
+    .catch(error=&gt;{
+      console.error(&quot;Request error: &quot;,error)
+      setWarning(true)
+    });
+
+  }
+
+  function handleLoginClick(e){
+    e.preventDefault();
+    checkInformations()
+    
+  }
+
+
+  return (
+    &lt;div className=&quot;grid min-h-screen place-items-center  font-body &quot;&gt;
+           
+            ...
+                    &lt;button onClick={handleLoginClick}   type=&quot;submit&quot; &gt;
+                        Login
+                    &lt;/button&gt;
+
+            ...           
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+  )
+}
+</code></pre>
+<p><code>`</code></p>
+<p>App.js</p>
+<p>I set it to false at first and then in login.js I set it to true if the login is successful.Here I am transferring data between components.</p>
+<pre><code>export default function App() {
+  const [isLoggedIn, setIsLogged] = useState(false);
+
+  return (
+    &lt;div &gt;
+      &lt;Navbar isLoggedIn={isLoggedIn} /&gt; 
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/login&quot; element={&lt;LoginPage setIsLogged={setIsLogged} /&gt;} /&gt; 
+      &lt;/Routes&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>export default function Navbar(props) {   const isLoggedIn = props.isLoggedIn;</p>
+<p>and this is how I finally get the props. but prop of isLoggedIn cannot be true</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>It seems you have correctly initialized the isLoggedIn useState on the top-level(App.js) and also passed it to the Login.js</p>
+<p>However, the issue is that instead of using the setIsLogged you are passing from App.js you are reinitializing it on Login.js</p>
+<p>So basically on your code, you are updating the incorrect useState inside the Login.js</p>
+<p>The fixed code should look like this:</p>
+<p>App.js (No change needed)</p>
+<pre><code>export default function App() {
+  const [isLoggedIn, setIsLogged] = useState(false);
+
+  return (
+    &lt;div &gt;
+      &lt;Navbar isLoggedIn={isLoggedIn} /&gt; 
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/login&quot; element={&lt;LoginPage setIsLogged={setIsLogged} /&gt;} /&gt; 
+      &lt;/Routes&gt;
+    &lt;/div&gt;
+  );
+}
+
+</code></pre>
+<p>Login.js</p>
+<pre><code>import axios from 'axios'
+import React, { useState } from 'react'
+import {  NavLink,useNavigate } from 'react-router-dom'
+export default function LoginPage(props) {
+  const [username,setUsername]=useState(&quot;&quot;)
+  const [password,setPassword]=useState(&quot;&quot;)
+ 
+  const navigate = useNavigate();
+  function checkInformations(){
+    axios.post(&quot;/api/auth/login&quot;,{
+      username :username,
+      password:password
+    })
+    .then(response=&gt;{
+      if(response.status===200){
+        props.setIsLogged(true)
+        console.log(&quot;Success&quot;)
+        navigate(&quot;/&quot;)
+      }
+      
+    })
+    .catch(error=&gt;{
+      console.error(&quot;Request error: &quot;,error)
+      setWarning(true)
+    });
+
+  }
+
+  function handleLoginClick(e){
+    e.preventDefault();
+    checkInformations()
+    
+  }
+
+
+  return (
+    &lt;div className=&quot;grid min-h-screen place-items-center  font-body &quot;&gt;
+           
+            ...
+                    &lt;button onClick={handleLoginClick}   type=&quot;submit&quot; &gt;
+                        Login
+                    &lt;/button&gt;
+
+            ...           
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+  )
+}
+
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

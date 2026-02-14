@@ -1,0 +1,83 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 54860412
+- CreatedAt: 2019-02-25 06:11:55
+- Tags: <java><eclipse>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+A Java Runtime Environment (JRE) or Java Development Kit (JDK) must be available in order to run Eclipse Installer
+
+<p>I am facing an error when I install eclipse oxygen in Ubuntu 18.04</p>
+
+<p>I have already installed JRE and JDK, still getting this error.</p>
+
+<p>When I run this command <code>sudo apt-get install openjdk-7-jre</code> in terminal </p>
+
+<p>and then this command <code>~/Downloads/eclipse-inst-linux64/eclipse-installer/eclipse-inst</code> but still giving the same error.</p>
+
+<p>How should I fix this error?</p>
+
+<p><strong>A Java Runtime Environment (JRE) or Java Development Kit (JDK) must be available in order to run Eclipse Installer. No Java virtual machine was found after searching the following locations: /absolute/path/to/jre6/bin</strong></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-02-25 06:14:13) [OTHER] Possible duplicate of [problem running eclipse on ubuntu?](https://stackoverflow.com/questions/5771227/problem-running-eclipse-on-ubuntu)
+- (2019-02-25 06:18:37) [ASKER] I run this line `sudo apt-get install openjdk-7-jre` but still showing the error
+- (2019-02-25 06:19:56) [OTHER] I think you should check the [other answers](https://stackoverflow.com/a/13320939/9218757), [this one](https://stackoverflow.com/a/5771248/9218757) as well. Install jdk only seem not enough?
+- (2019-02-25 06:34:18) [ASKER] @DangNguyen.. thank you for providing a links
+- (2019-02-25 07:12:16) [OTHER] Java 8 or higher is required to run the Eclipse Installer or a (directly downloaded) IDE package.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-02-25 06:20:17) [ASKER] target=question
+- (2019-02-25 06:26:08) [OTHER] target=question
+
+Now produce the JSON only.

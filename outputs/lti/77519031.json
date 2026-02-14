@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm using NestJS 10 and TypeORM 0.3.17. I have created this zip code entity"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "In TypeORM, how do I query a property of a property in my where clause?"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "but this fails with the compilaton error"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "In TypeORM, how do I query a property of a property in my where clause?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

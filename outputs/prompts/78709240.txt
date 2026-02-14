@@ -1,0 +1,176 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78709240
+- CreatedAt: 2024-07-04 23:58:39
+- Tags: <javascript><reactjs><next.js13><tiptap>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to Use TipTap <EditorProvider /> with <EditorContent />?
+
+<h2>Background</h2>
+<p>I'm using React, Next.js, and TipTap as part of a project. I have been using TipTap with <code>useEditor</code> initially, but to allow more flexibility and prevent the need to pass the editor to every child component in the editor, I have been refactoring to use <code>&lt;EditorProvider /&gt;</code> instead.</p>
+<h2>Issue Summary</h2>
+<p>When using <code>&lt;EditorProvider&gt;</code>, the code seems to ignore <code>&lt;EditorContent&gt;</code> and place content at the top of the <code>&lt;EditorProvider /&gt;</code> children.</p>
+<h2>Example Code:</h2>
+<p>I have separated the Editor into its own reusable component <code>&lt;BlockEditor&gt;</code> that can be nested inside a <code>&lt;EditorProvider /&gt;</code></p>
+<p><strong>BlockEditor.js</strong></p>
+<pre><code>const BlockEditor = () =&gt; {
+    const { editor } = useCurrentEditor();
+
+    return (
+        &lt;&gt;
+            &lt;FloatingMenu editor={null}&gt;
+                &lt;BlockMenu /&gt;
+            &lt;/FloatingMenu&gt;
+            &lt;BubbleMenu editor={null} className=&quot;flex space-x-2&quot;&gt;
+                &lt;TextMenu /&gt;
+                &lt;ImageMenu /&gt;
+                &lt;GalleryMenu /&gt;
+            &lt;/BubbleMenu&gt;
+            &lt;EditorContent editor={editor} /&gt;
+        &lt;/&gt;
+    );
+};
+</code></pre>
+<p>Then I use the<code>&lt;BlockEditor&gt;</code> inside a page or other client component, where I want to control the layout so that other components on the page can access the editor via <code>const { editor } = useCurrentEditor();</code></p>
+<p><strong>ExampleEditor.js</strong></p>
+<pre><code>export default function ExampleEditor() {
+
+    // define your extension array
+    const extensions = [
+        StarterKit
+    ];
+
+    const content = `
+        &lt;h1&gt;
+            This is a test,
+        &lt;/h1&gt;
+    `;
+
+return (
+    &lt;EditorProvider
+        extensions={extensions}
+        content={content}
+    &gt;
+        &lt;div className=&quot;w-full flex-1 flex overflow-hidden&quot;&gt;
+            {/* Editor */}
+            &lt;div className=&quot;h-full flex flex-col min-h-200 flex-grow overflow-hidden&quot;&gt;
+                &lt;div className=&quot;w-full p-4 overflow-hidden h-full&quot;&gt;
+                    &lt;BlockEditor /&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Settings aside */}
+
+            &lt;div className=&quot;h-full w-[350px] border-l border-neutral-200 bg-gray-50&quot;&gt;
+                &lt;TextInspector /&gt;
+                &lt;ImageInspector /&gt;
+                &lt;GalleryInspector /&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/EditorProvider&gt;
+);
+</code></pre>
+<p>}</p>
+<p>In this example <code>&lt;TextInspector /&gt;</code>, <code>&lt;ImageInspector /&gt;</code>, <code>&lt;GalleryInspector /&gt;</code> are all using <code>useCurrentEditor();</code> to get access to the editor and provide some edit utility to the active element.</p>
+<h2>The Problem Details</h2>
+<p>The issue is that the EditorProvider seems to render the content at the top of its children and not where the BlockEditor.js <code>&lt;EditorContent&gt;</code> is. This wasn't an issue when using <code>useEditor</code>, but it seems to be now.</p>
+<p>There isn't much documentation on <code>&lt;EditorProvider&gt;</code>, so I'm not sure if it supports <code>&lt;EditorContent&gt;</code> or not, and how I should be using it correctly. If there are any examples of how I should be using and nesting <code>&lt; EditorProvider&gt;</code> and <code>&lt;EditorContent&gt;</code>, it would be a big help.</p>
+<p><strong>Note:</strong> The other odd thing I've noticed is that occasionally, when running the Next.js app in dev mode and updating the code, it renders correctly for a second, before reverting back to placing the content at the top of the Provider children. I thought this might indicate some server-side rendering issu
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2024-10-22 14:23:04) [OTHER] I am also running into issues while working with EditorProvider. I couldn't find any documentation on their official pages. Can you please share any documentation you found? thanks in advance
+- (2024-12-04 07:15:10) [OTHER] Same issue, I don't understand the naming "provider", because you can't actually wrap anything. Maybe there's another way to provide your own context and put the editor instance inside it?
+
+Also I am concerned about too many re-renderings in React (see https://tiptap.dev/docs/guides/performance)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2024-10-22 14:32:13)
+<p>Diving into the code in <code>node_modules</code> for <code>EditorProvider</code>, this is how it is defined:</p>
+<pre><code>export function EditorProvider({
+  children, slotAfter, slotBefore, editorContainerProps = {}, ...editorOptions
+}: EditorProviderProps) {
+  const editor = useEditor(editorOptions)
+
+  if (!editor) {
+    return null
+  }
+
+  return (
+    &lt;EditorContext.Provider value={{ editor }}&gt;
+      {slotBefore}
+      &lt;EditorConsumer&gt;
+        {({ editor: currentEditor }) =&gt; (
+          &lt;EditorContent editor={currentEditor} {...editorContainerProps} /&gt;
+        )}
+      &lt;/EditorConsumer&gt;
+      {children}
+      {slotAfter}
+    &lt;/EditorContext.Provider&gt;
+  )
+}
+</code></pre>
+<p>You can use <code>editorContainerProps</code> to set the <code>EditorContent</code> related props. You do not need to use <code>EditorContent</code> separately.</p>
+<pre><code>&lt;EditorProvider
+  extensions={extensions}
+  content={content}
+  editorContainerProps={/* any EditorContent prop you want to set */}
+&gt;
+  {/* Editor code */}
+&lt;/EditorProvider&gt;```
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

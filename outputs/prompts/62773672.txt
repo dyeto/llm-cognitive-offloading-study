@@ -1,0 +1,109 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 62773672
+- CreatedAt: 2020-07-07 10:54:35
+- Tags: <php><laravel><controller><package><laravel-7>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Laravel 7 package controllers parent class
+
+<p>I have developed a package containing package controllers. Everything is loading and working fine, but currently the package controller looks like this:</p>
+<pre><code>&lt;?php
+
+namespace MyPackage\App\Http\Controllers;
+
+use App\Http\Controllers\Controller; // Stock Laravel controller class
+
+use Illuminate\Http\Request;
+use Voice\CustomFields\App\Form;
+
+class FormController extends Controller
+{
+    ...
+}
+</code></pre>
+<p>I want the class to extend Laravel <code>Controller</code> class, however inside my package this class of course doesn't exist as it is a part of a standard Laravel app.</p>
+<p>I ended up including <code>use App\Http\Controllers\Controller;</code>, but I don't see it as a good practice since I'm referencing something that doesn't exist up to the point I include my package in the app.</p>
+<p>How can I do this the right way? I can replicate the class within my package, but this would be duplicating logic + additional problems if tomorrow a new Laravel version is released with a modified <code>Controller</code> class.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-07-07 11:03:59) [OTHER] Do you have custom logic in your `App\Http\Controllers\Controller`?
+- (2020-07-07 11:46:20) [ASKER] No custom logic there
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-07-07 11:15:24)
+<p>Just look in source code of <code>App\Http\Controllers\Controller</code></p>
+<pre class="lang-php prettyprint-override"><code>use Illuminate\Foundation\Bus\DispatchesJobs;
+use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
+class Controller extends BaseController
+{
+    use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+}
+</code></pre>
+<p>You can extend <code>BaseController</code> in your package controllers. If Laravel team change something, it will be written in migration instructions.</p>
+<p>If you need some specyfic logic in your package <code>BaseController</code> and the same logic in app <code>BaseController</code>, consider using <code>trait</code> or <code>ServiceProvider</code>.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2020-07-07 11:14:57)
+<p>Your controller doesn't necessarily need to extend the default &quot;base controller&quot;. Usually packages either extend the <a href="https://github.com/laravel/framework/blob/7.x/src/Illuminate/Routing/Controller.php" rel="nofollow noreferrer"><code>Illuminate\Routing\Controller</code></a> directly or have their own base controller to extend all the other controllers with.</p>
+<p>If you are using the stock base controller without any custom code added, there won't be any duplicate lines if you choose to copy it to your package as it only consists of three optional traits providing helper functions wrapping more complicated code.</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

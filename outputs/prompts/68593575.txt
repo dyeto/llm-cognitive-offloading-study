@@ -1,0 +1,183 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 68593575
+- CreatedAt: 2021-07-30 15:33:22
+- Tags: <java><spring-boot><spring-test><mockmvc><junit-jupiter>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Injecting a bean into the context of a WebMvc test: @AutoConfigureMockMvc cannot be used in combination with the @Component annotation @Configuration
+
+<p>For my Java Spring test, I have decided to fake the system clock in order to make testing easier</p>
+<p>I have a test bean which inherits a common base class</p>
+<pre><code>@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+@AutoConfigureMockMvc(print = MockMvcPrint.LOG_DEBUG)
+@TestExecutionListeners(mergeMode = TestExecutionListeners.MergeMode.MERGE_WITH_DEFAULTS,
+        value = {FlywayTestExecutionListener.class}
+)
+@FlywayTest
+@Getter(AccessLevel.PROTECTED)
+public abstract class AbstractMockMvcTest {}
+
+
+@Configuration
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+@WithMockUser(username = &quot;junit&quot;, authorities = {}, roles = {})
+class RolesControllerTest extends AbstractMockMvcTest {
+
+    private final Instant fixedInstant = Instant.from(OffsetDateTime.of(2021, 6, 2, 15, 54, 0, 0, ZoneOffset.ofHours(2)));
+
+    @Bean
+    Clock fakeClock() {
+        return Clock.fixed(fixedInstant, ZoneId.ofOffset(&quot;UTC&quot;, ZoneOffset.ofHours(2)));
+    }
+
+}
+
+
+@SpringBootApplication
+public class Application {
+
+   
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+
+
+    @ConditionalOnMissingBean(Clock.class)
+    @Bean
+    public Clock systemClock() {
+        return Clock.systemUTC();
+    }
+}
+</code></pre>
+<p>The very idea is that my application declares a main clock, which is used by every bean that needs to access the time (e.g. <code>getClock().instant()</code> or <code>Instant.now(getClock())</code>). By <em>mocking</em> the clock, I make testing easier.</p>
+<p>But I found more natural using Spring beans than Mockito. Java <a href="https://docs.oracle.com/javase/8/docs/api/java/time/Clock.html" rel="nofollow noreferrer"><code>Clock</code></a> has methods to properly mock a clock</p>
+<blockquote>
+<p>Best practice for applications is to pass a Clock into any method that requires the current instant. A dependency injection framework is one way to achieve this:</p>
+</blockquote>
+<pre><code>public class MyBean {
+    private Clock clock;  // dependency inject
+    ...
+    public void process(LocalDate eventDate) {
+      if (eventDate.isBefore(LocalDate.now(clock)) {
+        ...
+      }
+    }
+  }
+ 
+</code></pre>
+<blockquote>
+<p>This approach allows an alternate clock, such as fixed or offset to be used during testing.</p>
+</blockquote>
+<p>But when I try to run the test, I stumble upon this</p>
+<pre><code>@AutoConfigureMockMvc cannot be used in combination with the @Component annotation @Configuration
+</code></pre>
+<p>Any smart idea to declare additional primary beans in a Web MVC test?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I found that the following works. This is a slightly alternative solution to @Michiel's. Initially (and before an answer was posted) I have tried their approach of an inner configuration class, but I stumbled upon another problem: the inner configuration class, either <code>@Configuration</code> or <code>@TestConfiguration</code>, erased the whole context and no other bean was visible. Including the <code>PlatformTransactionManager</code> that could not be autowired</p>
+<p>The following worked to me</p>
+<pre><code>@Configuration
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+@WithMockUser(username = &quot;junit&quot;, authorities = {}, roles = {})
+class RolesControllerTest extends AbstractMockMvcTest {
+
+    private final Instant fixedInstant = Instant.from(OffsetDateTime.of(2021, 6, 2, 15, 54, 0, 0, ZoneOffset.ofHours(2)));
+
+    @TestConfiguration
+    @Import(Application.class)
+    static class ClockConfigurer {
+        @Bean
+        @Primary
+        Clock fakeClock() {
+            return Clock.fixed(fixedInstant, ZoneId.ofOffset(&quot;UTC&quot;, ZoneOffset.ofHours(2)));
+        }
+    }
+
+}
+</code></pre>
+<p>In my case, I had to <strong>add</strong> the <code>@Import</code> annotation to the test configuration class, pointing to the main configuration.</p>
+<p>I initially used <code>@Import</code> in the test class, commented it out, but every time the context was faulty. I also had to mark the clock as <code>@Primary</code> in order to work with the autowired by-type resolution</p>
+<p>This helped. Still thanks to @Michiel</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2021-07-30 16:03:29)
+<p>Set up a static inner <a href="https://reflectoring.io/spring-boot-testconfiguration/" rel="nofollow noreferrer"><code>@TestConfiguration</code></a> class in which the bean is defined:</p>
+<pre class="lang-java prettyprint-override"><code>// Remove the @Configuration annotation here
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts = &quot;classpath:..&quot;, executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+@WithMockUser(username = &quot;junit&quot;, authorities = {}, roles = {})
+@ContextConfiguration(classes = RolesControllerTest.TestConfiguration.class) // Add a ContextConfiguration if the test configuration isn't automatically used.
+class RolesControllerTest extends AbstractMockMvcTest {
+
+    private final Instant fixedInstant = Instant.from(OffsetDateTime.of(2021, 6, 2, 15, 54, 0, 0, ZoneOffset.ofHours(2)));
+
+    @TestConfiguration
+    public static class TestConfig {
+
+        @Bean
+        Clock fakeClock() {
+            return Clock.fixed(fixedInstant, ZoneId.ofOffset(&quot;UTC&quot;, ZoneOffset.ofHours(2)));
+        }
+    }
+}
+</code></pre>
+<p>An alternative is to declare a <code>@MockBean private Clock clock</code> and use mockito to return the fixed instant.</p>
+
+[Other Answer 1 Comments]
+  - (2021-07-30 16:05:58) [ASKER] Not sure if it's a complete and working solution. I mean, in my case I had difficulty that the @TestConfiguration class blanked out the entire Spring context, effectively deleting the PlatformTransactionManager which is required to me. I'll post another answer but I'll likely accept this
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

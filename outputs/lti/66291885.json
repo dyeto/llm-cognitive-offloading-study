@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Attempted import error: 'XhrIoPool' is not exported from '@firebase/webchannel-wrapper'"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I installed firebase version 4.6.2. When I try to set up the firebase config I got this error"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Attempted import error: 'XhrIoPool' is not exported from '@firebase/webchannel-wrapper'"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2021-02-27 00:37:02) [OTHER] Which versions of firebase and firebase-admin are you using? As suggestion a recoment you not"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

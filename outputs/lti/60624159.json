@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "After updating from .net 4 to higher version e.g. 4.5, 4.72 I get the below errors. I updated"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "After updating from .net 4 to higher version e.g. 4.5, 4.72 I get the below errors. I updated"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2020-03-10 18:57:28) [OTHER] What are Note.Svc.Models.ps_AddNoteBrs_Result , Note.Svc.Models.NoteRun , Note.Svc.Models.ps_ReportAddNote_Result , and Note.Svc.Models.ps_RerportNote_Result ?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

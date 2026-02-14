@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Recently I have migrated my CSVLibrary from 2.7.1 to 30 version"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2023-02-11 02:39:05) [ASKER] If CSV file did not have the header, in this case, csvReader.ReadHeader() throws BadDataException"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2023-02-10 15:58:17) [OTHER] Is that a typo, or did you really jump 28 versions ??"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

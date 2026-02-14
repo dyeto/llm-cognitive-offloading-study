@@ -1,0 +1,94 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 69866498
+- CreatedAt: 2021-11-06 17:53:09
+- Tags: <python><unity-game-engine><reinforcement-learning><dqn><ml-agent>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+About Using Unity:ML-Agents and DQN Algorithm
+
+<p>I am having difficulty learning by connecting the external API and the unity environment I have created.</p>
+<p>I was looking at the previous ml-agent version of DQN code and wanted to use the following code.
+How should I use this in the current version?</p>
+<pre class="lang-py prettyprint-override"><code># send the action to the environment and receive resultant environment information
+        env_info = env.step(action)[brain_name]        
+
+        next_state = env_info.vector_observations[0]   # get the next state
+        reward = env_info.rewards[0]                   # get the reward
+        done = env_info.local_done[0]                  # see if episode has finished
+</code></pre>
+<p>and</p>
+<pre class="lang-py prettyprint-override"><code># reset the unity environment at the beginning of each episode
+    env_info = env.reset(train_mode=True)[brain_name]     
+
+    # get initial state of the unity environment 
+    state = env_info.vector_observations[0]
+</code></pre>
+<p>Like this.</p>
+<p>I am trying to change it to the current version while watching the official documentary, but it is not clearly resolved.</p>
+<p>How should I use this in the current ml-agents version?
+And what exactly does this mean?
+I mean, why is that becoming a 'state' of Environment?</p>
+<p>The code below was written after watching the official documentary, but I don't know if this is the right way and I don't know the meaning.</p>
+<pre class="lang-py prettyprint-override"><code>    decision_steps, terminal_steps = env.get_steps(behavior_name)
+    
+    state = decision_steps.obs[index][0,:]
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

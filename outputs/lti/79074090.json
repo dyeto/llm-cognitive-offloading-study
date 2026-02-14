@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am trying to develop a more object oriented approach to my programming but have run into a"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "I am trying to develop a more object oriented approach to my programming but have run into a"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "console.log(myObj.prop1, myObj.prop2)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "console.log(myObj.prop1, myObj.prop2)"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2024-10-10 11:36:18) [OTHER] How is this more OOP? It's just the same plain object handling of JS where"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2024-10-10 11:29:45) [OTHER] Why does the conditional clause make you unhappy?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

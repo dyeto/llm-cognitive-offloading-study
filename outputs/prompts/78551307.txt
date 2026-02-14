@@ -1,0 +1,100 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78551307
+- CreatedAt: 2024-05-29 18:12:13
+- Tags: <javascript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I trigger a script to run when data is entered into the cell
+
+<p>I have a Google workbook with multiple copies of the same sheet.  Times are passed to the sheet from a php form. I have a Google App Script that works to change the time format of the 2 time columns.  How do I make the script execute whenever data is entered into the cells.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>function myFunction() {
+     var ss = SpreadsheetApp.getActive();
+  var sheet = ss.getActiveSheet();
+  sheet.getRange("H5:H").setNumberFormat('h":"mm" "am/pm');
+  sheet.getRange("J5:J").setNumberFormat('h":"mm" "am/pm');
+}</code></pre>
+</div>
+</div>
+</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-05-29 18:41:22)
+<p>To execute your Google Apps Script whenever data is entered into specific cells, <a href="https://developers.google.com/apps-script/guides/triggers" rel="nofollow noreferrer">you need to use an onEdit trigger.</a> This trigger runs automatically whenever the spreadsheet is edited. You can then specify which cells should trigger the script and perform the desired actions.</p>
+<p>Set up an onEdit function and check if the edited cells are in the H or J columns from row 5 onward.</p>
+<p>Here's the modified script:</p>
+<pre class="lang-js prettyprint-override"><code>function onEdit(e) {
+  var sheet = e.source.getActiveSheet();
+  var range = e.range;
+  
+  // Check if the edited cell is in columns H or J and from row 5 onwards
+  if ((range.getColumn() == 8 || range.getColumn() == 10) &amp;&amp; range.getRow() &gt;= 5) {
+    formatTimeColumns(sheet);
+  }
+}
+
+function formatTimeColumns(sheet) {
+  sheet.getRange(&quot;H5:H&quot;).setNumberFormat('h&quot;:&quot;mm&quot; &quot;am/pm');
+  sheet.getRange(&quot;J5:J&quot;).setNumberFormat('h&quot;:&quot;mm&quot; &quot;am/pm');
+}
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2024-05-30 21:32:33) [ASKER] The sheet data is passed from a php form.  OnEdit() isn't working.  I got onSelectionChange() to work, but I have to enter the cell and move my cursor for it to work.  I am looking for a way to automatically run the code.
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

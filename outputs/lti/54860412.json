@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"error when I install eclipse oxygen in Ubuntu 18.04\"."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Ran `apt-get install openjdk-7-jre` and installer command."},
+  "MO": {"value": 1, "evidence": "\"No Java virtual machine was found\" error message provided."},
+  "EV": {"value": 1, "evidence": "\"still giving the same error\" after installation attempt."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Responds to comments and asks: \"How should I fix this error?\""},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

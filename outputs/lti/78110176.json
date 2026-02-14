@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have component that is a list item of a list in navbar"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "i tried"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "title=&quot;logout&quot"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "is always active. Currently active navbar item works, but the logout button is always active, which is annoyoing"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Angular: How to prevent non-router link from being always active when using routerLinkActive?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

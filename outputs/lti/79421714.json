@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "How can I embed prestyled HTML with being effected by the surrounding CSS?"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "One approach to fix this was to find all the offending theme rules, and add new more-specific rules"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2025-02-07 23:17:52) [ASKER] This worked great! This [blog post](https://web.dev/articles/declarative-shadow-dom) puts it well: \"Shadow DOM provides a way to"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2025-02-07 18:11:12) [OTHER] Look at this https://stackoverflow.com/questions/25837429/two-li-elements-on-page-with-different-styles Its got the right principles you need to follow"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How can I embed prestyled HTML with being effected by the surrounding CSS?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

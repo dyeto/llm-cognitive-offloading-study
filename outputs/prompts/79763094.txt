@@ -1,0 +1,102 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79763094
+- CreatedAt: 2025-09-12 15:09:53
+- Tags: <python><tensor>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Change contravariant tensor to covariant tensor in einsteinpy package
+
+<p>Using einsteinpy package of Python, I am defining the electromagnetic tensor (or any other arbitrary tensor). While defining, I am defining it as 'uu' tensor using the BaseRelativityTensor class file. I want the 'll' version from this, ie. F_covariant from F_contravariant. But the package seems not to provide any .change_config() property, which EinsteinTensor (another class which defines (G^{\mu\nu})) does.</p>
+<p>FYI: I am using the 0.3.1 version of the package.</p>
+<p>So my question is, once F^{\mu\nu} has been defined as a BaseRelativityTensor, how to get (F_{\mu\nu}) from F^{\mu\nu}? My code is given below:</p>
+<pre><code>from IPython.display import display
+import sympy as sp
+from einsteinpy.symbolic import BaseRelativityTensor, MetricTensor
+
+Ex, Ey, Ez, Bx, By, Bz, c = sp.symbols(&quot;E_x E_y E_z B_x B_y B_z c&quot;)
+t, x, y, z = sp.symbols(&quot;t x y z&quot;)
+
+# Define Minkowski metric (signature -,+,+,+)
+eta = sp.Array([
+    [-1, 0, 0, 0],
+    [ 0, 1, 0, 0],
+    [ 0, 0, 1, 0],
+    [ 0, 0, 0, 1]
+])
+syms = (t, x, y, z)
+metric = MetricTensor(eta, syms)
+g = metric.tensor()
+
+# Define the F array for F^{mu,nu}
+F_contra_array = sp.Array([
+    [0,    Ex/c,   Ey/c,   Ez/c],
+    [-Ex/c, 0,     Bz,    -By],
+    [-Ey/c, -Bz,   0,      Bx],
+    [-Ez/c, By,   -Bx,     0]
+])
+
+# Define contravariant tensor F^{mu nu}
+F_contra = BaseRelativityTensor(F_contra_array, syms, &quot;uu&quot;, 
+                            parent_metric=metric)
+print(&quot;F^{mu nu} =&quot;)
+display(F_contra.tensor())
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

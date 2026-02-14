@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm using Ionic 7 and React 18. I have this type defined"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "How do I set the image data of an IonImg element to be the contents of a variable"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2023-10-28 16:20:56) [OTHER] so the answer in your case should be : let dataUri = ''; this.getBase64(card.frontImg, (result)"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2023-11-01 13:11:02) [OTHER] Could you upload the base64Data content somewhere?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,186 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 69258140
+- CreatedAt: 2021-09-20 16:47:10
+- Tags: <python><multithreading><queue>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to gather results from Python's Thread class with an input and output queue?
+
+<p>I'm trying to learn a bit about threading in python. I'm aware there are various other pools and processes or Pipes that I can use that might be easier but I'm interested in using the threading module.</p>
+<pre><code>from threading import Thread
+from queue import Queue
+
+class SimulationThread(Thread):
+
+    def __init__(self, input_queue: Queue, results_queue: Queue):
+        Thread.__init__(self)
+        self.input_queue = input_queue
+        self.results_queue = results_queue
+
+    def run(self) -&gt; None:
+        try:
+            data = self.input_queue.get() # will be replaced with simulation data
+            self.results_queue.put(data)
+        finally:
+            return self.input_queue.task_done()
+
+N = 10 # number of simulations to run
+NP = 8 # number of threads to use
+input_queue = Queue()
+results_queue = Queue()
+
+for x in range(NP):
+    worker = SimulationThread(input_queue, results_queue)
+    worker.daemon = True
+    worker.start()
+
+for i in range(N):
+    input_queue.put(i)
+</code></pre>
+<p>Now I've tried a few different things to gather up the results:</p>
+<pre><code># always returns 0
+print(results_queue.get())
+</code></pre>
+<pre><code>#hangs
+results_queue.join()
+</code></pre>
+<pre><code># does nothing, I'm quessing queue is not yet populated
+while not results_queue.empty():
+    print(results_queue.get())
+</code></pre>
+<pre><code># prints nothing
+ret = results_queue.get()
+while ret is None:
+    ret = results_queue.get()
+    print(ret)
+</code></pre>
+<pre><code># finally prints out the results, but in order of 1 - 7. No 8 or 9.
+ret = results_queue.get()
+while ret is not None:
+    ret = results_queue.get()
+    print(ret)
+    if results_queue.empty():
+        ret = None
+</code></pre>
+<p>While is where I stop and ask for some help. How can I get all NP threads processing all N numbers at the same time?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>By default <a href="https://docs.python.org/3/library/queue.html#queue.Queue.get" rel="nofollow noreferrer">Queue.get</a> will block if necessary until an item is available. You add 10 items to the <code>input_queue</code> queue but then you create only 8 threads.</p>
+<p>Your threads should continuously collect and process items from the queue until they are stopped. You can try something like this:</p>
+<p><strong>test.py:</strong></p>
+<pre><code>from queue import Queue
+from threading import Thread
+
+N = 10  # number of simulations to run
+NP = 8  # number of threads to use
+
+
+class SimulationThread(Thread):
+    def __init__(self, input_queue, results_queue):
+        super().__init__()
+
+        self.input_queue = input_queue
+        self.results_queue = results_queue
+
+    def run(self):
+        for data in iter(self.input_queue.get, &quot;STOP&quot;):
+            self.results_queue.put(data * 2)
+
+
+def main():
+    input_queue = Queue()
+    results_queue = Queue()
+
+    for i in range(N):
+        input_queue.put(i)
+
+    for _ in range(NP):
+        SimulationThread(input_queue, results_queue).start()
+
+    for i in range(N):
+        print(i, results_queue.get())
+
+    for _ in range(NP):
+        input_queue.put(&quot;STOP&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p><strong>Test:</strong></p>
+<pre><code>$ python test.py
+0 0
+1 2
+2 4
+3 6
+4 8
+5 10
+6 12
+7 14
+8 16
+9 18
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2021-09-20 19:31:17) [ASKER] Thanks for the answer. Could you explain a little more about what you are doing with `for data in iter(self.input_queue.get, "STOP"):`?
+- (2021-09-20 19:43:03) [ASKER] Okay, I think I understand - the `"STOP"` here is the iterator terminator so the loop continues until a `"STOP"` is encountered.
+- (2021-09-20 20:05:02) [OTHER] Yeap, there is also a nice explanation in the [docs](https://docs.python.org/3/library/functions.html#iter).
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=-1, created_at=2021-09-20 16:55:30)
+<p>You probably want to use a <code>JoinableQueue</code>.  Each task, as it finishes its job, calls <code>.task_done()</code> on the queue from input is fetched.</p>
+<p>Your main thread then calls <code>queue.join()</code> on that same queue.  This will not return until there have been as many calls to <code>task_done()</code> as there have been items added to the queue.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

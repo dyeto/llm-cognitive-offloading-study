@@ -1,0 +1,194 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 67270273
+- CreatedAt: 2021-04-26 16:21:45
+- Tags: <reactjs><sockets><socket.io>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Passing Socket.io object between React components
+
+<p>I'm trying to implement live chat in my React application. This is my first time working with socket.io and I'm having some troubles with it.
+I create a new socket and connection in my <code>App.js</code> like this:</p>
+<pre><code>  const [socket, setSocket] = useState(null);
+
+  const setupSocket = () =&gt; {
+    const token = localStorage.getItem(&quot;token&quot;);
+    if(token != null &amp;&amp; !socket) {
+      const newSocket = io(&quot;http://localhost:5000&quot;, {
+          query: {
+              token: localStorage.getItem(&quot;token&quot;),
+          },
+          transport : ['websocket']
+      });
+
+      newSocket.on(&quot;disconnect&quot;, () =&gt; {
+        setSocket(null);
+        setTimeout(setupSocket, 3000);
+      });
+
+      newSocket.on(&quot;connect&quot;, () =&gt; {
+      });
+
+      setSocket(newSocket);
+    }
+  }
+
+  // set the socket whenever the App component loads
+  useEffect(() =&gt; {
+    setupSocket();
+  }, []);
+</code></pre>
+<p>and pass it from <code>App.js</code> to other components like this:</p>
+<pre><code>return (
+      &lt;BrowserRouter&gt;
+        &lt;Navbar /&gt;
+        &lt;Switch&gt;
+          &lt;Route exact path=&quot;/register&quot; component={Register} /&gt;
+          &lt;Route path=&quot;/login&quot; 
+                 render={() =&gt; &lt;Login setupSocket={setupSocket}/&gt;} 
+                 exact
+          /&gt;
+          &lt;Route path='/chatroom' 
+                 render={() =&gt; &lt;Chatroom socket={socket} /&gt;}
+                 exact
+          /&gt;
+          &lt;Route path='/chat/:id' 
+                 render={() =&gt; &lt;Chat socket={socket}/&gt;}
+                 exact
+          /&gt;
+        &lt;/Switch&gt;
+      &lt;/BrowserRouter&gt;
+    );
+</code></pre>
+<p>I'm entering the <code>Chat</code> component from <code>Chatroom.js</code> via the link:</p>
+<pre><code>&lt;Button href={&quot;/chat/&quot; + String(chatroom._id)} className={classes.button} variant=&quot;contained&quot; color=&quot;primary&quot;&gt; Join &lt;/Button&gt;
+</code></pre>
+<p>And when I try to access the socket in <code>Chat.js</code>, <code>socket</code> is <code>null</code>:</p>
+<pre><code>import React, { useEffect, useState, useRef } from 'react'
+import {withRouter, useLocation} from &quot;react-router-dom&quot;;
+
+const Chat = ({match, socket}) =&gt; {
+
+    const chatroomId = match.params.id;
+    
+
+    useEffect(() =&gt; {   
+        console.log(&quot;Chat ID: &quot;, chatroomId);
+        console.log(&quot;Socket: &quot;, socket);
+       
+        socket.emit(&quot;joinRoom&quot;, {
+            chatroomId,
+        });
+
+        return () =&gt; {
+            socket.emit(&quot;leaveRoom&quot;, {
+                chatroomId,
+            })
+        }
+    }, []);
+
+    return (
+        &lt;div &gt;
+            CHAT
+        &lt;/div&gt;
+    );
+}
+
+export default Chat;
+</code></pre>
+<p>Do you know what am I doing wrong? I tried to pass <code>socket</code> via the line from <code>Chatroom.js</code> along with <code>chatroom._id</code>, but learned it's impossible to pass an object that way. I'd appreciate any help!</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2021-04-26 16:27:09)
+<p>Why don't you use context api to share the socket between various components instead of passing in router?</p>
+<p>Context file</p>
+<pre><code>import React, { createContext } from 'react';
+import { io, Socket } from 'socket.io-client';
+
+const socket = io('http://localhost:3000'),
+  SocketContext = createContext&lt;Socket&gt;(socket);
+
+socket.on('connect', () =&gt; console.log('connected to socket'));
+
+const SocketProvider = ({ children }: any) =&gt; {
+  return (
+    &lt;SocketContext.Provider value={socket}&gt;{children}&lt;/SocketContext.Provider&gt;
+  );
+};
+export { SocketContext, SocketProvider };
+</code></pre>
+<p>then in App.jsx, like this</p>
+<pre><code>import { SocketProvider } from './context/socket';
+
+//
+return {
+ &lt;SocketProvider&gt;
+// other components
+    &lt;/SocketProvider&gt;
+}
+</code></pre>
+<p>After that you can use socket in any child component with useContext hook like this -</p>
+<pre><code>import React, { useContext, useEffect } from 'react';
+import { SocketContext } from '../context/socket';
+
+const Sample = () =&gt; {
+  const socket = useContext(SocketContext);
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2021-04-26 16:34:22) [ASKER] Thank you! I'd really appreciate that! I will read about context API as I haven't heard of it before.
+
+[EDIT EVENTS] (limited)
+- (2021-04-27 11:08:13) [OTHER] target=answer
+
+Now produce the JSON only.

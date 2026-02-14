@@ -1,0 +1,102 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 64886000
+- CreatedAt: 2020-11-18 02:10:07
+- Tags: <python><data-visualization><holoviews><datashader>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Timeseries with multiple colors and legend using Datashader and Holoviews
+
+<p>I would like to plot a timeseries dataframe with 3 columns, one for each curve. I would like each curve to have its own color and also display a legend, as <code>hvplot()</code> does by default.</p>
+<p>Here is a self-contained example:</p>
+<pre><code>import numpy as np
+import pandas as pd
+import hvplot.pandas
+import datetime
+from holoviews.operation.datashader import datashade
+
+n=1000
+start = datetime.datetime(2010, 10, 1, 0)   # Start time
+datetimerange = [start + datetime.timedelta(minutes=1)*i for i in range(n)]
+A = np.random.randint(5, size=n)
+B = np.random.randint(20, 40, size=n)
+C = np.random.randint(10, 20, size=n)
+d = {'datetime': datetimerange, 'A': A, 'B': B, 'C': C}
+df = pd.DataFrame(d).set_index('datetime')
+
+df.hvplot(cmap=['red', 'blue', 'green']) + datashade(df.hvplot(cmap=['red', 'blue', 'green']))
+</code></pre>
+<p>Here is the result (without datashader on the left, with datashader on the right):</p>
+<p><a href="https://i.sstatic.net/rEqc1.png" rel="noreferrer"><img src="https://i.sstatic.net/rEqc1.png" alt="enter image description here" /></a></p>
+<p>When passing the plot to datashader, the colors and legend are lost. Using the <code>datashade=True</code> argument of <code>hvplot</code> has the same result.</p>
+<p>There is <a href="https://datashader.org/user_guide/Timeseries.html" rel="noreferrer">a tutorial on timeseries plotting in the Datashader documentation</a> but it's quite complicated, it uses <code>datashader.transfer_functions.shade()</code> as the basis to manipulate the graphs without much introduction on how this works and <a href="https://datashader.org/api.html#datashader.transfer_functions.shade" rel="noreferrer">the API isn't much clearer</a>. I would just like to maintain these basic plot features that bokeh/hvplot provides by default, I'm not sure the reason why datashader isn't preserving them, so I don't know what to fix.</p>
+<p>How can I signal to datashader to preserve the different colors and plot a legend?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-11-18 20:49:20) [OTHER] maybe you can also ask the question on https://discourse.holoviz.org/ This is where the developers of the package also answer questions. If they have a better answer, can you also post it here? I'm also curious :)
+
+[ACCEPTED ANSWER]
+<p>Here is half the answer, unfortunately this doesn't give a legend. Please note that <code>.hvplot()</code> has the argument <code>datashade=True</code> built in:</p>
+<pre><code>df.reset_index().melt(id_vars='datetime').hvplot.line(
+    x='datetime', 
+    y='value', 
+    by='variable', 
+    datashade=True, 
+    dynamic=False,
+)
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2021-02-16 09:56:45) [OTHER] This hvplot solution does not coloring the groups differently. Is that a bug or a wrong usage of hvplot arguments?
+- (2021-02-16 11:05:07) [OTHER] @fmfreeze: i wrote that I gave half the answer, so I didn't know how to solve that. But a better answer to this question can be found here: https://discourse.holoviz.org/t/how-to-customize-histogram-for-linked-large-time-series-curve-plots-with-full-code-example-for-newbies-like-me/1581
+- (2021-09-18 12:54:23) [ASKER] @SandervandenOord Thank you very very much! I accepted your answer as your comment links to the full answer, could you please add it as an addendum to your answer please?
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

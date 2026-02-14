@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Why is the LIMIT in my lateral join being ignored?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "insert into cars (au_rating, year) VALUES"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "The logic you seem to want is"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I failed to mention that you want cars_top.id instead of cars_outer.id , and the DISTINCT means the order_by"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Why is the LIMIT in my lateral join being ignored?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

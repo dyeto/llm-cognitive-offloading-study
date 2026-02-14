@@ -1,0 +1,159 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 68016194
+- CreatedAt: 2021-06-17 09:02:40
+- Tags: <javascript><jquery><textarea><height>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+textarea auto height if value is set programatically
+
+<p>firstly I was expecting textarea css <code>height:auto</code> to make it really <code>height:auto</code> i.e. matched to content<br />
+shortly - it doesn't work</p>
+<p>here is my <code>js</code> way to make it <code>height:auto</code><br />
+problem - it only works if I type inside the textarea and not if I set the value by clicking on a button</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>$('.btx').on('input', function(){
+    $(this).css('height', 'auto').height(this.scrollHeight + 'px');
+});
+
+$('button').on('click', function(){
+  $('.btx').val("lorem\nipsum\ndolor\nsit\namet");
+  $('.btx').css('height', 'auto').height(this.scrollHeight + 'px');
+});</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.btx{
+    display:block;
+    width:100%;
+    resize:none;
+    padding:9px 20px;
+    line-height:25px;
+    font-family:courier;
+    overflow:hidden;
+    background:orange;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"&gt;&lt;/script&gt;
+&lt;button&gt;CLICK&lt;/button&gt;
+&lt;textarea class='btx'&gt;&lt;/textarea&gt;</code></pre>
+</div>
+</div>
+</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Besides @Rory McCrossan's answer, as you already define an input event, I suggest triggering the input after you click the button.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>$('.btx').on('input', function(){
+    $(this).css('height', 'auto').height(this.scrollHeight + 'px');
+});
+
+$('button').on('click', function(){
+  $('.btx').val("lorem\nipsum\ndolor\nsit\namet");
+  $('.btx').trigger('input');
+});</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.btx{
+    display:block;
+    width:100%;
+    resize:none;
+    padding:9px 20px;
+    line-height:25px;
+    font-family:courier;
+    overflow:hidden;
+    background:orange;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"&gt;&lt;/script&gt;
+&lt;button&gt;CLICK&lt;/button&gt;
+&lt;textarea class='btx'&gt;&lt;/textarea&gt;</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2021-06-21 13:01:34) [OTHER] @qadenz, I accidentally found a downside of this solution. ```Jquery trigger event doesn't work on hidden elements in mac safari.```
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2021-06-17 09:05:40)
+<p>The issue is because in the <code>button</code> event handler <code>this</code> will be the <code>button</code>, not the <code>.btx</code> element, so you're reading the <code>scrollHeight</code> from the wrong place.</p>
+<p>I'd suggest caching a reference to <code>.btx</code> in a variable which you can then refer back to in order to set/get the properties you need. Try this:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>let $btx = $('.btx').on('input', function() {
+  $btx
+    .css('height', 'auto')
+    .height(this.scrollHeight + 'px');
+});
+
+$('button').on('click', function() {
+  $btx
+    .css('height', 'auto')
+    .val("lorem\nipsum\ndolor\nsit\namet")
+    .height($btx.get(0).scrollHeight + 'px');
+});</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.btx {
+  display: block;
+  width: 100%;
+  resize: none;
+  padding: 9px 20px;
+  line-height: 25px;
+  font-family: courier;
+  overflow: hidden;
+  background: orange;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"&gt;&lt;/script&gt;
+&lt;button&gt;CLICK&lt;/button&gt;
+&lt;textarea class='btx'&gt;&lt;/textarea&gt;</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 1 Comments]
+  - (2021-06-17 09:21:51) [ASKER] do you see any downside of `ikhvjs`'s solution, pls
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

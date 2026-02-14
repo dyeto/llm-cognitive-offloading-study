@@ -1,0 +1,176 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79526686
+- CreatedAt: 2025-03-21 22:36:19
+- Tags: <javascript><xml>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Getting the XML declaration from a document
+
+<p>I've hit a conundrum whilst writing a custom serialize XMLDocument function. I can't find the opening XML declaration anywhere. I know it's there because <code>new XMLSerializer().serializeToString(xml)</code> can access it, and I'm fairly certain it doesn't just generate a new one because it even includes the <em>standalone=&quot;no&quot;</em> of the original document.</p>
+<p>However, <a href="https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction#xml_declaration" rel="nofollow noreferrer">the MDN documentation</a> specifies:</p>
+<blockquote>
+<p>XML - declaration is not a tag</p>
+</blockquote>
+<p>and indeed I've looked through the DOM properties and the declaration is nowhere to be found. The processing instruction appears to be absent from the document structure. Is there a property I'm missing somewhere? Maybe one that contains the un-parsed document as a string? And failing that I would love to know how <code>serializeToString()</code> does it.</p>
+<p>Here is my function as it stands:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const xml = `&lt;?xml version='1.0' standalone='no'?&gt;&lt;foobar /&gt;`;
+
+const dom = new DOMParser().parseFromString(xml, 'text/xml');
+const str = new XMLSerializer().serializeToString(dom);
+console.log("output of serializeToString", str);
+
+const serialize = function(xml) {
+    let string = "";
+    const recursive = function(node,indent = 0) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+            string += "\t".repeat(indent) + "&lt;" + node.tagName;
+            for (const attribute of node.attributes) {
+                recursive(attribute,indent + 1);
+            }
+            if (node.childNodes.length) {
+                string += "&gt;";
+                if (Array.from(node.childNodes).some(child =&gt; child.nodeType === Node.TEXT_NODE &amp;&amp; child.data.match(/[^\s]/))) {
+                    for (const child of node.childNodes) {
+                        recursive(child,0);
+                    }
+                } else {
+                    string += "\n";
+                    for (const child of Array.from(node.childNodes).filter(child =&gt; child.nodeType === Node.ELEMENT_NODE)) {
+                        recursive(child,indent + 1);
+                    }
+                    string += "\t".repeat(indent);
+                }
+                string += "&lt;/" + node.tagName + "&gt;";
+            } else {
+                string += "/&gt;";
+            }
+            string += (indent ? "\n" : "");
+        }
+        if (node.nodeType === Node.ATTRIBUTE_NODE) {
+            string += (indent ? "\n" : " ") + "\t".repeat(indent) + `${node.name}="${node.value}"`;
+        }
+        if (node.nodeType === Node.TEXT_NODE) {
+            string += node.data;
+        }
+        if (node.nodeType === Node.CDATA_SECTION_NODE) {
+            string += "&lt;!CDATA[[" + node.data + "]]&gt;" + "\n";
+        }
+        if (node.nodeType === Node.PROCESSING_INSTRUCTION_NODE) {
+            string += "&lt;?" + node.target + " " + node.data + "?&gt;" + "\n";
+        }
+        if (node.nodeType === Node.COMMENT_NODE) {
+            string += "&lt;!-- " + node.data + " --&gt;" + "\n";
+        }
+        if (node.nodeType === Node.DOCUMENT_NODE) {
+            for (const child of node.childNodes) {
+                recursive(child);
+            }
+        }
+    }
+    recursive(xml);
+    return string;
+}
+
+const output = serialize(dom);
+console.log("output of my function", output);</code></pre>
+</div>
+</div>
+</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2025-03-22 09:07:49)
+<p>The attribute of the XML declaration are available as properties <code>xmlVersion</code>, <code>xmlEncoding</code> and <code>xmlStandalone</code> of the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document" rel="nofollow noreferrer"><code>Document</code></a> class.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const dom = new DOMParser().parseFromString(
+  `&lt;?xml version='1.0' encoding='iso-8859-27' standalone='no'?&gt;&lt;foobar /&gt;`,
+  "text/xml");
+console.log(dom.xmlVersion, dom.xmlEncoding, dom.xmlStandalone);</code></pre>
+</div>
+</div>
+</p>
+<p>However, they are listed as deprecated on MDN (without an alternative), and <code>xmlStandalone</code> is not even mentioned.</p>
+<p>If you produce a new serialization of the XML document, this may anyway have its own values for these attributes:</p>
+<ul>
+<li>Your function may produce output in a different encoding.</li>
+<li>Your function may &quot;inline&quot; attribute defaults and entity declarations and thus turn a non-<a href="https://www.w3.org/TR/2008/REC-xml-20081126/#sec-rmd" rel="nofollow noreferrer">standalone</a> document into a standalone one.</li>
+</ul>
+<p>(This goes beyond what <a href="https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString" rel="nofollow noreferrer"><code>new DOMParser().parseFromString</code></a> does.)</p>
+<p>It would therefore be wrong to simply copy the XML declaration with all its attributes verbatim from the input.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2025-03-22 09:05:53)
+<p>You can use a regular expression:</p>
+<pre><code>const xmlString = `&lt;?xml version='1.0' standalone='no'?&gt;&lt;foobar /&gt;`;
+
+// Extract the XML declaration (if present)
+const xmlDeclarationMatch = xmlString.match(/^&lt;\?xml.*?\?&gt;/);
+const xmlDeclaration = xmlDeclarationMatch ? xmlDeclarationMatch[0] : &quot;No XML declaration found&quot;;
+
+console.log(xmlDeclaration);
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-03-21 22:41:39) [ASKER] target=question
+- (2025-03-21 22:52:47) [OTHER] target=question
+- (2025-03-22 02:09:26) [OTHER] target=question
+
+Now produce the JSON only.

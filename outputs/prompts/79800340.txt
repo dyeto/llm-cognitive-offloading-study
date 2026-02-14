@@ -1,0 +1,220 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79800340
+- CreatedAt: 2025-10-26 22:21:04
+- Tags: <javascript><reactjs><next.js>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Browser text selection highlight disappears when showing custom toolbar on selection
+
+<p>I have a reader page where I show a floating toolbar after the user selects text. When the toolbar appears, the browser's native selection highlight (the blue/OS-specific highlight) disappears, making the selection invisible.</p>
+<p>I believe the toolbar or the render/update step is causing the selection to be lost or to lose its native highlight.</p>
+<h2>Minimal reproduction / relevant files</h2>
+<p><strong>File:</strong> <code>src/app/reader/(sections)/(content)/index.jsx</code><br />
+Relevant selection and rendering logic (I call this on mouse up):</p>
+<pre><code>// onMouseUp handler inside each page element
+const onSelectText = (e, page) =&gt; {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+
+  const txt = sel.toString().trim();
+  if (!txt) return;
+
+  setSelectedTextPage(page);
+  setSelectedText(txt);
+  setSelectionPosition({ x: e.clientX + 50, y: e.clientY + 20 });
+
+  // compute target paragraph and offsets...
+  const range = sel.getRangeAt(0);
+  const preRange = document.createRange();
+  preRange.selectNodeContents(targetElement);
+  preRange.setEnd(range.startContainer, range.startOffset);
+  const start = preRange.toString().length;
+  const end = start + range.toString().length;
+  setSelectedMatchOffsets({ start, end });
+};
+</code></pre>
+<p><strong>File:</strong> <code>SelectionTooltip</code> (shown after selection)</p>
+<pre><code>const SelectionTooltip = ({ selectionPosition }) =&gt; {
+  const tooltipRef = useRef(null);
+  const [activeTooltip, setActiveTooltip] = useState();
+  const {
+    selectedText,
+    setSelectedText,
+    setSelectedMatchIndex,
+    selectedMatchIndex,
+  } = useReaderContext();
+
+  useEffect(() =&gt; {
+    const handleClickOutside = (event) =&gt; {
+      if (activeTooltip) return;
+      else if (tooltipRef.current &amp;&amp; !tooltipRef.current.contains(event.target))
+        setTimeout(() =&gt; setSelectedText(&quot;&quot;), 100);
+    };
+
+    document.addEventListener(&quot;mousedown&quot;, handleClickOutside);
+
+    return () =&gt; {
+      document.removeEventListener(&quot;mousedown&quot;, handleClickOutside);
+    };
+  }, [activeTooltip]);
+
+  return (
+    &lt;div
+      ref={tooltipRef}
+      className=&quot;absolute bg-white dark:bg-gray-800 shadow-lg rounded-lg p-2 flex space-x-2 select-text&quot;
+      style={{
+        position: &quot;absolute&quot;,
+        top: `${selectionPosition.y}px`,
+        left: `${selectionPosition.x}px`,
+        display: selectedText.length ? &quot;flex&quot; : &quot;none&quot;,
+      }}
+    &gt;
+      {&quot; &quot;}
+      &lt;TooltipProvider&gt;
+        &lt;CommentPopover
+          activeTooltip={activeTooltip}
+          setActiveTooltip={setActiveTooltip}
+        /&gt;
+
+        &lt;HighlightPopover
+          activeTooltip={activeTooltip}
+          setActiveTooltip={setActiveTooltip}
+        /&gt;
+
+        &lt;EditPopover
+          activeTooltip={activeTooltip}
+          setActiveTooltip={setActiveTooltip}
+        /&gt;
+      &lt;/TooltipProvider&gt;
+    &lt;/div&gt;
+  );
+};
+</code></pre>
+<h2>Environment</h2>
+<ul>
+<li>Next.js (App Router)</li>
+<li>Tailwind CSS + custom components</li>
+<li>React state toggles toolbar visibility on selection</li>
+<li>Toolbar contains buttons/popovers (focusable elements)</li>
+</ul>
+<h2>Expected Behaviour</h2>
+<p>The selected text should <strong>remain highlighted</strong> while showing the floating toolbar.</p>
+<h2>Actual Behaviour</h2>
+<p>When the toolbar appears, the browser <strong>removes the native selection highlight</strong>, making the selection invisible.</p>
+<p><a href="https://i.sstatic.net/MBWWzr5p.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/MBWWzr5p.png" alt="Actual Behaviour Visual" /></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2025-10-26 23:15:36)
+<p>The disappearance of the native selection highlight when your <code>SelectionTooltip</code> renders in your Next.js application is likely due to a focus shift or DOM update triggered by the toolbar. To address this, you can programmatically preserve the selection using <code>window.getSelection().addRange()</code> after the toolbar renders to ensure the highlight persists. Below is the corrected code for your <code>SelectionTooltip</code> component, incorporating this fix and adjusting the click-outside handler to avoid interfering with the selection. I’ve also added a check to prevent focusable elements from stealing focus by default, ensuring the native highlight remains visible.</p>
+<p>SelectionTooltip.jsx</p>
+<pre class="lang-js prettyprint-override"><code>import { useEffect, useRef, useState } from 'react';
+import { useReaderContext } from './ReaderContext'; // Adjust import path as needed
+import { TooltipProvider } from './TooltipProvider'; // Adjust import path
+import CommentPopover from './CommentPopover'; // Adjust import path
+import HighlightPopover from './HighlightPopover'; // Adjust import path
+import EditPopover from './EditPopover'; // Adjust import path
+
+const SelectionTooltip = ({ selectionPosition }) =&gt; {
+  const tooltipRef = useRef(null);
+  const [activeTooltip, setActiveTooltip] = useState(null);
+  const {
+    selectedText,
+    setSelectedText,
+    setSelectedMatchIndex,
+    selectedMatchIndex,
+  } = useReaderContext();
+
+  useEffect(() =&gt; {
+    // Preserve the current selection
+    const selection = window.getSelection();
+    let range = null;
+    if (selection.rangeCount &gt; 0) {
+      range = selection.getRangeAt(0).cloneRange();
+    }
+
+    const handleClickOutside = (event) =&gt; {
+      if (activeTooltip) return;
+      if (tooltipRef.current &amp;&amp; !tooltipRef.current.contains(event.target)) {
+        // Delay clearing to avoid disrupting selection
+        setTimeout(() =&gt; {
+          setSelectedText('');
+          selection.removeAllRanges(); // Clear selection after state update
+        }, 150);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    // Restore selection after render to maintain highlight
+    if (range &amp;&amp; selectedText.length) {
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    return () =&gt; {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [activeTooltip, selectedText, setSelectedText]);
+
+  return 
+...(TRUNCATED)
+[Other Answer 1 Comments]
+  - (2025-10-28 21:51:21) [ASKER] now neither highlights or the tooltip is showing when selecting text
+
+[EDIT EVENTS] (limited)
+- (2025-10-26 23:06:50) [OTHER] target=question
+- (2025-10-26 23:06:50) [OTHER] target=question
+- (2025-10-26 23:16:48) [OTHER] target=answer
+
+Now produce the JSON only.

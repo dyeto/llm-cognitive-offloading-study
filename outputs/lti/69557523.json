@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "what I'm trying to do is verify if all the objects are either of type .text-element or text"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I have also tried $content.filter('.text-element,:not([class]').length which doesn't work"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2021-10-13 14:51:47) [ASKER] I'm getting classList and nodeType errors of is not a function at HTMLSpanElement.eval"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How do I return all '.text-element' s &amp; elements without a class?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

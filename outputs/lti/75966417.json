@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am trying to make a request from my client side React JS to server side Node JS"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "&quot;transformRequest&quot;: ["
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "&quot;message&quot;: &quot;Network Error&quot"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "POST http://localhost:8800/api/auth/login net::ERR_FAILED"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "&quot;stack&quot;: &quot;AxiosError: Network Error\\n at XMLHttpRequest.handleError (http://127.0.0.1:5173/node_modules/.vite/deps/axios.js?v=b0cda0cd:1440:14)&quot"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

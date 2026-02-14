@@ -1,0 +1,127 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 54316995
+- CreatedAt: 2019-01-22 21:52:11
+- Tags: <java><pattern-matching><spring-boot-test><mockmvc>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Spring MockMVC redirectUrlPattern throws "No Ant-style path pattern"
+
+<p>I've seen <a href="https://stackoverflow.com/q/2952196/1429387">this question</a> and <a href="https://stackoverflow.com/q/17834034/1429387">this question</a>. I want to match URL pattern so I write my test according to answers in these questions.</p>
+
+<pre><code>@Autowired
+private MockMvc mockMvc;
+
+// Ant pattern, example URL: /courses/1/edit
+private static final String CREATE_SUCCESS_URL = "/courses/[0-9]+/edit";
+// ...
+    this.mockMvc.perform(
+            post("/courses/create")
+                    .with(csrf())
+                    .param("name", "New Course"))
+            .andExpect(redirectedUrlPattern(CREATE_SUCCESS_URL));
+</code></pre>
+
+<p>I'm not sure about the right Ant pattern syntax, so I've also tried variations like:</p>
+
+<ul>
+<li><code>CREATE_SUCCESS_URL = "/courses/{[0-9]+}/edit"</code></li>
+<li><code>CREATE_SUCCESS_URL = "/courses/\\d+/edit"</code></li>
+<li><code>CREATE_SUCCESS_URL = "/courses/\\d/edit"</code></li>
+<li><code>CREATE_SUCCESS_URL = "/courses/{\\d+}/edit"</code></li>
+<li><code>CREATE_SUCCESS_URL = "/courses/{id:\\d+}/edit"</code></li>
+<li><code>CREATE_SUCCESS_URL = "/courses/{id:[0-9]+}/edit"</code></li>
+</ul>
+
+<p>But I always get an exception</p>
+
+<pre class="lang-none prettyprint-override"><code>java.lang.AssertionError: No Ant-style path pattern
+    at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:36)
+    at org.springframework.test.util.AssertionErrors.assertTrue(AssertionErrors.java:66)
+    at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrlPattern$3(MockMvcResultMatchers.java:153)
+    at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:195)
+    at by.naxa.stackoverflow.CoursesTest.givenNameWhenSubmitCreateCourseThenSuccess(
+    ...
+</code></pre>
+
+<p>One more thing. Pattern <code>CREATE_SUCCESS_URL = "/courses/?/edit"</code> works ok, but I'd like to make sure I match digits only.</p>
+
+<p>Spring Boot version 2.1.2.RELEASE.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>A valid Ant path pattern for your requirements would look like:</p>
+
+<pre><code>CREATE_SUCCESS_URL = "/courses/{[0-9]*}/edit"
+</code></pre>
+
+<p>or </p>
+
+<pre><code>CREATE_SUCCESS_URL = "/courses/{\\d*}/edit"
+</code></pre>
+
+<hr>
+
+<p>This <code>AssertionError</code> is caused by the following method inside <code>org.springframework.util.AntPathMatcher</code>:</p>
+
+<pre><code>public boolean isPattern(String path) {
+    return (path.indexOf('*') != -1 || path.indexOf('?') != -1);
+}
+</code></pre>
+
+<p>So any string containing <code>*</code> or <code>?</code> will work.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

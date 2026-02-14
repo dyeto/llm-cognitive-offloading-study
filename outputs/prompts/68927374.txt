@@ -1,0 +1,140 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 68927374
+- CreatedAt: 2021-08-25 17:22:23
+- Tags: <python><python-import><solid-principles>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+SOLID Principles and Imports in Python
+
+<p><em>I frequently have this problem.</em></p>
+<p>In my projects I have some user input that controls the flow of the code.</p>
+<p>So let's say that the user will choose if the <strong>Fruit</strong> will be <strong>banana</strong> or <strong>apple</strong> and the code will do the right job.</p>
+<p>I try to apply SOLID Principles in my code.</p>
+<p>So I make a <code>Juicable</code> Interface for the fruits that will give me juice.</p>
+<pre class="lang-py prettyprint-override"><code>
+    # fruits/juicable.py
+    
+    from abc import ABC, abstractmethod
+    
+    class Juicable(ABC):
+        @abstractmethod
+        def squeeze(self):
+            pass
+</code></pre>
+<p>Now I make my fruit in a file called banana.py</p>
+<pre class="lang-py prettyprint-override"><code>    # fruits/banana.py
+
+    from fruits.juicable import Juicable
+
+    class Banana(Juicable):
+        def squeeze(self):
+            print('Banana juice in the glass')
+</code></pre>
+<p>And I make another fruit in a file called apple.py</p>
+<pre class="lang-py prettyprint-override"><code>    # fruits/apple.py
+
+    from fruits.juicable import Juicable
+
+    class Apple(Juicable):
+        def squeeze(self):
+            print('Apple juice in the glass')
+</code></pre>
+<p>Of course all fruits that make juice will implement the Juicable Interface.</p>
+<p>In another file I want to make juice.</p>
+<pre class="lang-py prettyprint-override"><code>    # bar/bartender.py
+    
+    from fruits.juicable import Juicable    
+
+    def make_juice(fruit: Juicable):
+        fruit.squeeze
+</code></pre>
+<h1>The problem</h1>
+<p>Based on user input, I usually import programmatically the correct Python module.</p>
+<p>ex. <code>fruits/banana.py</code> if the user chooses <strong>banana</strong>, I make a <code>Banana()</code> and call <code>make_juice()</code> from the <code>bar/bartender.py</code></p>
+<h2>The first problem</h2>
+<p>is here because if I <strong>build the program</strong> as executable, there are no files... so it does not work.</p>
+<p>To solve the problem I import all <strong>Juicables</strong> and just call the right one based on user's input.</p>
+<p>But this breaks the <strong>Dependency Inversion Principle</strong></p>
+<blockquote>
+<p>High-level modules should not depend on low-level modules. Both should depend on abstractions.</p>
+</blockquote>
+<p>Right?</p>
+<p>By adding</p>
+<pre class="lang-py prettyprint-override"><code>    from fruits.banana import banana
+    from fruits.apple import apple
+</code></pre>
+<p>To a higher level module, you need to update the module every time you add a new <strong>Juicable</strong></p>
+<p>Which also breaks the <strong>Single Responsibility Principle</strong>.</p>
+<h2>The second problem</h2>
+<p>appears when I want to list all <strong>Juicables</strong> to the user to choose.</p>
+<p><strong>First</strong> I list all <strong>juicables</strong> with <code>os.listdir</code> because I know they are in the <strong>fruits</strong> directory. ( And it seems just wrong! )</p>
+<p><strong>Then</strong> there is the same problem with no1. If I make an executable, there are no files. So I need again to import every one of them from a Higher-level module. And call <code>__subclasses__()</code> from <code>Juicable</code> class to find all Juicables.</p>
+<h1>The solution</h1>
+<p>In other languages you just call a similar <code>subclasses()</code> method and you are good to go but I don't know how imports work in other languages.</p>
+<p>In Python. You need to <strong>import</strong> the file and load all <code>Juicables</code> first so later you can <strong>call</strong> a method to get you all subclasses <em>( all classes that implement the interface )</em>.</p>
+<p>But I want to know what are my subclasses to import them.</p>
+<p><strong>Is there a design flaw?</strong></p>
+<p><strong>Where do I lose it?</strong></p>
+<p><strong>Would it be better if somehow I import * <strong>blindly</strong>? And how is this done the righ
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-08-25 17:29:25) [OTHER] Design and development-practice questions as opposed to specific, narrow implementation questions belong on [programmers.se] rather than Stack Overflow.
+- (2021-08-25 17:30:50) [OTHER] That said, this sounds like you're asking what a good-practice plugin framework in Python looks like, and that's not a wheel that requires reinvention -- there are good off-the-shelf options, some of them included in standard tools (f/e, `pkg_resources`). You might start with https://packaging.python.org/guides/creating-and-discovering-plugins/
+- (2021-08-25 17:37:00) [OTHER] I’m voting to close this question because it belong to https://softwareengineering.stackexchange.com/
+- (2021-08-25 17:46:59) [OTHER] Import all the fruits in `fruits/__init__.py` and the user code then just imports this module `from . import fruits` and accesses everything via it `fruits.banana`. Then the calling code ever needs to update it's imports
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

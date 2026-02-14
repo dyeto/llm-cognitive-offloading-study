@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Im trying to abort an Ajax request using .abort() method. But it keeps throwing the error"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "console.log(error)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Error xhr.abort() is not a function using Ajax jQuery"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2020-04-08 18:01:19) [OTHER] Did you mean .fail() ? Abort is not a jqXHR method. See More: https://api.jquery.com/jQuery.ajax/"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

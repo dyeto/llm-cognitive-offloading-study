@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am currently working on creating a feature that gives users the ability to switch between profiles. To"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I am currently working on creating a feature that gives users the ability to switch between profiles. To"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "But this simply converts ApplicationUser.UserRoles to an empty array. How can I go about retrieving the data from"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

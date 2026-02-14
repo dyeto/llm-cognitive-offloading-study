@@ -1,0 +1,122 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 60289165
+- CreatedAt: 2020-02-18 20:44:36
+- Tags: <javascript><android><function><mobile><xmlhttprequest>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Javascript not working on mobile (Android) but fine on desktop
+
+<p>I've searched the archives but not found anything specific to my query.</p>
+
+<p>In JavaScript I have a function with a callback function that fires a request at a postcode API to get coordinates for a postcode.</p>
+
+<pre><code>const getPostCodeLatLng = (strPostCode, callback) =&gt; {
+    alert("used API"); // !!! DOESN'T ALERT ON MOBILE !!!
+    const request = new XMLHttpRequest();
+    request.addEventListener('readystatechange', () =&gt; {
+        if(request.readyState == 4){
+            const jsnPostCode=JSON.parse(request.responseText);
+            callback(jsnPostCode);}});
+    request.open('GET', 'http://api.getthedata.com/postcode/' + strPostCode);
+    request.send();
+};
+</code></pre>
+
+<p>and</p>
+
+<pre><code>getPostCodeLatLng(strInputFieldValue, (jsnPostCode) =&gt; { // use the function to get data about the postcode and callback to this function
+            if(jsnPostCode.status=="match"){
+                alert("used API"); // !!! DOESN'T ALERT ON MOBILE !!!
+                let strPostCodeLatLng = "LatLng(" + jsnPostCode.data.latitude + ", "
+                + jsnPostCode.data.longitude + ")";
+                setFieldswithLatLng(strPostCodeLatLng);
+                objDisplayFindCons.value=`Postcode: ${strInputFieldValue}`;}
+            else objDisplayFindCons.value=`No match found for Postcode: ${strInputFieldValue}`;})
+</code></pre>
+
+<p>The functions work fine on a desktop but didn't work on either a Samsung phone nor tablet. I'm using Chrome on all devices.</p>
+
+<p>The second section of code is part of a larger section that responds to an event where data is entered into a text box, validated as a possible postcode (using regex) and then requested as per the first function. The JSON text response is then parsed and checked to see if a match was found (the server returns valid JSON for unfound postcodes).<br>
+I am clear that it all works fine until it encounters the function call <code>getPostCodeLatLng()</code> where it never runs either of the  <code>alert("used API")</code> statements on mobile.</p>
+
+<p>I am new to JavaScript and finding coding callback functions and events challenging but I can't see any obvious bugs/reasons for this to fail on mobiles.</p>
+
+<p>Are there known problems or limitations to what I'm doing?</p>
+
+<p>Is there a way to workaround this or debug it effectively on mobile?</p>
+
+<p>Please help!</p>
+
+<p>Thanks,</p>
+
+<p>Phil</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>So I tried various things and found the issue to be with using a <code>http</code> request.</p>
+
+<p>Apparently from now on all requests from a Chrome browser on Android need to be <code>https</code>.</p>
+
+<p>So changing <code>request.open('GET', 'http://api.getthedata.com/postcode/' + strPostCode);</code>
+to <code>request.open('GET', 'https://api.getthedata.com/postcode/' + strPostCode);</code> fixed the problem straightaway.</p>
+
+<p>Here is an article mentioning the change:-<br>
+<a href="https://www.thesslstore.com/blog/https-will-now-be-the-default-for-all-android-p-apps/" rel="nofollow noreferrer">https://www.thesslstore.com/blog/https-will-now-be-the-default-for-all-android-p-apps/</a></p>
+
+<p>You live and learn...</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

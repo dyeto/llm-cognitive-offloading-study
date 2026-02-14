@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am experiencing an error with dotnet publish - this does not occur during build. I understand the"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "Blazor Web App & dotnet publish - Conflicting assets with the same target path"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "I am experiencing an error with dotnet publish - this does not occur during build. I understand the"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Blazor Web App & dotnet publish - Conflicting assets with the same target path"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Targeted troubleshooting question with follow-up"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

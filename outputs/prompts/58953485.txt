@@ -1,0 +1,161 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 58953485
+- CreatedAt: 2019-11-20 11:38:44
+- Tags: <python><sql><sqlite>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Update Sqlite3 in Python 3
+
+<p>I have an object oriented function to update an inventory table, but when having execute the function by clicking the button it does not update and crashes the program, can anyone see me an error in this function? I am selecting the product to update in a QtableWidget</p>
+
+<pre><code>    def editarProd(self):
+    cursor = banco.conexao.cursor()
+    query = """SELECT E.IDPRODUTO,
+                      E.CODBARRA, E.PRODUTO, 
+                      C.CATEGORIA, printf("%.2f",E.ESTOQUE), 
+                      printf("%.2f",E.ESTOQUE_MIN), printf("%.2f",E.VALOR_CUSTO), 
+                      printf("%.2f",E.VALOR_VENDA), printf("%.2f",E.VALOR_VENDA-E.VALOR_CUSTO) AS "LUCRO", 
+                      F.FORNECEDOR 
+                      FROM ESTOQUE E 
+                      INNER JOIN FORNECEDOR F
+                      ON E.ID_FORNECEDOR = F.IDFORNECEDOR
+                      INNER JOIN CATEGORIA C
+                      ON E.ID_CATEGORIA = C.IDCATEGORIA
+                      ORDER BY E.PRODUTO"""
+    result = cursor.execute(query)
+    for row_number in enumerate(result):
+        if row_number[0] == self.listaprodutos.currentRow():
+            data = row_number[1]
+            IdProd = data[0]
+            codbarra = self.codigotext.text()
+            produto = self.produtotext.text()
+            estoque = self.estoquetext.text()
+            estoquemin = self.estoquemintext.text()
+            valorcusto = self.precocustotext.text()
+            valorvenda = self.precovendatext.text()
+            Forn = self.fornecedorcomboBox.currentData()
+            Cat = self.categoriacomboBox.currentData()
+            try:
+                cursor.execute = (f"""UPDATE ESTOQUE
+                SET CODBARRA ='{codbarra}',
+                    PRODUTO ='{produto}',
+                    ESTOQUE = {estoque},
+                    ESTOQUE_MIN = {estoquemin}, 
+                    VALOR_CUSTO = {valorcusto},
+                    VALOR_VENDA = {valorvenda},
+                    ID_CATEGORIA = {Cat},
+                    ID_FORNECEDOR = {Forn} 
+                    WHERE IDPRODUTO = {IdProd}""")
+                banco.conexao.commit()
+                self.LoadDatabase ( )
+                self.limparcampos ( )
+            except Exception:
+                msg = QMessageBox ( )
+                msg.setText ( "Preencha os Campos" )
+                msg.setWindowTitle ( "Dados não inseridos!" )
+                msg.setStandardButtons ( QMessageBox.Ok | QMessageBox.Cancel )
+                msg.exec_ ( )
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-11-20 11:42:04) [OTHER] Can you also paste the error you're getting?
+- (2019-11-20 11:42:09) [OTHER] Can you exactly tell what error you are getting ?
+- (2019-11-20 11:54:40) [ASKER] Process finished with exit code -1073740791 (0xC0000409)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-11-20 14:01:52)
+<p>I solved my problem with some changes and it is working perfectly.
+Follows the code.</p>
+
+<pre><code>    def editarProd(self):
+    try:
+        cursor = banco.conexao.cursor()
+        query = ("""SELECT IDPRODUTO, CODBARRA, PRODUTO, 
+                          ID_CATEGORIA, ESTOQUE, 
+                          ESTOQUE_MIN, VALOR_CUSTO, 
+                          VALOR_VENDA, ID_FORNECEDOR
+                          FROM ESTOQUE
+                          ORDER BY PRODUTO""")
+        result = cursor.execute(query)
+        for row_number in enumerate(result):
+            if row_number[0] == self.listaprodutos.currentRow():
+                data = row_number[1]
+                IdProd = data[0]
+                codbarra = self.codigotext.text()
+                produto = self.produtotext.text()
+                estoque = self.estoquetext.text()
+                estoquemin = self.estoquemintext.text()
+                valorcusto = self.precocustotext.text()
+                valorvenda = self.precovendatext.text()
+                Forn = self.fornecedorcomboBox.currentData()
+                Cat = self.categoriacomboBox.currentData()
+                cursor.execute ( f"""UPDATE ESTOQUE SET CODBARRA='{codbarra}',
+                                                        PRODUTO='{produto}',
+                                                        ESTOQUE={estoque},
+                                                        ESTOQUE_MIN={estoquemin},
+                                                        VALOR_CUSTO={valorcusto},
+                                                        VALOR_VENDA={valorvenda},
+                                                        ID_CATEGORIA={Cat},
+                                                        ID_FORNECEDOR={Forn}
+                                                        WHERE IDPRODUTO={IdProd}""")
+                banco.conexao.commit()
+                self.LoadDatabase()
+    except Exception:
+        print('Erro!')
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

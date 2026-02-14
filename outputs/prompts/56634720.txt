@@ -1,0 +1,115 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 56634720
+- CreatedAt: 2019-06-17 15:42:58
+- Tags: <python><elasticsearch><sum>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Elasticsearch [5.6] Sum Aggregations Losing Precision?
+
+<p>I'm trying to do a sum aggregation of amounts ($21.28 for example). But in the aggregation result, it only shows (21.0)</p>
+
+<p>I've also tried changing the type of the mapping to float, and I got the same results.</p>
+
+<p>The query itself looks like:</p>
+
+<pre><code>'aggs': {
+    'total': {
+        'sum': {
+            'field': 'amount'
+         }
+     }
+}
+</code></pre>
+
+<p>And the mapping looks like:</p>
+
+<pre><code>'amount': {
+    'type': 'double',
+    'index': 'not_analyzed',
+    'store': False
+},
+</code></pre>
+
+<p>And finally, here's the result, I've omitted some data but the important bits are the amounts:</p>
+
+<pre><code>{
+    'took': 3,
+    'aggregations': {'total': {'value': 21.0}},
+    'hits': {'total': 1, 'max_score': 0.51623213, 
+    'hits': [
+        {
+            '_score': 0.51623213,
+            '_index': 'some_index',
+            '_type': 'donation',
+            '_source': {
+                'amount': 21.28,
+                'created_on': '2019-06-15T01:37:42.451249+00:00'
+            }
+        }
+    ]},
+    'timed_out': False,
+    '_shards': {'total': 5, 'successful': 5, 'skipped': 0, 'failed': 0}
+}
+</code></pre>
+
+<p>I'd expect to see 21.28 in the results, and not 21.0.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>My solution was to update to Elasticsearch 6.x</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-06-17 16:02:37) [ASKER] target=question
+
+Now produce the JSON only.

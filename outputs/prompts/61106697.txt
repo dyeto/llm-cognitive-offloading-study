@@ -1,0 +1,122 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 61106697
+- CreatedAt: 2020-04-08 17:38:48
+- Tags: <javascript><jquery><ajax><reactjs>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Error xhr.abort() is not a function using Ajax jQuery
+
+<p>Im trying to abort an Ajax request using <code>.abort()</code> method. But it keeps throwing the error</p>
+
+<pre class="lang-none prettyprint-override"><code>xhr.abort is not a function
+</code></pre>
+
+<p>This is the hook where Im calling it:</p>
+
+<pre class="lang-js prettyprint-override"><code>  useEffect(() =&gt; {
+    const xhr = $.ajax(`https://pokeapi.co/api/v2/pokemon/${name}`)
+      .then(sleeper(1)) // Create some latency
+      .then(response =&gt; {
+        setPokemon(response);
+      })
+      .catch(error =&gt; {
+        console.log(error);
+      });
+    return () =&gt; {
+      xhr.abort(); // ERROR: xhr.abort is not a function
+    };
+  }, [name]);
+</code></pre>
+
+<p><a href="https://codesandbox.io/s/relaxed-currying-hozqo?file=/src/App.js:338-658" rel="nofollow noreferrer">Demo</a></p>
+
+<p>jQuery version: 3.4.1</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-04-08 18:01:19) [OTHER] Did you mean `.fail()`? Abort is not a jqXHR method. See More: https://api.jquery.com/jQuery.ajax/
+- (2020-04-08 18:05:04) [OTHER] It's related to Version 3 of jQuery: https://www.wikitechy.com/tutorials/javascript/abort-ajax-requests-using-jquery
+- (2020-04-09 07:28:58) [ASKER] @Twisty Solved, thanks!
+- (2020-04-09 17:59:18) [OTHER] Great! It might be helpful to post your own solution for others to see.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2020-04-09 07:48:27)
+<p>As @Twisty said at comments, its related to the version of jQuery. For version 3, we need to pass an instance of <code>XMLHttpRequest</code>:</p>
+
+<pre class="lang-js prettyprint-override"><code>  useEffect(() =&gt; {
+    const xhr = new window.XMLHttpRequest(); // Create a XMLHttpRequest instance
+    $.ajax({
+      url: `https://pokeapi.co/api/v2/pokemon/${name}`,
+      xhr: function() { // return the instance here
+        return xhr;
+      }
+    })
+      .then(sleeper(1))
+      .then(response =&gt; {
+        setPokemon(response);
+      })
+      .catch(error =&gt; {
+        console.log(error);
+      });
+    return () =&gt; {
+      xhr.abort(); // Succesfully aborted on React unmount lifecycle
+    };
+  }, [name]);
+</code></pre>
+
+<p><a href="https://codesandbox.io/s/crazy-feather-m6rfk?file=/src/App.js:338-784" rel="nofollow noreferrer">Fixed demo</a></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

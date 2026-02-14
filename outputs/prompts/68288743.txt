@@ -1,0 +1,94 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 68288743
+- CreatedAt: 2021-07-07 15:18:08
+- Tags: <javascript><mysql><node.js><node-mysql2>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+node mysql2 Incorrect arguments statement
+
+<p>this is my function.  If I remove the <code>?</code> and enter the info manually it executes, I would assume this is how you pass in parameters.  is this correct?  If i console log the params they all work, I am assuming the way the params are been passed down</p>
+<pre class="lang-js prettyprint-override"><code>async function getMultiple(page = 1){
+    const offset = helper.getOffset(page, config.listPerPage);
+    const rows = await db.query(
+        'SELECT id, quote, author FROM quote LIMIT ?,?',
+        [offset, config.listPerPage]
+    );
+    const data = helper.emptyOrRows(rows);
+    const meta = {page};
+
+    return {
+        data,
+        meta
+    }
+}
+
+module.exports = {
+  getMultiple
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-07-07 17:21:06) [OTHER] Are you certain `helper.getOffset()` has returned a value by the time you try an use it in `db.query()`? What happens if you make it asynchronous as well and `await` its return before you proceed to the query?
+- (2021-07-07 19:35:15) [ASKER] @dusthaines yea, if i console.log offset i get a value, before it goes to db.query.   its strange.
+- (2021-07-07 19:56:46) [OTHER] And if you console.log `config.listPerPage` you see a value as well? Your query looks ok so worth confirming that listPerPage value is coming from the config module as expected.
+- (2021-07-07 20:07:14) [ASKER] @dusthaines yea, its also returning a value before going to db.query as expected.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-07-08 12:36:51)
+<p>So it turns out that the mysql version I had installed (8.0.23) has a problem with prepared statements (or a different way).   I had to downgrade to less than that and it worked as expected.   I downgraded to 5.7</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-07-07 15:20:56) [OTHER] target=question
+
+Now produce the JSON only.

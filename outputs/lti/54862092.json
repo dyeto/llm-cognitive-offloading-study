@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Wants test bean to extend production properties without duplication."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"can easily do it in an inner @TestConfiguration class\"."},
+  "MO": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EV": {"value": 1, "evidence": "\"when I change production code... remember changing the test too\"."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Asks targeted replacement approach for test bean using real bean."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

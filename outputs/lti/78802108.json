@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am using VScode 1.91.1. It seems like it doesn't want to recognize Literal outside of the __init__"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "(2024-07-27 18:29:48) [OTHER] To be clear, you *should* annotate self.my_var instead of relying on its type being inferred"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "self.my_var = my_dict[&quot;my_var&quot;] # hovering over my_var here shows Literal[&quot;a&quot;, &quot;b&quot;]"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2024-07-27 18:26:55) [ASKER] yes, that works, but it feels like a hack. why doesn't the type propagate to"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Is there a way to have the right type throughout the class?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

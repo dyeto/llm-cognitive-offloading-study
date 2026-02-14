@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Multiple bot threads overlap same cells; wants to prevent collisions."},
+  "PL": {"value": 1, "evidence": "Suggests strategies: block search until updates, or block updates during search."},
+  "EN": {"value": 1, "evidence": "Implemented threaded bots, observer notifications, and shared `cellStates` matrix."},
+  "MO": {"value": 1, "evidence": "\"sometimes those moving bots overlap each other\" observed during runtime."},
+  "EV": {"value": 1, "evidence": "\"In the end they achieve the desired destination\" but behavior still wrong."},
+  "SC": {"value": 1, "evidence": "Iterates in comments on manager loop/synchronization conflict handling."},
+  "HR": {"value": 1, "evidence": "Extensive follow-up clarifications and concrete design questions in comments."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

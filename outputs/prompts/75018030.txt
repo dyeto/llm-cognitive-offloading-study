@@ -1,0 +1,137 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 75018030
+- CreatedAt: 2023-01-05 11:57:41
+- Tags: <reactjs><testing><testing-library>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+What is the equivalent of toJSON in testing-library/react?
+
+<p>In <code>@testing-library/react-native</code> I have a method provided by <code>render</code> called <code>toJSON</code> which I use to compare the resulting output</p>
+<pre><code>    const { toJSON } = render(&lt;HocText&gt;simple string&lt;/HocText&gt;);
+    const { toJSON: expectedToJSON } = render(&lt;Text&gt;simple string&lt;/Text&gt;);
+    expect(toJSON()).toStrictEqual(expectedToJSON());
+</code></pre>
+<p>I am trying to find the equivalent of it in <code>@testing-library/react</code>.</p>
+<p>I tried</p>
+<pre><code>    const { asFragment } = render(&lt;HocMyComponent text=&quot;should be as is&quot; /&gt;);
+    const { asFragment: expectedAsFragment } = render(&lt;span&gt;should be as is&lt;/span&gt;);
+    expect(asFragment()).toStrictEqual(expectedAsFragment());
+</code></pre>
+<p>But the result was a failure because it is missing my data.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p><code>asFragment</code> was the correct one.</p>
+<p>It as actually a bug on the test.  But it was a bit hard to see so I had to do a <a href="https://stackoverflow.com/questions/4896944/converting-range-or-documentfragment-to-string">serialization first</a>.</p>
+<pre><code>type MyComponentProps = { text: string };
+
+function MyComponent({ text }: MyComponentProps) {
+  return &lt;span data-testid=&quot;my-element&quot;&gt;{text}&lt;/span&gt;;
+}
+
+const MyComponentWithRef = forwardRef&lt;HTMLSpanElement, MyComponentProps&gt;(
+  ({ text }, ref) =&gt; (
+    &lt;span data-testid=&quot;my-ref-element&quot; ref={ref}&gt;
+      {text}
+    &lt;/span&gt;
+  )
+);
+
+describe(&quot;hoc&quot;, () =&gt; {
+  it(&quot;simple component should work as expected&quot;, async () =&gt; {
+    render(&lt;MyComponent text=&quot;bar&quot; /&gt;);
+    expect(screen.getByTestId(&quot;my-element&quot;)).toHaveTextContent(&quot;bar&quot;);
+  });
+
+  it(&quot;should work with simple component&quot;, () =&gt; {
+    const serializer = new XMLSerializer();
+    const HocMyComponent = withHoc&lt;MyComponentProps, MyComponentProps, HTMLSpanElement&gt;(
+      MyComponent
+    );
+
+    const { asFragment } = render(&lt;HocMyComponent text=&quot;should be as is&quot; /&gt;);
+    expect(screen.getByTestId(&quot;my-element&quot;)).toHaveTextContent(&quot;should be as is&quot;);
+    const renderedValue = serializer.serializeToString(asFragment());
+    const { asFragment: expectedAsFragment } = render(
+      &lt;span data-testid=&quot;my-element&quot;&gt;should be as is&lt;/span&gt;
+    );
+    expect(renderedValue).toStrictEqual(
+      serializer.serializeToString(expectedAsFragment())
+    );
+  });
+});
+
+</code></pre>
+<p>But once I figured out what was wrong in the test.  The resulting test is</p>
+<pre><code>it(&quot;should work with simple component&quot;, () =&gt; {
+  const HocMyComponent = withHoc&lt;MyComponentProps, MyComponentProps, HTMLSpanElement&gt;(
+    MyComponent
+  );
+
+  const { asFragment } = render(&lt;HocMyComponent text=&quot;should be as is&quot; /&gt;);
+  expect(screen.getByTestId(&quot;my-element&quot;)).toHaveTextContent(&quot;should be as is&quot;);
+  const { asFragment: expectedAsFragment } = render(
+    &lt;span data-testid=&quot;my-element&quot;&gt;should be as is&lt;/span&gt;
+  );
+  expect(asFragment()).toStrictEqual(expectedAsFragment());
+});
+
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-01-05 12:06:17) [ASKER] target=question
+- (2023-01-05 12:11:26) [ASKER] target=question
+- (2024-07-08 18:56:59) [OTHER] target=answer
+
+Now produce the JSON only.

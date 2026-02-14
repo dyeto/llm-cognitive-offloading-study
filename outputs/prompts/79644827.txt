@@ -1,0 +1,200 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79644827
+- CreatedAt: 2025-05-30 02:51:52
+- Tags: <python><opencv><image-processing><computer-vision><semantic-segmentation>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Cleaning up scanned book page edges with OpenCV
+
+<p>I have several scanned book images that I'm trying to clean up. They've been thresholded and partially cleaned with OpenCV, but there are artifacts around the edges that I've been struggling to remove.</p>
+<p>I tried adding a black border around the edges, then using a flood fill to remove black pixels that were touching the edges. This helps, but it's not perfect. Any ideas how I could improve the process?</p>
+<h3>Original images</h3>
+<p><a href="https://i.sstatic.net/CfOAD9rk.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/CfOAD9rk.png" alt="Before" /></a></p>
+<h3>After border and flood fill</h3>
+<p><a href="https://i.sstatic.net/2aAWkVM6.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/2aAWkVM6.png" alt="After" /></a></p>
+<p>These are the remaining issues I'd like to fix:</p>
+<ul>
+<li>Image 1: Speckles on the top left and on the right.</li>
+<li>Image 2: Rings on the left.</li>
+<li>Image 3: Artifacts on the left.</li>
+<li>Image 4: &quot;N&quot; in the top right and part of the music in the bottom left were removed.</li>
+</ul>
+<p>Here's my code:</p>
+<pre><code>import os
+import cv2
+import numpy as np
+
+current_directory = os.path.abspath(os.path.dirname(__file__))
+filenames = ['1.webp', '2.webp', '3.webp', '4.webp']
+
+for filename in filenames:
+  input_path = os.path.join(current_directory, filename)
+  output_path = os.path.join(current_directory, filename + '-clean.webp')
+  
+  img = cv2.imread(input_path, cv2.IMREAD_GRAYSCALE)
+  
+  # Add a black border
+  img = cv2.copyMakeBorder(img, 50, 50, 50, 50, cv2.BORDER_CONSTANT)
+  
+  # Flood fill with white, from the top left pixel
+  cv2.floodFill(img, None, (0, 0), 255)
+  
+  # Trim the image by removing white pixels on all sides
+  y_nonzero, x_nonzero = np.nonzero(img == 0)
+  img = img[np.min(y_nonzero):np.max(y_nonzero), np.min(x_nonzero):np.max(x_nonzero)]
+  
+  cv2.imwrite(output_path, img)
+</code></pre>
+<p>Full resolution images:</p>
+<p><a href="https://i.sstatic.net/fE9zNj6t.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/fE9zNj6tt.webp" alt="Image 1" /></a>
+<a href="https://i.sstatic.net/26gK2yFM.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/26gK2yFMt.webp" alt="Image 2" /></a>
+<a href="https://i.sstatic.net/7ASgczYe.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/7ASgczYet.webp" alt="Image 3" /></a>
+<a href="https://i.sstatic.net/2XHbYkM6.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/2XHbYkM6t.webp" alt="Image 4" /></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-05-30 03:20:46) [OTHER] I'd consider a morphological close filter to get rid of black speckle, but you would have to experiment with the kernel size to make sure it's not removing the musical notes as well
+- (2025-05-30 11:30:37) [OTHER] get the [ROIs](https://docs.opencv.org/3.4/d7/dfc/group__highgui.html#ga2e2256794d0c88f4cfc4fdd7890c9794) manually
+- (2025-05-30 15:10:00) [OTHER] Please always post separate images at full resolution.  We cannot test on combined or low resolution images.
+- (2025-05-30 16:47:41) [ASKER] @fmw42, thank you. I didn't include them originally because I was afraid it would make the question hard to read. I added them now to the bottom of the question.
+- (2025-05-30 16:50:57) [ASKER] @cards, thanks for your suggestion – but I'll be processing around 6 million images, so manual steps would be difficult. If there's not a way to do it automatically, I may have to live with the rough edges.
+- (2025-05-30 17:23:41) [OTHER] those are varied scans. are they "done" already, and you have to deal with the results of sloppy operators, or can you still affect how these pages are going to be scanned? -- why do all the scans appear to be binary already? do you not have grayscale/color scans?
+- (2025-05-30 17:28:16) [OTHER] for some images I would count black pixels in columns (and later in rows) and remove them because borders have more black pixels than white margins. But it may not work with all examples (ie. `No 32 God is Galling Yet`)
+- (2025-05-30 18:54:46) [OTHER] I'd recommend training a neural network for semantic segmentation. if you truly have millions of pages, that'll be worth it. -- don't say "it's gotta be cheap to run". the altar of magic wishes *always* requires a sacrifice. if it has to be cheap, it's gonna be dumb, and then you'll find instances where it totally fails, and you'll *miss* instances where it *subtly* fails. okok you'll have to chec
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+<p>Here is my code in Python/OpenCV to do the same as my interpretation of what  Imagemagick does.</p>
+<ul>
+<li><p>Read the input and convert to 3 channels if necessary</p>
+</li>
+<li><p>Add a 1 pixel wide black border to the image</p>
+</li>
+<li><p>Floodfill the image with red</p>
+</li>
+<li><p>Extract the red only as white and the rest as black using cv2.inRange() as a mask</p>
+</li>
+<li><p>Invert the mask so that the red area is now black and the rest is white</p>
+</li>
+<li><p>Compute the means of each of the 4 sides 1 pixel thick borders and find the minimum</p>
+</li>
+<li><p>Loop over all 4 borders and if not white, find the border that has the minimum mean. When found, remove that edge from the image and recompute all 4 border means and find the minimum. Stop when all 4 border means are white.</p>
+</li>
+<li><p>Save the result</p>
+</li>
+</ul>
+<pre><code>import cv2
+import numpy as np
+
+# read image
+#img = cv2.imread('scan1.webp')
+#img = cv2.imread('scan2.webp')
+img = cv2.imread('scan3.webp')
+hh, ww, cc = img.shape
+
+if cc != 3:
+    img = cv2.merge([img, img, img])
+
+# add black border to ensure black all around
+img2 = cv2.copyMakeBorder(img, 1, 1, 1, 1, borderType=cv2.BORDER_CONSTANT, value=(0,0,0))
+
+# apply floodfill from top-left corner with red
+floodfill = img2.copy()
+red = (0,0,255)
+loval = (0,0,0)
+hival = (0,0,0)
+cv2.floodFill(floodfill, None, (0,0), red, loval, hival, flags=8)
+
+# extract red color only and invert
+lower = (0,0,255)
+upper = (0,0,255)
+mask = cv2.inRange(floodfill, lower, upper)
+mask = 255 - mask
+print(mask[0:1, 0:1])
+
+# define top and left starting coordinates and starting width and height
+top = 0
+left = 0
+bottom = hh
+right = ww
+i=0
+
+# compute the mean of each side of the image and its stop test
+mean_top = np.mean( mask[top:top+1, left:right] )
+mean_left = np.mean( mask[top:bottom, left:left+1] )
+mean_bottom = np.mean( mask[bottom-1:bottom, left:right] )
+mean_right = np.mean( mask[top:bottom, right-1:right] )
+mean_minimum = min(mean_top, mean_left, mean_bottom, mean_right)
+print(&quot;mean_top=&quot;,mean_top, &quot; mean_left=&quot;,mean_left, &quot; mean_bottom=&quot;,mean_bottom, &quot; mean_right=&quot;,mean_right, &quot; mean_minimum=&quot;,mean_minimum)
+
+top_test = &quot;stop&quot; if (mean_top == 255) else &quot;go&quot;
+left_test = &quot;stop&quot; if (mean_left == 255) else &quot;go&quot;
+bottom_test = &quot;stop&quot; if (mean_bottom == 255) else &quot;go&quot;
+right_test = &quot;stop&quot; if (mean_right == 255) else &quot;go&qu
+...(TRUNCATED)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2025-05-31 15:47:10)
+<p>If you do not mind using another tool, Imagemagick can do that for your first 3 images. The last image is not conducive as removing and black on the top and right would remove part of your music score. Imagemagick is already on most Linux systems and can be installed on Windows or Mac.</p>
+<p>My idea is to work around the 4 image borders (north, east, south, west) checking each to see if the mean of that 1 pixel thick border is white within some tolerance, if not, then remove that 1 pixel wide border and if so stop removing that border. You can try implementing this concept in Python.  (My python code for this needs debugging and did not work on your images)</p>
+<p>(Note: Imagemagick actually searches each border for the presence of any black pixels within some tolerance. If the border has any, then it removes that border)</p>
+<p>Here are the image magick commands and results for the first 3 images using Imagemagick 7.</p>
+<p>magick scan1.webp -background black -define trim:percent-background=0% -trim +repage result1.webp</p>
+<p><a href="https://i.sstatic.net/MkOE6qpB.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/MkOE6qpB.webp" alt="enter image description here" /></a></p>
+<p>imagick scan2.webp -background black -define trim:percent-background=0% -trim +repage result2.webp</p>
+<p><a href="https://i.sstatic.net/A3YuRm8J.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/A3YuRm8J.webp" alt="enter image description here" /></a></p>
+<p>magick scan3.webp -background black -define trim:percent-background=0% -trim +repage result3.webp</p>
+<p><a href="https://i.sstatic.net/9QfDdsIK.webp" rel="nofollow noreferrer"><img src="https://i.sstatic.net/9QfDdsIK.webp" alt="enter image description here" /></a></p>
+
+[Other Answer 1 Comments]
+  - (2025-06-04 04:23:13) [ASKER] Thank you! I accepted your other answer because it uses OpenCV, but the pointer to ImageMagick here is also helpful.
+
+[EDIT EVENTS] (limited)
+- (2025-05-30 16:46:32) [ASKER] target=question
+- (2025-05-30 18:55:01) [OTHER] target=question
+
+Now produce the JSON only.

@@ -1,0 +1,133 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 77307083
+- CreatedAt: 2023-10-17 07:54:31
+- Tags: <java><google-cloud-storage><cdi><google-cloud-run><quarkus-native>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Quarkus native and Google Cloud Storage: "Your default credentials were not found" when injecting Storage via Producer
+
+<p>In my Quarkus service project I'm using Google Cloud Storage (GCS) to read from and write to GCS buckets. Recently I have refactored the code regarding GCS access to be able to unit test my service via Google's fake implementation of <code>LocalStorageHelper</code>.</p>
+<p>Here is my CDI producer class that yields an implementation of interface <code>Storage</code> for both unit test mode or everything else:</p>
+<pre><code>@Slf4j
+@ApplicationScoped
+public class GcpStorageProducer {
+
+    // Contains my custom Quarkus configuration items, used for GCP project ID here
+    @Inject AppRuntime runtime;
+
+    @Produces
+    @ApplicationScoped
+    @IfBuildProfile(&quot;test&quot;) // Enabled for tests
+    public Storage testStorage() {
+        log.info(&quot;Producing GCS service bean for unit test environment&quot;);
+        return LocalStorageHelper.getOptions()
+                                 .getService();
+    }
+
+    @Produces
+    @DefaultBean
+    @ApplicationScoped
+    public Storage realStorage() throws IOException { // Default storage when not in tests
+        log.info(&quot;Producing GCS service bean with GCP project {}&quot;, runtime.gcpProject());
+        GoogleCredentials credentials = GoogleCredentials.getApplicationDefault();
+        if (credentials.createScopedRequired()) {
+            credentials = credentials.createScoped(&quot;https://www.googleapis.com/auth/devstorage.read_write&quot;);
+        }
+        return StorageOptions.newBuilder()
+                             .setProjectId(runtime.gcpProject())
+                             .setCredentials(credentials)
+                             .build()
+                             .getService();
+    }
+}
+</code></pre>
+<p>The injection point is trivial:</p>
+<pre><code>@Inject Storage storage;
+</code></pre>
+<p>This works as expected in unit tests and in Quarkus JVM mode both locally and on Google Cloud Run. <strong>However</strong>, in native mode compiled with JDK 17 and Mandrel 23.0.1.2-Final on Google Cloud Run this solution yields the exception</p>
+<p><code>java.io.IOException: Your default credentials were not found. To set up Application Default Credentials for your environment, see https://cloud.google.com/docs/authentication/external/set-up-adc.</code></p>
+<p>I tested without explicit credential setting but that lead to similar results.</p>
+<p>To my surprise the code before refactoring with inline <code>Storage</code> service instantiation works both in native and JVM mode on Cloud Run, it looks as follows like in every guide you find online or at Google GCS docs but is not testable (at least I think):</p>
+<pre><code>// ... some code before
+Storage storage = StorageOptions.newBuilder()
+                                .setProjectId(runtime.gcpProject())
+                                .build()
+                                .getService();
+Blob objectToLoad = storage.get(runtime.sourceBucketName(), filename);
+// ... some code after
+</code></pre>
+<p>How are the &quot;Application Default Credentials&quot; not detected when using injection with native binary in Cloud Run?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I've been able to make it work, it seems the dependency <code>com.google.cloud:google-cloud-nio</code> mixes up something when building a native application.</p>
+<p>The solution in my case is to move this dependency to the Maven test scope. I also include the <a href="https://quarkus.io/extensions/io.quarkiverse.googlecloudservices/quarkus-google-cloud-storage" rel="nofollow noreferrer">Quarkus Google Cloud Storage extension</a> in compile scope instead of having my own CDI producer for <code>Storage</code>.</p>
+<p>For Quarkus unit tests with <code>@QuarkusTest</code> I now use a CDI alternative (with Quarkus' <code>@Mock</code> annotation) in <code>src/test/java</code> that uses the <code>LocalStorageHelper</code> as before:</p>
+<pre class="lang-java prettyprint-override"><code>@ApplicationScoped
+public class GcpStorageAlternative {
+
+    @Mock
+    @Produces
+    @ApplicationScoped
+    public Storage getTestStorage() {
+        return LocalStorageHelper.customOptions(true)
+                                 .getService();
+    }
+}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-10-24 08:54:22) [ASKER] target=answer
+
+Now produce the JSON only.

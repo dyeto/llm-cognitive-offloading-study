@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm working on migrating a retired data analyst's code AND processes into a repeatable procedure which is run"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I'm working on migrating a retired data analyst's code AND processes into a repeatable procedure which is run"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Understanding SQL Update - Sub-Select Grouped Results"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Understanding SQL Update - Sub-Select Grouped Results"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How can SUM be used here in a select statement without a GROUP BY clause?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Why the Str::ulid() method in Laravel always return the ulid in uppercase?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "I am using Laravel and when I get the result of this method"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Why the Str::ulid() method in Laravel always return the ulid in uppercase?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

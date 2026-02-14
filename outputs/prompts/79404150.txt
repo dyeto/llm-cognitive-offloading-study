@@ -1,0 +1,133 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79404150
+- CreatedAt: 2025-01-31 22:58:25
+- Tags: <php><wordpress><woocommerce><shortcode><elementor>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I create a "sold" page that automatically displays any out of stock products?
+
+<p>I am in the process of building my woo commerce store using wordpress and elementor but I've run into a wall as I don't know how (or if it's possible) to create a &quot;sold&quot; page that automatically showcases all of my sold listings based on their out of stock status--essentially creating a gallery/portfolio to help build customer trust.</p>
+<p>I've tried adding a couple variations of code that I found online to my theme files, notably:</p>
+<pre><code>/**
+ * @snippet       Display Out of Stock Products via Shortcode - WooCommerce
+ * @how-to        businessbloomer.com/woocommerce-customization
+ * @author        Rodolfo Melogli, Business Bloomer
+ * @compatible    WooCommerce 5
+ * @community     https://businessbloomer.com/club/
+ */
+   
+add_shortcode( 'out_of_stock_products', 'bbloomer_out_of_stock_products_shortcode' );
+   
+function bbloomer_out_of_stock_products_shortcode() {
+ 
+   $args = array(
+      'post_type' =&gt; 'product',
+      'posts_per_page' =&gt; -1,
+      'post_status' =&gt; 'publish',
+      'meta_query' =&gt; array(
+         array(
+            'key' =&gt; '_stock_status',
+            'value' =&gt; 'outofstock',
+         )
+      ),
+      'fields' =&gt; 'ids',
+   );
+    
+   $product_ids = get_posts( $args ); 
+   $product_ids = implode( &quot;,&quot;, $product_ids );
+    
+   return do_shortcode(&quot;[products ids='$product_ids']&quot;);
+ 
+}
+
+</code></pre>
+<p>But instead of showing my sold listings, this led to no results when I tried to use the shortcode to a container on my sold page, I believe I used</p>
+<pre><code>[products limit=&quot;6&quot; columns=&quot;3&quot; out_of_stock_products=&quot;true&quot;].
+</code></pre>
+<p>Any help would be appreciated, Thank you!!</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>This can be solved simply using <a href="https://github.com/woocommerce/woocommerce/blob/release/9.7/plugins/woocommerce/includes/shortcodes/class-wc-shortcode-products.php#L235" rel="nofollow noreferrer"><code>woocommerce_shortcode_products_query</code></a> filter hook.</p>
+<p>So if you are created a custom page &quot;Sold&quot;, you will have to define the desired page ID, title, or slug inside <a href="https://developer.wordpress.org/reference/functions/is_page/" rel="nofollow noreferrer"><code>is_page()</code></a> WordPress conditional function, to restrict the behavior to that page only, with &quot;products&quot; shortcode usage.</p>
+<p>The code:</p>
+<pre class="lang-php prettyprint-override"><code>add_filter( 'woocommerce_shortcode_products_query', 'products_shortcode_outofstock', 10, 3);
+function( $query_args, $attributes, $type ){
+    // Define below the desired Page ID, slug or title
+    if( is_page( 'sold' ) &amp;&amp; $type === 'products' ){
+        $query_args['meta_query'] = array( array(
+            'key'     =&gt; '_stock_status',
+            'value'   =&gt; 'outofstock',
+            'compare' =&gt; '=',
+        ) );
+    }
+    return $query_args;
+}
+</code></pre>
+<p>Code goes in functions.php file of your active child theme (or theme) or also in any plugin file.</p>
+<p>Then on that &quot;Sold&quot; page, you can use the &quot;products&quot; shortcode normally like:</p>
+<pre><code>[products limit=&quot;-1&quot; columns=&quot;3&quot; paginate=&quot;true&quot;]
+</code></pre>
+<p>It will display only out-of-stock products.</p>
+<p><strong>Related and references:</strong></p>
+<ul>
+<li><a href="https://stackoverflow.com/questions/45966402/display-only-in-stock-products-in-woocommerce-recent-products-shortcode/45967535#45967535">Display only &quot;in stock&quot; products in Woocommerce Recent Products shortcode</a></li>
+<li><a href="https://woocommerce.com/document/woocommerce-shortcodes/products/#available-product-attributes" rel="nofollow noreferrer">WooCommerce <code>[products]</code> shortcode &gt; Available product attributes</a></li>
+</ul>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-02-01 10:36:10) [OTHER] target=answer
+- (2025-02-01 20:53:04) [OTHER] target=answer
+
+Now produce the JSON only.

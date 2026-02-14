@@ -1,0 +1,215 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 62039719
+- CreatedAt: 2020-05-27 09:23:44
+- Tags: <jquery><css>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to apply a css class to all <TD> elements between two clicks on a html page?
+
+<p>I am implementing a planner web application. Basically, the user clicks on two dates and all dates between the two clicks will be selected.</p>
+
+<p>This should look as follows:
+User clicks on day 5:
+<a href="https://i.sstatic.net/dSlrp.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/dSlrp.png" alt="User clicks on day 5"></a></p>
+
+<p>Then he clicks on day 7:
+<a href="https://i.sstatic.net/uEwwg.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/uEwwg.png" alt="enter image description here"></a></p>
+
+<p>And day 6 is magically selected as well.</p>
+
+<p>The example above is simple in that three days from the same week are selected. But it must be possible to select multiple days across a weekend as well.</p>
+
+<p>First selection (before the weekend):
+<a href="https://i.sstatic.net/HgxhC.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/HgxhC.png" alt="enter image description here"></a></p>
+
+<p>Second selection (after the weekend, user selected day 12):
+<a href="https://i.sstatic.net/EuQHd.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/EuQHd.png" alt="enter image description here"></a></p>
+
+<p>Days 9 and 10 are weekend days, so they will not be selected. The problem is here: how to define the query to get <code>&lt;td&gt;</code> elements in rows of the table above the clicked element?</p>
+
+<p>Thusfar  I have come up with the following jquery code:</p>
+
+<pre><code> $(document).ready(function () {
+    $("td.elegible").click(function () {
+        $(this).children().filter("#event").toggleClass("event");
+    });
+});
+</code></pre>
+
+<p>The element being queried is:</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;tr&gt;
+  &lt;td class="elegible"&gt;
+   &lt;span class="number"&gt;@day.Date.Day&lt;/span&gt;
+   &lt;span id="event"/&gt;
+  &lt;/td&gt;
+ &lt;/tr&gt;</code></pre>
+</div>
+</div>
+</p>
+
+<p>This code will toggle the appearance of the green bar (indicating selection) and using this I can get days 5,6 and 7 selected too by clicking all three days. But how can I accomplish that when I just click day 5 and day 7 day 6 is selected as well? Moreover: how do I prevent all days before day 5 becoming selected when no other days have been selected before this?</p>
+
+<p>I tried several traversal functions (parent(),children(), find(), filter(), you name it) but I have been unable to get this working. Any nudge in the right direction would be very much appreciated. </p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-05-27 09:26:44) [OTHER] What framework are you using? Or is it simply Html?
+- (2020-05-27 09:26:59) [OTHER] *"Any nudge in the right direction"* - `.prevUntil()`
+- (2020-05-27 09:34:00) [ASKER] @JamesS It is a razor page.
+- (2020-05-27 09:35:14) [ASKER] @freedomn-m yes I am trying it with `prevUntil()`, but that will add the `event` class to all elements before day 5 when I select that.
+- (2020-05-27 09:37:08) [ASKER] @freedomn-m and `prevUntil`seems only to work for `<td>` elements within the same `<tr>` element, I cannot get it to work on previous rows on the `<table>`
+- (2020-05-27 09:37:21) [OTHER] Keep a reference to the day number in the HTML. On click, record the 2 clicked days based on the HTML element clicked, do the maths, apply to what is needed.
+- (2020-05-27 09:39:57) [OTHER] You really haven't provided enough information.  Nowhere in your question are multiple tr rows even implied.  You would use prevUntil *with* `.event` - that's the "until" part.  But no it won't work on mutliple TRs or multiple pages (which also isn't mentioned - maybe you have multiple pages, maybe you don't, it's not mentioned, neither was TRs.   The correct way to do this would be server side or
+...(TRUNCATED)
+- (2020-05-27 10:00:21) [ASKER] @freedomn-m I added more examples. I would prefer not sending anything to the server before the user has confirmed that the selected days indeed are the days he intended to select.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-05-27 10:44:45)
+<p>As I stated in a comment, it would be quite easy to achieve if you keep track of the day number in the HTML (as a data attribute for example).</p>
+
+<p>Below is a simple example. It allows selecting only 1 date, and dates in reverse order.</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>$(function() {
+
+  var d1, d2; // Days
+  var selectStarted = false; // Flag
+
+  $('.day').on('click', function() {
+
+    if (selectStarted === false) {
+
+      // Select first day
+      d1 = $(this).data('day');
+
+      // Set flag
+      selectStarted = true;
+
+    } else {
+
+      // Select second day
+      d2 = $(this).data('day');
+
+      var diff = 0;
+      var selected = [];
+
+      // Calculate days between
+      if (d2 &gt;= d1) {
+
+        diff = d2 - d1;
+        selected = Array.from(new Array(diff + 1), (x, i) =&gt; i + d1);
+        
+      } else {
+
+        diff = d1 - d2;
+        selected = Array.from(new Array(diff + 1), (x, i) =&gt; i + d2);
+      }
+
+      // Add selected class to each selected day
+      selected.forEach(function(day) {
+        $('[data-day="' + day + '"]').addClass('selected');
+      });
+
+      // Reset flag
+      selectStarted = false;
+    }
+
+  });
+
+});</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>td {
+  cursor: pointer;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+
+td.selected {
+  background-color: yellow;
+}
+
+td.weekend {
+  background-color: lightgray;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;table border="3" cellspacing="3" cellpadding="3"&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Mon&lt;/td&gt;
+    &lt;td&gt;Tue&lt;/td&gt;
+    &lt;td&gt;Wed&lt;/td&gt;
+    &lt;td&gt;Thu&lt;/td&gt;
+    &lt;td&gt;Fri&lt;/td&gt;
+    &lt;td&gt;Sat&lt;/td&gt;
+    &lt;td&gt;Sun&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day"&gt;&lt;/td&gt;
+    &lt;td class="day weekend" data-day="1"&gt;1&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="day" data-day="2"&gt;2&lt;/td&gt;
+    &lt;td class="day" data-day="3"&gt;3&lt;/td&gt;
+    &lt;t
+...(TRUNCATED)
+[Other Answer 1 Comments]
+  - (2020-05-28 05:55:33) [ASKER] Thanks, that works very well. I may post my own solutio later as well. Thanks for the nudges.
+
+[EDIT EVENTS] (limited)
+- (2020-05-27 09:58:12) [ASKER] target=question
+
+Now produce the JSON only.

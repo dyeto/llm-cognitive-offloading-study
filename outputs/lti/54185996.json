@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"There is simply no result at all... no error message.\""},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"I have tried to modify the coding\" and changed connection/API usage."},
+  "MO": {"value": 1, "evidence": "\"no result at all... no error message\" while running insertion."},
+  "EV": {"value": 1, "evidence": "\"Populating the table still does not work.\""},
+  "SC": {"value": 1, "evidence": "\"connection changed to mysqli_*\" and insertion call revised."},
+  "HR": {"value": 1, "evidence": "Responds in comments and asks: \"How do I avoid the loop?\""},
+  "RF": {"value": 1, "evidence": "\"I got the solution... had to write mysqli_query($conn,...)\"."}
+}

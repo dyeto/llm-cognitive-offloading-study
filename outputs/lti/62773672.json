@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have developed a package containing package controllers. Everything is loading and working fine, but currently the package"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2020-07-07 11:03:59) [OTHER] Do you have custom logic in your App\\Http\\Controllers\\Controller ?"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "If you need some specyfic logic in your package BaseController and the same logic in app BaseController"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "&lt;?php"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

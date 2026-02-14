@@ -1,0 +1,127 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 75330014
+- CreatedAt: 2023-02-02 23:32:01
+- Tags: <c#><asp.net-core><entity-framework-core>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Entity Framework : a second operation started on this context before a previous operation completed
+
+<p>I am working on a .NET project that uses Entity Framework and I am encountering threading issues with my <code>DbContext</code>. When multiple threads try to access the <code>DbContext</code> simultaneously, I am getting various exceptions such as</p>
+<blockquote>
+<p>A second operation started on this context before a previous operation completed. This is usually caused by different threads using the same instance of DbContext.</p>
+</blockquote>
+<p>I have tried several solutions, including creating a new instance of the <code>DbContext</code> for each thread, but I have not been able to resolve the issue.</p>
+<p>Here is a simplified version of the code that is causing the problem:</p>
+<pre><code>/// task processer
+public async Task ProcessAsync()
+{
+    var tasks = new List&lt;Task&gt;();
+
+    foreach (var task in IntradayTasks!.Concat(WeekdayTasks!)!)
+    {
+        tasks.Add(ProcessTaskAsync(task));
+    }
+      
+    await Task.WhenAll(tasks);
+}
+
+async Task ProcessTaskAsync(Core.Entities.Tasks tasks)
+{
+    await _semaphore.WaitAsync();
+
+    var scope = _serviceScopeFactory.CreateScope();
+    var logger = scope.ServiceProvider.GetRequiredService&lt;ILogger&lt;ITaskUnitOfWorkRepository&gt;&gt;();
+
+    ITaskUnitOfWorkRepository taskUnitOfWorkRepository = new TaskUnitOfWorkRepository(_dbContextFactory.CreateDbContext(), logger);
+    var taskManager = new TaskManagerDecorator(new TaskManager(taskUnitOfWorkRepository), taskUnitOfWorkRepository);
+    var logId = await taskManager.LogTaskEventAsync(tasks, CancellationToken.None);
+
+    ITaskStateContext taskStateContext = new TaskStateContext(new ProcessState(), taskUnitOfWorkRepository);
+
+    try
+    {
+        await taskStateContext.Process(tasks);
+        await TaskUtilities.InvokeTask(tasks.ClassName!, tasks.MetaData!, _serviceScopeFactory);
+        await taskStateContext.Complete(tasks);
+    }
+    catch (Exception ex)
+    {
+        await taskStateContext.Failed(tasks);
+        _logger.LogError(ex.ToString());
+    }
+    finally
+    {
+        await taskManager.LogTaskEventAsync(logId, tasks, CancellationToken.None);
+        _semaphore.Release();
+    }
+}
+</code></pre>
+<p>I would expect the <code>dbContext</code> not to throw any exceptions since each method call to process task creates it's own instance of <code>dbContext</code></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-02-03 00:21:57) [OTHER] Are you sure all those methods `await` for all context I/O?
+- (2023-02-03 01:13:53) [OTHER] Eliminating the obvious, but `_dbContextFactory.CreateDbContext()` actually new's up a DbContext, and isn't doing something like returning a cached reference or IoC provided  instance?
+- (2023-02-03 03:06:26) [OTHER] One bug I see: `var scope = `, should be `using var scope = `. Show also `TaskUtilities.InvokeTask` and actually you have to pass into this function `scope`.
+- (2023-02-03 07:11:05) [OTHER] Is your service Singleton ?
+- (2023-02-03 09:23:55) [OTHER] Like Steve said, you are not disposing it after each thread is completed, which can lead to the issue of multiple threads accessing the same instance of DbContext. Try warping the DbContext creation within a using statement.
+- (2023-02-03 09:34:45) [OTHER] @XiaotianYang, I have already mentioned that, `scope` should be disposed. `DbContext` created in scope will be disposed automatically.
+- (2023-09-06 18:43:03) [ASKER] disposing  TaskUtilities.InvokeTask fixed the issue
+
+Thanks!!
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-02-03 05:42:13) [OTHER] target=question
+- (2023-02-03 05:42:13) [OTHER] target=question
+
+Now produce the JSON only.

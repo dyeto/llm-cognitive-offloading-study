@@ -1,0 +1,120 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78802108
+- CreatedAt: 2024-07-27 18:04:02
+- Tags: <python><python-typing><pyright>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Literal type hint unavailable outside of the __init__ method
+
+<p>I am using VScode 1.91.1. It seems like it doesn't want to recognize Literal outside of the <code>__init__</code> method.</p>
+<p>Is there a way to have the right type throughout the class?</p>
+<pre class="lang-py prettyprint-override"><code>class MyDict(TypedDict):
+    my_var: Literal[&quot;a&quot;, &quot;b&quot;]
+
+class MyClass:
+    def __init__(self, my_dict: MyDict):
+        self.my_var = my_dict[&quot;my_var&quot;] # hovering over `my_var` here shows Literal[&quot;a&quot;, &quot;b&quot;]
+
+    def other_method(self):
+        self.my_var # hovering over it here shows &quot;str&quot;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2024-07-27 18:11:51) [OTHER] I don't think you are using Mypy, but rather Pyright via Pylance. That said, what is your question, then? Do you want to know how to type hint the attribute, or are you interested in why the type checker works that way?
+- (2024-07-27 18:12:25) [ASKER] yes, I'd like to have the right type on the attribute
+- (2024-07-27 18:19:53) [OTHER] You need to have `my_var: Literal["a", "b"]` directly inside `MyClass`, or type hint the attribute assignment (`self.my_var: Literal["a", "b"] = my_dict["my_var"]`). I'm sure this has been asked before; let me find a good dupe.
+- (2024-07-27 18:26:55) [ASKER] yes, that works, but it feels like a hack. why doesn't the type propagate to the rest of the class? it recognizes its being a `str` well enough
+- (2024-07-27 18:27:09) [OTHER] It's interesting that PyRight *drops* the literalness in `other_method`, when the assignment from `my_dict["my_var"]` is the only information available to infer any type for `self.my_var`.
+- (2024-07-27 18:29:28) [OTHER] @AnotherSherlock Well, since you didn't give it an explicit hint, it had to guess, and its guesses can't always be correct. There's nothing hacky about the solution I showed you; the former is even preferred.
+- (2024-07-27 18:29:48) [OTHER] To be clear, you *should* annotate `self.my_var` instead of relying on its type being inferred by the assignment. `__init__` is *one* way to initialize an instance of `MyClass`; its arguments should not be the source of ground truth.
+- (2024-07-27 18:36:23) [ASKER] fair enough. thank you
+
+[ACCEPTED ANSWER]
+<p>Another way you could try is the following:</p>
+<pre class="lang-py prettyprint-override"><code>from typing import Literal, TypedDict
+
+class MyDict(TypedDict):
+    my_var: Literal[&quot;a&quot;, &quot;b&quot;]
+
+class MyClass:
+    def __init__(self, my_dict: MyDict):
+        self._my_var: Literal[&quot;a&quot;, &quot;b&quot;] = my_dict[&quot;my_var&quot;]
+
+    @property
+    def my_var(self) -&gt; Literal[&quot;a&quot;, &quot;b&quot;]:
+        return self._my_var
+
+    def other_method(self):
+        # Now, type checkers should recognize `self.my_var` as `Literal[&quot;a&quot;, &quot;b&quot;]
+        print(self.my_var)  # Hovering over this should correctly show `Literal[&quot;a&quot;, &quot;b&quot;]
+</code></pre>
+<p>where you ensure the property method with <code>@property</code> that helps maintain the <code>Literal</code> type. By assigning <code>_my_var</code> with the specific <code>Literal</code> type and then exposing it through a property method, the type information is maintained consistently throughout the class. This approach ensures that type checkers and IDEs correctly recognize <code>self.my_var</code> as <code>Literal[&quot;a&quot;, &quot;b&quot;]</code>, keeping the type information intact and correctly propagated. I hope this is useful, if not I will try my best again to help you. Have a good coding bro :)))</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-07-27 19:05:07)
+<p>You need to hint the attribute in <code>MyClass</code> too</p>
+<pre class="lang-py prettyprint-override"><code>class MyClass:
+    my_var: Literal[&quot;a&quot;, &quot;b&quot;]
+
+    def __init__(self, my_dict: MyDict):
+        self.my_var = my_dict[&quot;my_var&quot;] # hovering over `my_var` here shows Literal[&quot;a&quot;, &quot;b&quot;]
+
+    def other_method(self):
+        self.my_var # hovering over it here now shows Literal[&quot;a&quot;, &quot;b&quot;]
+</code></pre>
+<p>This is because python typecheckers will not assume that a variable or an attribute has a <code>Literal</code> type unless you explicitely type it so, so it gets cast to <code>str</code></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-07-27 18:10:14) [OTHER] target=question
+- (2024-07-27 18:12:57) [ASKER] target=question
+
+Now produce the JSON only.

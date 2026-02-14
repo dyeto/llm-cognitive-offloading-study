@@ -1,0 +1,123 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78274280
+- CreatedAt: 2024-04-04 13:42:37
+- Tags: <java><spring><google-cloud-platform><google-cloud-pubsub>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+GCP PubSub Authorisation Issue In Java Using Service Account
+
+<p>I am facing below issue while publishing messages to various topics from one java service.</p>
+<blockquote>
+<p>exception is com.google.api.gax.rpc.PermissionDeniedException:
+io.grpc.StatusRuntimeException: PERMISSION_DENIED: User not authorized
+to perform this
+action.\ncom.google.cloud.spring.pubsub.core.PubSubDeliveryException:
+Publishing to
+projects/testing-development/topics/testing-bacd-testing-1 topic
+failed.; nested exception is
+com.google.api.gax.rpc.PermissionDeniedException:
+io.grpc.StatusRuntimeException: PERMISSION_DENIED: User not authorized
+to perform this action.\n\tat
+com.google.cloud.spring.pubsub.core.publisher.PubSubPublisherTemplate$1.onFailure(PubSubPublisherTemplate.java:111)\n\tat
+com.google.api.core.ApiFutures$1.onFailure(ApiFutures.java:68)\n\tat
+com.google.common.util.concurrent.Futures$CallbackListener.run(Futures.java:1074)\n\tat
+com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:30)\n\tat
+com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1213)\n\tat
+com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:983)\n\tat
+com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:771)\n\tat
+com.google.api.core.AbstractApiFuture$InternalSettableFuture.setException(AbstractApiFuture.java:95)\n\tat
+com.google.api.core.AbstractApiFuture.setException(AbstractApiFuture.java:77)\n\tat
+com.google.api.core.SettableApiFuture.setException(SettableApiFuture.java:52)\n\tat
+com.google.cloud.pubsub.v1.Publisher$OutstandingBatch.onFailure(Publisher.java:545)\n\tat
+com.google.cloud.pubsub.v1.Publisher$OutstandingBatch.access$1600(Publisher.java:512)\n\tat
+com.google.cloud.pubsub.v1.Publisher$3.onFailure(Publisher.java:488)\n\tat
+com.google.api.core.ApiFutures$1.onFailure(ApiFutures.java:68)\n\tat
+com.google.common.util.concurrent.Futures$CallbackListener.run(Futures.java:1074)\n\tat
+com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:30)\n\tat
+com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1213)\n\tat
+com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:983)\n\tat
+com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:771)\n\tat
+com.google.api.gax.retrying.BasicRetryingFuture.handleAttempt(BasicRetryingFuture.java:200)\n\tat
+com.google.api.gax.retrying.CallbackChainRetryingFuture$AttemptCompletionListener.handle(CallbackChainRetryingFuture.java:135)\n\tat
+com.google.api.gax.retrying.CallbackChainRetryingFuture$AttemptCompletionListener.run(CallbackChainRetryingFuture.java:117)\n\tat
+com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:30)\n\tat
+com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1213)\n\tat
+com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:983)\n\tat
+com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:771)\n\tat
+com.google.api.core.AbstractApiFuture$InternalSettableFuture.setException(AbstractApiFuture.java:95)\n\tat
+com.google.api.core.AbstractApiFuture.setException(AbstractApiFuture.java:77)\n\tat
+com.google.api.gax.grpc.GrpcExceptionCallable$ExceptionTransformingFuture.onFailure(GrpcExceptionCallable.java:97)\n\tat
+com.google.api.core.ApiFutures$1.onFailure(ApiFutures.java:68)\n\tat
+com.google.common.util.concurrent.Futures$CallbackListener.run(Futures.java:1074)\n\tat
+com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:30)\n\tat
+com.google.common.util.concurrent.AbstractFuture.executeListener(AbstractFuture.java:1213)\n\tat
+com.google.common.util.concurrent.AbstractFuture.complete(AbstractFuture.java:983)\n\tat
+com.google.common.util.concurrent.AbstractFuture.setException(AbstractFuture.java:771)\n\tat
+io.grpc.stub.ClientCalls$GrpcFuture.setException(ClientCalls.java:563)\n\tat
+io.grp
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-05-11 09:10:33)
+<p>The issue was <code>google cloud platform credentials</code> initialisation. we use service account and use its key in pods.</p>
+<p>So both the libraries were trying to initialise <code>gcp credentials</code> initialisation but one was having null credentials.</p>
+<p>We found out this by attaching remote debugger to a pod running in kubernetes.</p>
+<p>Although we still don't know why creds initialisation was not happening properly but we found a quick workaround to fix the problem by setting the environment variable <code>GOOGLE_APPLICATION_CREDENTIALS</code> and then another library located creds fine.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

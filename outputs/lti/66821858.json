@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I know this works (but it's not how I want to do it)"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried this"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "but got the following error"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I know this works (but it's not how I want to do it)"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Thanks in advance!"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

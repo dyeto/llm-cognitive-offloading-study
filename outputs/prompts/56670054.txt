@@ -1,0 +1,172 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 56670054
+- CreatedAt: 2019-06-19 14:26:11
+- Tags: <java><multithreading><swing>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 9
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+synchronize the states between multiple threads
+
+<p>I have a table and several bots (for now 2 only) that are trying to find the shortest path in the table from the starting point to the goal.</p>
+
+<p>Each bot is a thread that keeps the state of blocked and not-blocked cells in the table. </p>
+
+<p>Each thread is subscribed to other threads. When some thread performs and move, it sends notification to other threads that it has released the previously occupied cell and blocked another.</p>
+
+<p>It looks like this</p>
+
+<p><a href="https://i.sstatic.net/XxbUl.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/XxbUl.png" alt="enter image description here"></a></p>
+
+<p>The main loop of each thread looks like this</p>
+
+<pre><code>@Override
+public void run() {
+    // render original position
+    notifyObserver(ChangeStateEvent
+        .builder()
+        .identifier(npc.getIdentifier())
+        .newState(
+            NPCWalkState.builder()
+                .row(startVertex.getRow())
+                .column(startVertex.getColumn())
+                .build())
+        .build());
+    while (!startVertex.equals(goalVertex)) {
+        ThreadUtils.delaySeconds(speed);
+
+        Vertex nextStep = pathSearch.find(startVertex, goalVertex, cellStates).get(1);
+
+        ChangeStateEvent event = ChangeStateEvent.builder()
+            .identifier(npc.getIdentifier())
+            .newState(
+                NPCWalkState.builder()
+                    .row(nextStep.getRow())
+                    .column(nextStep.getColumn())
+                    .build())
+            .previousState(
+                NPCWalkState.builder()
+                    .row(startVertex.getRow())
+                    .column(startVertex.getColumn())
+                    .build())
+            .build();
+        notifyObserver(event);
+        startVertex = new Vertex(nextStep);
+    }
+}
+</code></pre>
+
+<p>And listener method looks like this</p>
+
+<pre><code>@Override
+public void receiveNotification(ChangeStateEvent data) {
+    if (null != data.getPreviousState()) {
+        // freed cells
+        int free_row = data.getPreviousState().getRow();
+        int free_column = data.getPreviousState().getColumn();
+        // blocked cells
+        int blocked_row = data.getNewState().getRow();
+        int blocked_column = data.getNewState().getColumn();
+
+        cellStates[free_row][free_column] = false;
+        cellStates[blocked_row][blocked_column] = true;
+    } else {
+        // blocked cells
+        int blocked_row = data.getNewState().getRow();
+        int blocked_column = data.getNewState().getColumn();
+
+        cellStates[blocked_row][blocked_column] = true;
+    }
+}
+</code></pre>
+
+<p><code>cellStates</code> is a basic boolean matrix</p>
+
+<pre><code>private boolean[][] cellStates;
+</code></pre>
+
+<p>But sometimes those moving bots are overlap each other - so they enter the same cells at the same time. In the end they achieve the desired destination.</p>
+
+<p><strong>However I'd like to get rid of this behaviour. How to achieve that?</strong> </p>
+
+<p>As far as I understand I should prevent search until the state of <code>cellState</code> is updated in <code>receiveNotification</code> message or prevent updating <code>cellState</code> if search started.</p>
+
+<p>I also don't exclude that the table itself is responsible for that overlapping - as it is subscribed to thread events too</p>
+
+<pre><code>@Override
+public void receiveNotification(ChangeStateEvent data) {
+    if (null != data.getPreviousState()) {
+        int previousRow = data.getPreviousState().getRow();
+        int previousColumn = data.getPreviousState().getColumn();
+        int currentRow = data.getNewState().getRow();
+        int currentColumn = data.getNewState().getColumn();
+        SwingUtilities.invokeLater(() -&gt; {
+            List&lt;T&gt; oldCellContent = (List&lt;T&gt;) table.getValueAt(previousRow, previousColumn);
+            oldCellContent.remove(data.getIdentifier());
+            table.setValueAt(oldCellContent, pr
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-06-19 14:35:58) [OTHER] The image you've posted indicates this is some sort of game. If so, wouldn't allowing arbitrary move orders be counter productive? Let's say the npc chase the player, shouldn't the player be allowed to always move first? That being said one solution might be to have the bots just calculate the next move and submit that to some single thread that sequentially tries to execute the moves and handles 
+...(TRUNCATED)
+- (2019-06-19 14:37:31) [OTHER] Events are delayed, you shouldn't use them to synchronize state in different places, that ultimately creates different state in different places. Think about 1 place (=thread) that decides all things and your bots ask that one manager whether they can advance into cell x/y through 2-way notifications. Or get rid of all the threads. They aren't the solution to everything.
+- (2019-06-19 14:38:09) [ASKER] @zapl so you suggest to use single table and provide synchronized access to that? or single event loop for all threads?
+- (2019-06-19 14:38:58) [ASKER] @Thomas player will act separately. they are not chasing - basically walking NPC on some street. I am planning to introduce pattern behaviour (like for example some convoy) but for now I have just A* path finding.
+- (2019-06-19 14:44:39) [OTHER] Either simply synchronized so that there is a single state object and bots need to lock it to change the global state or through notifications: Imagine 2 bots sending message like "advance to 2/2" to some manager thing. Now manager sequentially handles those messages, the first gets response "ok, you're 2/2", the second gets response "no, blocked, stay where you are" and it has to come up with a n
+...(TRUNCATED)
+- (2019-06-19 14:50:20) [ASKER] @zapl how to achieve that? I mean to notify back that it should recalculate the path? as far as I can see in my implementation this problem also exists.
+- (2019-06-19 15:02:41) [OTHER] @lapots - with a messaging queue shared between the state-management service and any/all participating entities, regardless of their thread status.  rather than all the threads being subscribed to one another, have them all subscribe to the single service to manage system state, resolve resource management conflicts.  one service per managed resource.
+- (2019-06-19 15:10:48) [ASKER] @theRiley but how it resolves the conflict when the thread sends notification to move (calculated it) but some thread was faster and has moved to the cell already?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-06-19 14:32:16) [ASKER] target=question
+
+Now produce the JSON only.

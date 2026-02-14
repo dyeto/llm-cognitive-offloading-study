@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "NSwag openapi2cscontroller: handle controller return type for errors"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "Is there a way to tell NSwag to generate controllers using Task&lt;ActionResult&gt; as method output instead of Task&lt;MyDTO&gt"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "NSwag openapi2cscontroller: handle controller return type for errors"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "&lt;Copy SourceFiles=&quot;@(Reference)&quot; DestinationFolder=&quot;$(OutDir)References&quot; /&gt"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

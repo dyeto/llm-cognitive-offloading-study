@@ -1,0 +1,167 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79074090
+- CreatedAt: 2024-10-10 11:03:28
+- Tags: <javascript><oop><prototype><delegation><enumerable>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Iterating Properties in Object Oriented JavaScript
+
+<p>I am trying to develop a more object oriented approach to my programming but have run into a problem. I thought it would be useful to group related properties in an object together with methods that operate on the properties.</p>
+<p>An example of this would be an object holding some properties with strings as values together with a method that can iterate over all of the (non-method) properties changing them to uppercase.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const myObj = {
+  prop1: "one",
+  prop2: "two",
+  myMethod: function() {
+    Object.keys(this).forEach(prop =&gt; {
+      if (typeof this[prop] !== "function"){
+        this[prop] = this[prop].toUpperCase();
+      }
+    });
+  },
+}
+
+console.log(myObj.prop1, myObj.prop2);
+myObj.myMethod();
+console.log(myObj.prop1, myObj.prop2);</code></pre>
+</div>
+</div>
+</p>
+<p>I would be happy with this if it was not for the need to have a conditional clause, <code>if (typeof this[prop] !== &quot;function&quot;){...}</code>, in order to prevent the method working on methods as well as properties. Although the conditional clause does work in this case you might have a case where you have some methods which you want other methods to operate on and there is a distinction (for you) between the methods you want to be operated on and those that do the operating.</p>
+<p>One way around using the conditional would be to put the properties you want to be acted on inside another object but then that means that when you use them you have a more complicated way of referencing them:</p>
+<pre><code>const myObj = {
+  props: {
+    prop1: &quot;one&quot;,
+    prop2: &quot;two&quot;,
+  }
+  myMethod: function() { ... }
+    });
+  },
+}
+</code></pre>
+<p>Now I would have to reference the properties as <code>myObj.props.prop1</code> instead of <code>myObj.prop1</code> which looks much better to me.</p>
+<p>I was wondering whether there is some common satisfactory way of addressing this issue and what other people think about it.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2024-10-10 11:29:45) [OTHER] Why does the conditional clause make you unhappy?
+- (2024-10-10 11:38:34) [OTHER] Is this *really* about OOP? How does it relate to any of the four pillars? Seems you just want to work with objects. Having an object != OO.
+- (2024-10-10 13:03:05) [ASKER] @VLAZ Some definitions of OOP would exclude my example but it conforms to this paragraph from MDN's discussion of OOP: "Object-oriented programming is about modeling a system as a collection of objects, where each object represents some particular aspect of the system. Objects contain both functions (or methods) and data. An object provides a public interface to other code that wants to use it but
+...(TRUNCATED)
+- (2024-10-10 13:24:03) [OTHER] @user3425506 Again "object" is not the only prerequisite to have OOP. Your question seems to only really concern "how do I enumerate certain properties". OOP is not really concerned with this question. Let's put it another way - can you have code that contains an object and *not* call it "object-oriented"? If we go with your definition then not. But that can't really be right. Note how MDN does fo
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2024-10-10 11:30:30)
+<p>You could always define your method as non-enumerable. Then, methods that act on properties through the <code>Object.keys</code> method will not affect it.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const myObj = {
+  prop1: "one",
+  prop2: "two"
+}
+
+Object.defineProperty(myObj, 'myMethod', {
+  enumerable: false,
+  value: () =&gt; Object.keys(myObj).forEach(prop =&gt; myObj[prop] = myObj[prop].toUpperCase())
+});
+
+console.log(Object.keys(myObj));
+
+console.log(myObj.prop1, myObj.prop2);
+myObj.myMethod();
+console.log(myObj.prop1, myObj.prop2);</code></pre>
+</div>
+</div>
+</p>
+<h3>References</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty" rel="nofollow noreferrer">Object.defineProperty</a></li>
+</ul>
+
+[Other Answer 1 Comments]
+  - (2024-10-10 11:36:18) [OTHER] How is this more OOP? It's just the same plain object handling of JS where you can tweak exposure of individual fields on an instance.
+  - (2024-10-10 11:40:38) [OTHER] It's not. It's a possible answer to OP's question, which is not actually about OOP...
+  - (2024-10-10 14:42:08) [ASKER] Thanks for your useful answer. @VLAZ It need not be "more" OOP than my question. It is as OOP as my question. My question is about OOP because placing methods and properties that are related to the same real world issue is a facet of OOP. Yes there are other facets but these do not have to be present in every line of code. My code example could be part of an OO code base or a non-OO code base so i
+...(TRUNCATED)
+
+[Other Answer 2] (score=0, created_at=2024-10-10 11:34:05)
+<p>You can simply set the enumerable property to false:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const myObj = {
+  prop1: "one",
+  prop2: "two",
+  myMethod: function() {
+    Object.keys(this).forEach(prop =&gt; {
+      console.log (prop,  this[prop], typeof this[prop] );
+    });
+  },
+}
+
+// change enumerable property :
+Object.defineProperty(myObj, 'myMethod', {enumerable: false} );
+
+ 
+myObj.myMethod();
+ </code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 2 Comments]
+  - (2024-10-10 11:36:38) [OTHER] How is this more OOP? It's just the same plain object handling of JS where you can tweak exposure of individual fields on an instance.
+  - (2024-10-10 11:45:41) [OTHER] @VLAZ I don't pretend that!
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

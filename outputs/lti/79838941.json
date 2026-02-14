@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "In my app I need to draw a lot of polygons fast, for this I am using the"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "// Set a background"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2025-12-05 13:48:50) [OTHER] You need to imagine this working in the same way as an old-school _plotter_ would"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2025-12-05 13:56:58) [ASKER] Sorry but I still don't fully see why an old school plotter would extend beyond"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

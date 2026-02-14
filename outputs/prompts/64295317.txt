@@ -1,0 +1,179 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 64295317
+- CreatedAt: 2020-10-10 15:50:00
+- Tags: <javascript><html><css>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Sticky user input and button next to each other css
+
+<p>so I'm trying to make a user input and a button appear next to one another. And make them sticky, so as you scroll they remain on the screen at the top. I've tried the float: left method and display:inline-block. I can't seem to work out how to do it. Code below</p>
+<pre><code>&lt;div id=&quot;user-input-and-button&quot;&gt;
+    &lt;input id=&quot;user-input&quot; /&gt;     
+    &lt;button id=&quot;send-button&quot; onClick={writeUserData}&gt;send&lt;/button&gt; }
+&lt;/div&gt;
+</code></pre>
+<p>I've tried:</p>
+<pre><code>#user-input{
+  width: 70%;
+float:left;
+height:auto;
+padding: 12px 20px;
+border: 1px solid #2c2c2c;
+border-radius: 40px;
+font-size: calc(5px + 4vmin);
+position:fixed;
+
+}
+
+
+#send-button{
+float:left;
+width: 7%;
+height:auto;
+  min-height: 30px;
+  min-width: 30px;
+  position:fixed;
+
+}
+</code></pre>
+<p>And:</p>
+<pre><code>#user-input{
+  width: 70%;
+height:auto;
+padding: 12px 20px;
+border: 1px solid #2c2c2c;
+border-radius: 40px;
+font-size: calc(5px + 4vmin);
+position:fixed;
+display:inline-block;
+}
+
+
+#send-button{
+width: 7%;
+height:auto;
+  min-height: 30px;
+  min-width: 30px;
+  position:fixed;
+  display:inline-block;
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.group{
+position:fixed;
+top:0;
+background:gray;
+padding:10px;
+width:100%;
+}
+.mt{
+margin-top:50px;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;div id="user-input-and-button" class="group"&gt;
+      &lt;input id="user-input" /&gt;     
+     &lt;button id="send-button" onClick={writeUserData}&gt;send&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="mt"&gt;
+&lt;p&gt;
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+&lt;/p&gt;
+&lt;p&gt;
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+&lt;/p&gt;
+&lt;p&gt;
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and g
+...(TRUNCATED)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-10-10 16:05:20)
+<p>You can make them side by side with <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex" rel="nofollow noreferrer"><code>display: flex</code></a>. As for sticking, use <a href="https://medium.com/@elad/css-position-sticky-how-it-really-works-54cd01dc2d46" rel="nofollow noreferrer"><code>position: sticky</code></a>.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-css lang-css prettyprint-override"><code>body {
+  height: 200vh;
+  margin: 0;
+}
+
+#user-input-and-button {
+  display: flex;
+  position: sticky;
+  top: 0;
+}
+
+#user-input {
+  padding: 12px 20px;
+  border: 1px solid #2c2c2c;
+  border-radius: 40px;
+  font-size: calc(5px + 4vmin);
+}
+
+#send-button {
+  min-height: 30px;
+  min-width: 30px;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;div id="user-input-and-button"&gt;
+  &lt;input id="user-input"/&gt;
+  &lt;button id="send-button"/&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-10-10 15:56:25) [OTHER] target=question
+
+Now produce the JSON only.

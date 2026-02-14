@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "(2024-01-17 19:14:30) [ASKER] Thanks. If I'm just running a service in a container, for example..after enabling source map"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "How to read typescript error stack traces correctly?"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Also, the stack trace of any error should eventually tell me a function failed on filexyz.js:123:45"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How to read typescript error stack traces correctly?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,251 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79046242
+- CreatedAt: 2024-10-02 10:06:44
+- Tags: <javascript><vue.js><vuejs3><vuetify.js>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Form input flow breaks when emit is called on blur
+
+<p>In Vue 3, when emitting an event from child to parent to update refs and subsequently refresh the props of the child the form control flow breaks i.e. tabindex or <code>[tab]</code>ing between fields doesn't work. My code is roughly setup as follows:</p>
+<p><code>Parent.vue</code></p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import Child from './Child.vue'
+const connection = ref(null)
+
+const change = (updated) =&gt; {
+    connection.value = updated
+}
+&lt;/script&gt;
+&lt;template&gt;
+    &lt;Child :connection=&quot;connection&quot; @update=&quot;change&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+<p><code>Child.vue</code></p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const props = defineProps({
+    connection: Object,
+})
+
+const emit = defineEmits(['update'])
+
+const a = ref(props.connection?.a)
+const b = ref(props.connection?.b)
+const c = ref(props.connection?.c)
+
+const update = () =&gt; {
+    emit('update', {
+        a: a.value,
+        b: b.value,
+        c: c.value,
+    })
+}
+&lt;/script&gt;
+&lt;template&gt;
+    &lt;input v-model=&quot;a&quot; @blur=&quot;update&quot; /&gt;
+    &lt;input v-model=&quot;b&quot; @blur=&quot;update&quot; /&gt;
+    &lt;input v-model=&quot;c&quot; @blur=&quot;update&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+<p>I'm guessing due to it being an object that it breaks the the flow as it re-renders the whole child and loses focus. Question is how can I update the object and keep the focus the same?</p>
+<p>Side note: I don't want to emit individual model value events like below because I don't want the parent to have to deal with every property since I'm creating several distinct <code>Child</code> vues for different forms.</p>
+<pre><code>&lt;script setup&gt;
+defineProps({
+  firstName: String,
+  lastName: String
+})
+
+defineEmits(['update:firstName', 'update:lastName'])
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;input
+    type=&quot;text&quot;
+    :value=&quot;firstName&quot;
+    @input=&quot;$emit('update:firstName', $event.target.value)&quot;
+  /&gt;
+  &lt;input
+    type=&quot;text&quot;
+    :value=&quot;lastName&quot;
+    @input=&quot;$emit('update:lastName', $event.target.value)&quot;
+  /&gt;
+&lt;/template&gt;
+</code></pre>
+<p>This would lead to a parent like this and I'll end up having to handle a-z</p>
+<pre><code>...
+&lt;Child 
+    v-model:a=&quot;connection.a&quot;  
+    v-model:b=&quot;connection.b&quot;
+    v-model:c=&quot;connection.c&quot;
+...
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Try to simplify the Child component state with a writable computed that get the prop values and emit the new values when it's mutated :</p>
+<pre class="lang-html prettyprint-override"><code>&lt;script setup&gt;
+import { computed } from 'vue'
+
+const props = defineProps({
+  modelValue: Object,
+})
+
+const emit = defineEmits(['update:modelValue'])
+
+const model = computed({
+  get: () =&gt; props.modelValue,
+  set: (val) =&gt; {
+   
+    emit('update:modelValue', val)
+  }
+})
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;input v-model=&quot;model.a&quot; @blur=&quot;update&quot; /&gt;
+  &lt;input v-model=&quot;model.b&quot; @blur=&quot;update&quot; /&gt;
+  &lt;input v-model=&quot;model.c&quot; @blur=&quot;update&quot; /&gt;
+&lt;/template&gt;
+
+</code></pre>
+<p>Parent component :</p>
+<pre class="lang-html prettyprint-override"><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import Child from './Child.vue'
+const connection = ref({})
+
+&lt;/script&gt;
+&lt;template&gt;
+    &lt;Child v-model=&quot;connection&quot;  /&gt;
+&lt;/template&gt;
+</code></pre>
+<p><strong><a href="https://play.vuejs.org/#eNqdU02P0zAQ/SuWL81KJT3AKUpXwKoHOLArQFwwhzSZdl0c2/JHqRTlvzPjbD4Wlh44tInnvTcfmeeOv7M2P0fgBS997aQNzEOI9lZo2VrjAuuYgwPr2cGZlq2Qupqgu0epmicg36QT5UJCbbQPDP811EEazbaUJev6G6GFLjdDKSxSBmitqgLgO2Ndt9T0PcXKvdsksBzKnV+1pgG1FXymCs6IU26mbHzNg0fCQR7zkzca5+soCalaKxW4e0tKL3jBEkJYpZT59THFgouwHuP1I9Q/X4if/IVigj848ODOIPiEhcodIQzw7ssnuOD7BOIIUSH7CvgZvFFxmI5o76NusO0FL3X7Ia1C6uNXv7sE0H4ciholZp/4guNi7q6MPrf7On+TdEL3+BWnrf7tELfwCH3VGKB5bhRk0G9wg3XGejRCAwep4YFOWUcwY2mj3yoVoWD3+xMudU0AuuVZBmhlmBLs8OCz76toG1x4MadY/fhDliDUjT2OVXHegmU3bHs79JbPOVJ5RoMi41ypRHqSMfIo7gZyZY4JHOPUX/ZCQ2s2s/p5sPka0GG+CIlXSo3NLtyennmFVn+7V9FhZCg0eP+aZv8fmvrfmuUt638Dp99zcQ==" rel="nofollow noreferrer">LIVE DEMO</a></strong></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2024-10-03 00:35:07) [ASKER] Thx, I struggle to get `emit('update:modelValue', val)` to fire so that it can be handled in the parent
+- (2024-10-07 08:55:21) [OTHER] Unfortunately you're using a computed getter/setter and it will not behave as you intend it to.  these are only intended for primitives.
+
+replace the content of App.vue with the below:
+
+```
+<script setup>
+import { ref } from 'vue'
+import Child from './Child.vue'
+const connection = ref({})
+const observation = ref(false)
+const observeResult = () => { observation.value = true }
+</script>
+<template>
+ 
+...(TRUNCATED)
+- (2024-10-07 09:28:49) [OTHER] which is only intended for primitives? @JayEdwards
+- (2024-10-07 09:59:51) [OTHER] https://developer.mozilla.org/en-US/docs/Glossary/Primitive
+- (2024-10-07 10:02:49) [OTHER] I know that, but which is intended to be used with primitives?
+- (2024-10-07 10:19:26) [OTHER] computed getters and setters are intended (whether deliberately or implicitly) for primitives. 
+
+I talk about strategies for handling objects as v-models here, if you're still looking for a solution: https://stackoverflow.com/questions/79042840/vue-v-model-with-objects/79047600#79047600
+- (2024-10-07 10:29:01) [OTHER] @JayEdwards thanks, I'll investigate more on the subject
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-10-03 14:42:47)
+<p>The answer from @boussadjra-brahim was useful and led me to this solution. I preferred the code below as I could transform data going back and forth between parent and child as illustrated by the split-join on ref <code>c</code>.</p>
+<pre><code>&lt;script setup&gt;
+import { computed } from 'vue'
+
+const props = defineProps({
+  modelValue: Object,
+})
+
+const a = ref(props.modelValue?.a)
+const b = ref(props.modelValue?.b)
+const c = ref(props.modelValue?.c?.join(', '))
+
+const emit = defineEmits(['update:modelValue'])
+
+const update = () =&gt; {
+  props.modelValue.a = a.value
+  props.modelValue.b = b.value
+  props.modelValue.c = c.value?.split(',')
+    .map((s) =&gt; s.trim())
+    .filter(Boolean) || []
+
+  emit('update:modelValue', props.modelValue)
+}
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;input v-model=&quot;a&quot; @blur=&quot;update&quot; /&gt;
+  &lt;input v-model=&quot;b&quot; @blur=&quot;update&quot; /&gt;
+  &lt;input v-model=&quot;c&quot; @blur=&quot;update&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+<p>Parent component :</p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import Child from './Child.vue'
+const connection = ref({})
+
+const update = (updated) =&gt; {
+  connection.value = updated
+  // some other ref mods
+}
+
+&lt;/script&gt;
+&lt;template&gt;
+    &lt;Child v-model=&quot;connection&quot; update:model-value=&quot;update&quot;  /&gt;
+&lt;/template&gt;
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-10-07 09:30:30) [OTHER] target=answer
+- (2024-10-07 09:31:35) [OTHER] target=question
+
+Now produce the JSON only.

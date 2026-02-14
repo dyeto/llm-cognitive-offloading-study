@@ -1,0 +1,124 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 59432584
+- CreatedAt: 2019-12-21 00:14:41
+- Tags: <python><amazon-s3><boto3><hpc><snakemake>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Snakemake Running Remote File Downloads on a Cluster
+
+<p>I am trying to download dozens of large files (10-25 GB each) from some public S3 buckets. I am doing this in the context of an HPC cluster that has limited quota for user storage. Typically, I have my Snakemake pipelines under my user directory, but include a symlinked folder (<code>data</code>) where large files go. </p>
+
+<p>I tried to run something like the following:</p>
+
+<pre class="lang-python prettyprint-override"><code>from snakemake.remote.S3 import RemoteProvider as S3RemoteProvider
+
+S3 = S3RemoteProvider()
+
+rule all:
+  input: 
+    "data/bam/3_month/10X_P4_0.bam", 
+    "data/bam/3_month/10X_P4_1.bam", 
+    "data/bam/3_month/10X_P4_2.bam"
+
+rule bam_download_s3:
+  input:
+    bam=lambda wcs: S3.remote("czb-tabula-muris-senis/10x/%s/%s/possorted_genome_bam.bam" % (wcs.age, wcs.sample))
+  output:
+    "data/bam/{age}/{sample}.bam"
+  shell:
+    """
+    cp {input.bam} {output}
+    """
+</code></pre>
+
+<p>although with a scaled-up version where I'm basically downloading everything and am doing this with a <code>--cluster</code> and <code>-j</code> flags.</p>
+
+<p>I expected this to push out multiple jobs to my cluster and have each download their assigned files. Instead, Snakemake started downloading each file in the local process and into the local folder using the bucket path. I didn't wait for it to exhaust my quota (which it easily would have), but it looked like the cluster jobs would ultimately only copy the local files.</p>
+
+<p><strong>Is there a way directly in Snakemake to push the downloading to cluster jobs and specify where that downloading is done?</strong></p>
+
+<p>I can think of some workarounds: E.g., creating a symlinked folder with the bucket name as an alias for Snakemake to dump the temporary files into. Or abandoning Snakemake's RemoteProvider altogether (other than verifying the file exists) and using a separate CLI tool to pull down from S3. However, this all breaks the veneer of transparent usage across remotes that Snakemake seems aimed at providing.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-12-21 00:23:02) [OTHER] Per the [documentation](https://snakemake.readthedocs.io/en/stable/snakefiles/remote_files.html#amazon-simple-storage-service-s3), "It is important to note that you must have credentials (access_key_id and secret_access_key) which permit read/write access." Do you have your AWS credentials set up? What happens when you run `aws sts get-caller-identity` on the command line?
+- (2019-12-21 00:27:32) [ASKER] @charlesreid1 yeah credentials are fine (Boto3 autoloads them correctly). It downloads, just not in a good place and not in the actual cluster jobs.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-12-21 12:38:18)
+<p>I cannot test this but maybe it's ok:</p>
+
+<pre><code>remote_bam = "czb-tabula-muris-senis/10x/{age}/{sample}/possorted_genome_bam.bam"
+
+rule bam_download_s3:
+    input:
+        # Some logic to only check the remote file exists and is older than output. 
+        # `stay_on_remote= True` may do the trick
+        bam=S3.remote(remote_bam, stay_on_remote=True)
+    output:
+        bam="data/bam/{age}/{sample}.bam"
+    params:
+        # use this for the wildcard substitution
+        bam=remote_bam
+    run:
+        os.chdir(os.path.dirname(output.bam)) # move to dir with lots of space 
+        S3.remote(params.bam) # do the actual download
+        os.rename(params.bam, output.bam) # move file to final destination
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2019-12-31 03:06:39) [ASKER] Thanks for the suggestion! This is helpful (it postpones download), but unfortunately doesn't work. I've updated it to address its minor errors, but generally, running `S3.remote()` doesn't automatically trigger downloading. I've tried making it work by pulling out the remote object (`S3.remote(params.bam).flags['remote_object'].download()`), but that fails too. To me it seems just directly using 
+...(TRUNCATED)
+
+[EDIT EVENTS] (limited)
+- (2019-12-21 00:18:37) [OTHER] target=question
+- (2019-12-31 03:03:39) [ASKER] target=answer
+
+Now produce the JSON only.

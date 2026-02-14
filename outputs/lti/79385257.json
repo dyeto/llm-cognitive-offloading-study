@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am working with an EF Core application where I have a table structure like this"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "I cannot use ToList() or AsEnumerable() for performance reasons, as I will be dealing with a large dataset"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried creating indexes and running above query but it didnt worked out as well for me"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I tried creating indexes and running above query but it didnt worked out as well for me"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How to perform case-insensitive JSONB search with EF Core and PostgreSQL?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

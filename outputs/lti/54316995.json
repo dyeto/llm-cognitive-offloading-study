@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"always get an exception\" with MockMVC redirectUrlPattern."},
+  "PL": {"value": 1, "evidence": "\"I've seen this question... write my test according to answers\"."},
+  "EN": {"value": 1, "evidence": "\"I've also tried variations\" of multiple Ant patterns."},
+  "MO": {"value": 1, "evidence": "\"java.lang.AssertionError: No Ant-style path pattern\" stack trace shown."},
+  "EV": {"value": 1, "evidence": "\"Pattern '/courses/?/edit' works ok\" but needs digits-only."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Targeted troubleshooting question with detailed attempts and version info."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

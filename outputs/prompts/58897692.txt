@@ -1,0 +1,181 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 58897692
+- CreatedAt: 2019-11-17 05:09:34
+- Tags: <java><arraylist><linked-list><set>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Set values are getting updated in all the list variables
+
+<p>I have a complex structure like </p>
+
+<pre><code>ArrayList&lt;LinkedList&lt;Struct&gt;&gt;
+</code></pre>
+
+<p>In my main class I have 2 nested classes as below</p>
+
+<pre><code>  static class struct {
+
+            private String name;
+            Set&lt;String&gt; rights = new HashSet&lt;String&gt;();
+//getters and setters
+    }
+    static class Graph {
+            ArrayList&lt;LinkedList&lt;struct&gt;&gt; adjListArray;
+
+            Graph() {
+                adjListArray = new ArrayList&lt;&gt;();
+            }
+        }
+</code></pre>
+
+<p>addEdge function</p>
+
+<pre><code>    static void addEdge(Graph graph, String src, String dest, Set&lt;String&gt; rights) {
+// code for creating a src block if it is not present and adding dest to it as below
+    struct destStruct = new struct();
+            destStruct.setName(dest);
+            destStruct.setRights(rights);
+            graph.adjListArray.get(getIndexOf(graph, src)).add(destStruct); // getIndexof is a function which will return the list index whose first element name is equal to src
+    }
+</code></pre>
+
+<p>I am passing these values from main function</p>
+
+<pre><code>public static void main(String args[]) {
+        Graph graph = new Graph();
+        Set&lt;String&gt; rights = new HashSet&lt;String&gt;();
+        rights.add("T");
+        rights.add("G");
+        addEdge(graph, "A", "V", rights);
+        rights.clear();
+        rights.add("G");
+        addEdge(graph, "B", "V", rights);
+        printGraph(graph);
+}
+</code></pre>
+
+<p>printGraph function</p>
+
+<pre><code>static void printGraph(Graph graph) {
+        for (LinkedList&lt;struct&gt; list : graph.adjListArray) {
+            for (struct var : list) {
+                System.out.println(
+                        "src=" + list.get(0).getName() + " dest=" + var.getName() + " rights=" + var.getRights());
+            }
+            System.out.println("\n");
+        }
+    }
+</code></pre>
+
+<p>The output is</p>
+
+<pre><code>src=A dest=A rights=[]
+src=A dest=V rights=[G]
+
+
+src=B dest=B rights=[]
+src=B dest=V rights=[G]
+</code></pre>
+
+<p>but expected output is </p>
+
+<pre><code>src=A dest=A rights=[]
+src=A dest=V rights=[T, G]
+
+
+src=B dest=B rights=[]
+src=B dest=V rights=[G]
+</code></pre>
+
+<p>I couldn't understand why rights of edge (A,V) got updated with the rights of rights of (B,V). When I send only (A,V) from main I am getting the values correctly as</p>
+
+<pre><code>src=A dest=A rights=[]
+src=A dest=V rights=[T, G]
+</code></pre>
+
+<p>Wanted to understand why this is happening and how to resolve this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-11-17 05:20:08) [OTHER] Please show the code in `printGraph(graph);`
+- (2019-11-17 05:25:07) [ASKER] printGraph function is also added
+
+[ACCEPTED ANSWER]
+<p><strong>List.clear()</strong>  </p>
+
+<p><strong>clear()</strong> will go through the underlying Array and set each entry to null.</p>
+
+<p>using <code>rights.clear()</code> You have removed the reference pointing to :-  </p>
+
+<pre><code>rights.add("T");        
+rights.add("G");
+</code></pre>
+
+<p>in <strong>graph</strong> you have to create a new copy of rights for your changes to show otherwise using <code>clear()</code> will remove all the existing references from the memory.</p>
+
+<p>update the addEdge method:-</p>
+
+<pre class="lang-java prettyprint-override"><code>static void addEdge(Graph graph, String src, String dest, Set&lt;String&gt; rights) {
+           Set&lt;String&gt; copyRights = new HashSet&lt;&gt;(rights); //create a new copy of rights.
+            struct destStruct = new struct();
+                    destStruct.setName(dest);
+                    destStruct.setRights(copyRights);
+                    graph.adjListArray.get(getIndexOf(graph, src)).add(destStruct); // getIndexof is a function which will return the list index whose first element name is equal to src
+}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2019-11-17 05:35:47) [OTHER] https://stackoverflow.com/q/40480/4007703 read this for a better understanding.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-11-17 05:24:32) [ASKER] target=question
+- (2019-11-17 05:32:10) [OTHER] target=answer
+- (2019-11-17 05:41:12) [OTHER] target=answer
+- (2019-11-17 13:47:34) [OTHER] target=question
+
+Now produce the JSON only.

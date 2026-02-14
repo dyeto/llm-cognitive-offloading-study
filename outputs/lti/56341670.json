@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Wants on-the-fly objects with mutable fields, methods, and clean constructor-like syntax."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Implemented `QuickObject` plus `with_methods` using `types.MethodType`."},
+  "MO": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EV": {"value": 1, "evidence": "\"It works and looks clear but seems a little bit bizarre\"."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Clarifies concern in comments and asks for better/standard approach."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

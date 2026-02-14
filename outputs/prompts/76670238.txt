@@ -1,0 +1,215 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 76670238
+- CreatedAt: 2023-07-12 11:51:03
+- Tags: <c++><c++20><constexpr><consteval>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Is it possible to raise compile error when string is too long without macros in C++20 or lower?
+
+<p>I am writing a simple fixed length string struct. In runtime, if you assign strings that are too long, I will just silently truncate them. This is for embedded and the string are to be displayed on a display of limited size, so they would get cropped one way or another.</p>
+<p>I thought that it would be neat though, to fail compilation if one tries to assign too long string in compile time. By that I mean calling either of these:</p>
+<pre><code>fixed_str str = &quot;bla bla&quot;;
+fixed_str str2 {&quot;bla bla&quot;};
+// and possibly also
+fixed_str str3 = std::string_view{&quot;bla bla&quot;};
+fixed_str str3 {std::string_view{&quot;bla bla&quot;}};
+</code></pre>
+<p>So the idea was something like this:</p>
+<pre><code>
+template&lt;size_t length&gt;
+struct fixed_str final
+{
+  constexpr static auto max_length = length;
+  static constexpr const char zero_char = 0;
+
+  constexpr fixed_str()
+  {
+    chars[0] = 0;
+  }
+
+  constexpr fixed_str(const char* str)
+  {
+    this-&gt;operator=(str);
+  }
+
+  fixed_str&amp; operator=(const char* str)
+  {
+    if (str)
+    {
+      auto len = std::char_traits&lt;char&gt;::length(str);
+      auto real_len = std::min(len, length);
+      if (std::is_constant_evaluated())
+      {
+        static_assert(len &lt;= length, &quot;Cannot fit the string into static buffer&quot;);
+        for (size_t i = 0; i &lt; real_len; ++i)
+        {
+          chars[i] = str[i];
+        }
+      }
+      else
+      {
+        memcpy(chars.data(), str, real_len);
+      }
+      chars[real_len] = 0;
+    }
+    else
+    {
+      chars[0] = 0;
+    }
+    return *this;
+  }
+
+  std::array&lt;char, length + 1&gt; chars;
+
+  constexpr operator std::string_view() const
+  {
+    return { chars.data() };
+  }
+}
+</code></pre>
+<p>However, it is not possible to use function argument or anything derived from it as a <code>static_assert</code> argument it seems. This would still fail even if I marked the overload <code>consteval</code> meaning it would only execute at compile time.</p>
+<p>I was wondering if there is a way around that without macros. I did find this macro [in another answer][1]:</p>
+<pre><code>#include &lt;assert.h&gt;
+#include &lt;type_traits&gt;
+
+#define constexpr_assert(expression) do{if(std::is_constant_evaluated()){if(!(expression))throw 1;}else{assert(!!(expression));}}while(0)
+</code></pre>
+<p>However I dislike macros since they cannot be wrapped in namespaces and can conflict with other definitions, especially if copied from stackoverflow. Is there a trick that uses C++ directly?</p>
+<p>I tried a few things with making a <code>consteval</code> function that tries to convert the argument to constant expression but I got the same errors.
+[1]: <a href="https://stackoverflow.com/a/76370540/607407">https://stackoverflow.com/a/76370540/607407</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-07-12 11:54:32) [OTHER] For literal string constants, you can use template functions to be passed references to the arrays. Then a `static_assert` to compare its length to the `fixed_string` length. For non-literal strings it's not possible to do compile-time checking.
+- (2023-07-12 11:58:02) [OTHER] Add a `template<std::sizt+t N> fixed_str& operator=(const char(&str)[N])`?  Then you can check if `N` exceeds your limit
+- (2023-07-12 12:03:25) [ASKER] @Someprogrammerdude yes, I am only interested in literal constants, although `string_view` produced from one would be neat as well.
+- (2023-07-12 12:05:39) [OTHER] Then the solution mentioned by me (and shown in part by @NathanOliver-IsonStrike) is a posibility.
+- (2023-07-12 12:39:00) [ASKER] @Someprogrammerdude It works indeed, but only if I do NOT implement `const char*` constructor, otherwise it will always call that one. Do you know how to ensure `const char[X]` ctor is called preferably?
+- (2023-07-12 12:54:21) [OTHER] Perhaps through template specialization? See e.g. [this example](https://godbolt.org/z/vhj3K9qTK).
+
+[ACCEPTED ANSWER]
+<blockquote>
+<p>I am only interested in literal constants</p>
+</blockquote>
+<p>In that case, you could add a helper function to turn a string literal into a <code>std::array&lt;char, length + 1&gt;</code>:</p>
+<pre class="lang-cpp prettyprint-override"><code>template &lt;std::size_t N&gt;
+    requires(N &lt;= length + 1)  // compiletime length check
+static constexpr std::array&lt;char, length + 1&gt; to_array(const char (&amp;str)[N]) noexcept {
+    // turn the char[N] into a std::array&lt;char, length + 1&gt;
+    return [&amp;str]&lt;std::size_t... I&gt;(std::index_sequence&lt;I...&gt;) {
+        return std::array{(I &lt; N ? str[I] : '\0')...};
+    }(std::make_index_sequence&lt;length + 1&gt;());
+}
+</code></pre>
+<p>With that, your constructor and assignment operator would become:</p>
+<pre class="lang-cpp prettyprint-override"><code>template &lt;std::size_t N&gt;
+constexpr fixed_str(const char (&amp;str)[N]) noexcept : chars{to_array(str)} {}
+
+template &lt;std::size_t N&gt;
+constexpr fixed_str&amp; operator=(const char (&amp;str)[N]) noexcept {
+    chars = to_array(str);
+    return *this;
+}
+</code></pre>
+<p><a href="https://godbolt.org/z/455qYzWa1" rel="nofollow noreferrer">Demo</a></p>
+<hr />
+<p>If you need to combine it with taking C strings with unknown length at runtime, you could add a <code>concept</code> ...</p>
+<pre class="lang-cpp prettyprint-override"><code>template &lt;class T&gt;
+concept char_pointer =
+    std::is_pointer_v&lt;T&gt; &amp;&amp;
+    std::is_same_v&lt;std::remove_cvref_t&lt;std::remove_pointer_t&lt;T&gt;&gt;, char&gt;;
+</code></pre>
+<p>... and with that a constructor and assignment operator:</p>
+<pre class="lang-cpp prettyprint-override"><code>fixed_str(char_pointer auto str) {
+    std::strncpy(chars.data(), str, length);
+    chars[length] = '\0';
+}
+
+fixed_str&amp; operator=(char_pointer auto str) {
+    std::strncpy(chars.data(), str, length);
+    chars[length] = '\0';
+    return *this;
+}
+</code></pre>
+<p><a href="https://godbolt.org/z/jbzTGxrd7" rel="nofollow noreferrer">Demo</a></p>
+<hr />
+<p>I'd also add a deduction guide to be able to create <code>fixed_str</code>ings from string literals/arrays without specifying the lengh:</p>
+<pre class="lang-cpp prettyprint-override"><code>// deduction guide
+template&lt;std::size_t N&gt;
+fixed_str(const char(&amp;)[N]) -&gt; fixed_str&lt;N - 1&gt;; // -1 for null terminator
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2023-07-12 12:48:08) [ASKER] This is much nicer than my for loop solution, thanks a lot. However I have one problem with either - the compiler seems to prefer `const char*` ctor/assignment and ignores this one if I define them. Is there a way around that? It happens even if I do not define them as `constexpr`, it will rather do it in compile time than use the `const char[x]` version.
+- (2023-07-12 13:38:40) [OTHER] @TomášZato You're welcome. Did you manage to solve that using Someprogrammerdudes example? If not, I'll have a go at it in a few hours.
+- (2023-07-12 13:48:11) [ASKER] I am looking into it, but just thinking about it it seems it will lead to confusing compile errors when you try to cast something invalid.
+- (2023-07-12 17:49:04) [OTHER] @TomášZato Ok, I'm back. I added a constructor and assignment operator for `(const) char*` too. What cast to something invalid do you have in mind? Perhaps you'd like some `static_assert`s in those cases?
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2023-07-12 13:49:21)
+<p>I just wanted to add a C++17 variant of @TedLyngmo answer;</p>
+<pre><code>  template &lt;size_t input_size, size_t... Indices&gt;
+  static constexpr auto to_array(const char(&amp;str)[input_size], std::integer_sequence&lt;size_t, Indices...&gt;)
+    -&gt;container
+  {
+    return { (Indices &lt; input_size ? str[Indices] : '\0')...};
+  }
+  template &lt;std::size_t N&gt;
+  static constexpr container to_array(const char(&amp;str)[N]) noexcept
+  {
+    static_assert(length &gt;= N, &quot;Cannot fit incoming string.&quot;);
+    return to_array(str, std::make_integer_sequence&lt;size_t, length&gt;{});
+  }
+</code></pre>
+<p>It works the same, that is the ctor usage is the exact same code.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-07-12 12:02:47) [ASKER] target=question
+- (2023-07-12 17:47:45) [OTHER] target=answer
+
+Now produce the JSON only.

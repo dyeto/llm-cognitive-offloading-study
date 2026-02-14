@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm struggling to understand the following with CSS variables, I believe the code speaks for itself otherwise please"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Why am I red on hover? Shouldn't I be green? When inspecting this element on hover, chrome shows"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2020-06-23 17:35:34) [OTHER] Do other browsers handle it differently? It's either a bug (within Chrome), or the variables"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Why am I red on hover? Shouldn't I be green? When inspecting this element on hover, chrome shows"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have two arrays like this"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried it with array_combine() and array_fill_keys(), But I coudn't get it to work. Hope somebody many help"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "$resultarray = array_keys( array_flip($keys_array), $values_array )"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

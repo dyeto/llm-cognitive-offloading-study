@@ -1,0 +1,100 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 68125161
+- CreatedAt: 2021-06-25 03:43:17
+- Tags: <python><numpy><matrix>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 3
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Sum first row and first matrix column
+
+<p>Given the array <code>match</code>:</p>
+<pre><code>array([[ 0.03108485,  0.01272529,  0.00260469,  0.00035543],
+       [ 0.0951713 ,  0.03896054,  0.00797469,  0.00108821],
+       [ 0.14569118,  0.059642  ,  0.01220791,  0.00166586],
+       [ 0.14868571,  0.06086788,  0.01245883,  0.0017001 ]])
+</code></pre>
+<p>Matrix rows represent 'home team' and matrix columns, 'away team'.</p>
+<hr />
+<p>Draw probabilities is the <code>sum</code> of the array diagonal.</p>
+<hr />
+<p>Also, I know there is a method for summing summing all elements below the diagonal (home wins) with:</p>
+<pre><code>np.sum(np.tril(match, -1))
+</code></pre>
+<hr />
+<p>and a method for summing all elements above the diagonal (away wins) with:</p>
+<pre><code>np.sum(np.triu(match, 1))
+</code></pre>
+<hr />
+<p>But I really need to sum all the values for when home team scores 0, in this first row:</p>
+<pre><code>[[ 0.03108485,  0.01272529,  0.00260469,  0.00035543],...]
+</code></pre>
+<p>And also all values for away team scores 0 goals:</p>
+<pre><code>[[ 0.03108485,
+ [ 0.0951713 ,
+ [ 0.14569118,
+ [ 0.14868571,..]
+</code></pre>
+<hr />
+<p>Is there a method for summing the first row and the first column?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-06-25 03:49:32) [OTHER] Your question is very unclear. Do you want to add all elements of the first row?
+- (2021-06-25 03:50:02) [ASKER] yes, and of the first column as well
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-06-25 03:48:21) [ASKER] target=question
+- (2021-06-25 03:50:51) [ASKER] target=question
+- (2021-06-25 03:50:51) [ASKER] target=question
+- (2021-06-26 16:55:05) [OTHER] target=question
+
+Now produce the JSON only.

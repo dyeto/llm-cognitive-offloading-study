@@ -1,0 +1,81 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 61438521
+- CreatedAt: 2020-04-26 09:29:06
+- Tags: <c#><visual-studio><visual-studio-2017><intellisense><code-completion>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Customize intellisense code tab completion in Visual Studio
+
+<p>How can I configure the intellisense in Visual Studio so that it will only auto-complete code when I press tab? I find the intellisense is out of control to where sometimes I can hardly type anything without it throwing code in there. It's not difficult to press tab, so I would really like it to only auto-complete when I press tab. I've been able to do this in other IDE's but it seems like there is no such setting in Visual Studio.</p>
+<ul>
+<li>I am working in Visual Studio 2017 Community, NOT VS Code.</li>
+<li>My OS is Windows.</li>
+<li>I am coding in C# at the moment but I would like to apply this globally to any/all programming languages in the IDE.</li>
+</ul>
+<p>I have read something about a json file you can edit to configure these settings. I read in another forum you can access it from Tools &gt;Options but I've seen no such file and I don't know where I would find it in the file explorer.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-04-28 02:54:39) [OTHER] Do you mean that you sometimes  lose the intellisense automatic completion when you enter tab?
+- (2020-04-28 09:45:48) [ASKER] Tab is working. I have no problem with tab not working. The problem is that it autocompletes when I press space, enter, comma - I don't want all that.
+- (2020-04-30 10:30:42) [OTHER] Actually, there is no such open option in VS IDE by default to make that enter and space key not working for Automatic completion and only Tab key.  It is designed by that.
+- (2020-04-30 10:30:44) [OTHER] So if your intellisense works in a mess, please try to disable any third party extensions under `Extensions`-->`Manage Extensions`. And then close VS Instance, delete `.vs` hidden folder, `bin`,`obj` folder and then restart your project. As a suggestion, you can use [Resharper Extension](https://www.jetbrains.com/resharper/?gclid=EAIaIQobChMIgOWS1fiP6QIVAv5kCh3S4AovEAAYASAAEgLQkvD_BwE) to disable 
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-04-26 09:33:18) [OTHER] target=question
+- (2020-04-26 09:37:08) [ASKER] target=question
+- (2020-09-26 16:47:34) [OTHER] target=question
+- (2020-09-26 16:47:34) [OTHER] target=question
+
+Now produce the JSON only.

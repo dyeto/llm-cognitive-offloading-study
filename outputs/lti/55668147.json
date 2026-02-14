@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"only shows .gif/.img... won't display .mp4 or WebM\"."},
+  "PL": {"value": 1, "evidence": "\"tried to create an if statement\" using `split` on extension."},
+  "EN": {"value": 1, "evidence": "Implemented async fetch and conditional video branch attempt."},
+  "MO": {"value": 1, "evidence": "\"no changes are being made... stuck on how to proceed\"."},
+  "EV": {"value": 1, "evidence": "\"currently only printing img files\" versus expected all types."},
+  "SC": {"value": 1, "evidence": "After fix, asks improving replacement logic across img/webM/mp4."},
+  "HR": {"value": 1, "evidence": "Quick follow-up: \"How would I do that?\""},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

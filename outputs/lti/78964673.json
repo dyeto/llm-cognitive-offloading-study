@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm working on a gift card system where I have two main database tables"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "public Guid Id { get; set; }"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "// If no activation codes are available, return an error indicating"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "// updated the same activation code)"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "public DateTime? ExpiresOn { get; set; }"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

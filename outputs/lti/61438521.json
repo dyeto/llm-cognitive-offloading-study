@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "How can I configure the intellisense in Visual Studio so that it will only auto-complete code when I"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "I have read something about a json file you can edit to configure these settings. I read in"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2020-04-30 10:30:44) [OTHER] So if your intellisense works in a mess, please try to disable any third party"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2020-04-28 02:54:39) [OTHER] Do you mean that you sometimes lose the intellisense automatic completion when you enter tab?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

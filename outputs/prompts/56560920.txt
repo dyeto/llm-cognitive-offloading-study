@@ -1,0 +1,99 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 56560920
+- CreatedAt: 2019-06-12 11:17:56
+- Tags: <java><inheritance><annotations>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Best way to inherit both a group of annotations and a group of methods?
+
+<p>I want to have a particular annotation in multiple classes. I know I could do this in spring by defining a new annotation with:</p>
+
+<pre><code>@Retention(RetentionPolicy.RUNTIME)
+@annotation1
+@annotation2
+@...
+public @interface MyCustomAnnotation{}
+</code></pre>
+
+<p>And then annotating my classes with @MyCustomAnnotation</p>
+
+<p>I also want those classes to have some particular methods, which I could do with simple inheritance. </p>
+
+<p>Now, since I want both things for the same classes, I was wondering if I could do both things at once, as in defining a class with the methods to inherit from, that also has the annotations, so the annotations would be inherited with it.</p>
+
+<p>I've been playing with @Inherited with no luck. Even tried using something like</p>
+
+<pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Inherited
+@annotation1
+public @interface MyCustomAnnotation{}
+
+@MyCustomAnnotation
+public class X {... methods here ...}
+
+public class Y extends X { ... }
+</code></pre>
+
+<p>which would force me to have one @interface for my annotations and one class for my methods, but somehow this hasn't worked either (Y didn't get annotated with annotation1)</p>
+
+<p>What am I doing wrong? What would be the simplest way to achieve this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-06-12 11:27:09) [OTHER] What do you mean by 'Y didn't get annotated with annotation1'? The @Inherited only means that Y is considered having the annotation and you should be able to verify that using reflection.
+- (2019-06-12 11:29:39) [ASKER] @DennisV I mean the functionallity of annotation1 wasn't there for Y doing this. Isn't this the expected behaviour?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-06-12 11:27:25) [ASKER] target=question
+
+Now produce the JSON only.

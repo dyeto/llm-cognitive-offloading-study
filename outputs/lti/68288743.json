@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"If I remove the ?... it executes\" but parameterized query fails."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Tried manual values instead of placeholders and tested `console.log` values."},
+  "MO": {"value": 1, "evidence": "\"if i console.log offset i get a value\" before query."},
+  "EV": {"value": 1, "evidence": "\"also returning a value... as expected\" while issue persists."},
+  "SC": {"value": 1, "evidence": "\"had to downgrade... to 5.7\" and it worked."},
+  "HR": {"value": 1, "evidence": "Responded to diagnostic questions with concrete checks and results."},
+  "RF": {"value": 1, "evidence": "\"mysql version... has a problem... downgraded... worked as expected\"."}
+}

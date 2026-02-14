@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Needs both inherited annotations and inherited methods on same classes."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"playing with @Inherited\" and tested annotation+base-class approach."},
+  "MO": {"value": 1, "evidence": "\"this hasn't worked either (Y didn't get annotated)\"."},
+  "EV": {"value": 1, "evidence": "Reports expected inheritance behavior not observed in Y."},
+  "SC": {"value": 1, "evidence": "Tried alternative structure: separate `@interface` and class inheritance."},
+  "HR": {"value": 1, "evidence": "Responds to clarification comment about `@Inherited` behavior."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

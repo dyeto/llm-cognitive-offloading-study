@@ -1,0 +1,142 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 63049407
+- CreatedAt: 2020-07-23 07:51:36
+- Tags: <php><laravel>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Laravel Problem: Please check why this code behave like this?
+
+<pre><code>$sallery_min = 4000;
+$sallery_max = 30000;
+
+$job = Job::where('status', 1);
+      
+if ($sallery_min &amp;&amp; $sallery_max) {
+    $job-&gt;whereIn('salary_level', $sallery_level);
+}
+      
+$data = $job-&gt;orderBy('id', 'desc')-&gt;get();
+dd($data);
+</code></pre>
+<p>when use above mention code then i got 7 result its working fine. But when i change in this code like this then 11 result come from database.can i do not do code like this. what happen when Job::where('status', 1); change into <code>$job = new Job(); $job-&gt;where('status', 1);</code>. why result come diffrent</p>
+<pre><code>$sallery_min = 4000;
+$sallery_max = 30000;
+
+$job = new Job();
+$job-&gt;where('status', 1);
+      
+if ($sallery_min &amp;&amp; $sallery_max) {
+    $job-&gt;whereIn('salary_level', $sallery_level);
+}
+         
+$data=$job-&gt;orderBy('id', 'desc')-&gt;get();
+dd($data);
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-07-23 07:56:41) [OTHER] Presumably the static version of the "where" function and the instance version of that function do different things. Hard to know without seeing the Job class.
+- (2020-07-23 09:15:40) [ASKER] This is Job Model class in Laravel there is no code regarding this. its functionality inbuild by laravel. i want to just know why this happen even we doing same code
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-07-23 08:25:49)
+<p>in your code you are getting the result where status is 1 1 from your database by using this query</p>
+<pre><code>$job = Job::where('status', 1);
+</code></pre>
+<p>but you are not retriving the objects because you dont use <strong>get()</strong> or <strong>first()</strong>.WHer <code>first()</code> is use for retrieving single row and <code>get()</code> is use for multipe row. So for retrieving teh expected result you have to use <code>get()</code> method like this.</p>
+<pre><code>$jobs = Job::where('status', 1)-&gt;get();
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-07-23 09:09:03) [ASKER] i think you not understand my question. i put 2 code. 1st code is working fine like a filter but see in 2nd code i use new Job() but with this approch i am getting 11 row from database while in 1st i am getting 7 row. both code is same then why result is diffrent
+
+[Other Answer 2] (score=0, created_at=2020-07-23 09:15:13)
+<p>If you want to query the database with a new <code>Job</code> object, you should use the method chaining, like:</p>
+<pre><code>$job = new Job();
+
+$jobs = $job-&gt;where('status', 1)
+        -&gt;when($sallery_min &amp;&amp; $sallery_max, function ($q) use ($sallery_min, $sallery_max) { 
+            return $q-&gt;whereBetween('salary_level', [$sallery_min, $sallery_max]);
+        })-&gt;get();
+
+dd($jobs);
+    
+</code></pre>
+<blockquote>
+<p>However, Eloquent provides the <code>static</code> method for convenience. Use it unless you have a specific reason to stick on with the new Object word around.</p>
+</blockquote>
+<blockquote>
+<p>Extra Note:
+The above code uses <a href="https://laravel.com/docs/5.4/queries#conditional-clauses" rel="nofollow noreferrer">Conditional Where Clauses</a> which avoids <code>if ... else ...</code> statements.</p>
+</blockquote>
+
+[Other Answer 2 Comments]
+  - (2020-07-23 09:21:56) [ASKER] no i just want to know what happen in code why this working diffrently when using as new job(). even i am working same work as above code. so why its not getting same result like above code
+  - (2020-07-23 09:24:04) [OTHER] @CoreCoding It is simple. `$job = new Job()` creates a new `Job` Model. If not chained,  it executes the last order by statement only (Not the where and wherein statements). Upvote/Approve the answer if you got what you're looking for.
+  - (2020-07-23 09:27:32) [ASKER] you are right @Ash1271 its exicuting last statement only not where or whereIn. so my point is why this happen when use new Job() ?
+  - (2020-07-23 10:22:45) [OTHER] First one is `Eloquent\Builder `  method, which will add a `where clause` to the query and return the `$query`. The second one `is a Model instance` (= a row in your database). You can call the `Builder` methods using a Model object, but it is not returning the `query` , and remains the same model instance.
+  - (2020-07-23 10:27:28) [OTHER] I am not sure whether it is clear. 
+
+The same behavior (method chaining) can be obtained with this code as well. 
+```
+$job = new Job();
+
+		$job = $job->where('status', 1);
+
+		$jobs = $job->get();
+```
+
+I hope this will help you understand better.
+
+[EDIT EVENTS] (limited)
+- (2020-07-23 08:20:42) [OTHER] target=question
+- (2020-07-23 09:21:56) [OTHER] target=answer
+
+Now produce the JSON only.

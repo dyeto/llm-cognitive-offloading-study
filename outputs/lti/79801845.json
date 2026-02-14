@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"Selects the second table row... table stats label should read: Rows: 1\"."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"includes both a good and a bad implementation\" of table filling."},
+  "MO": {"value": 1, "evidence": "\"good implementation... test case is passed... bad implementation... failed\"."},
+  "EV": {"value": 1, "evidence": "\"if you clear the field... and repeat... it passes\"."},
+  "SC": {"value": 1, "evidence": "\"there should be no sorter at the point of table filling\"."},
+  "HR": {"value": 1, "evidence": "\"What makes it more interesting...\" followed by targeted troubleshooting question."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

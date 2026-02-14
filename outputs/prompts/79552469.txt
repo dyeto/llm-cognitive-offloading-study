@@ -1,0 +1,140 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79552469
+- CreatedAt: 2025-04-03 09:06:49
+- Tags: <c++><language-lawyer><c++20><c++-concepts>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Constraint does not disambiguate function in base class from function in derived class, in clang 18/gcc trunk
+
+<p>The following code compiles (in C++20 mode) on gcc version &lt;= 14, and on clang version &lt;=17, not on clang 18 and gcc trunk (<a href="https://godbolt.org/z/hvre4x8Pc" rel="noreferrer">https://godbolt.org/z/hvre4x8Pc</a>):</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;concepts&gt;
+
+struct A {
+    void f() { std::cout &lt;&lt; &quot;A::f\n&quot;; }
+};
+
+template &lt;class T&gt;
+struct B : public A {
+    // Intention: use B::f if T is int. Use A::f otherwise.
+    using A::f;
+    void f() requires std::same_as&lt;T, int&gt; {
+        std::cout &lt;&lt; &quot;B::f&quot;;
+    }
+};
+
+int main() {
+    B&lt;int&gt;().f(); // &lt;-- clang 18 and gcc trunk: &quot;error: call to 'f' is ambiguous&quot;
+}
+</code></pre>
+<p>Clang's error is the following, and gcc's is very similar:</p>
+<pre><code>&lt;source&gt;:18:14: error: call to member function 'f' is ambiguous
+   18 |     B&lt;int&gt;().f(); // &lt;-- clang 18: &quot;error: call to member function 'f' is ambiguous&quot;
+      |     ~~~~~~~~~^
+&lt;source&gt;:5:10: note: candidate function
+    5 |     void f() { std::cout &lt;&lt; &quot;A::f\n&quot;; }
+      |          ^
+&lt;source&gt;:12:10: note: candidate function
+   12 |     void f() requires std::same_as&lt;T, int&gt; {
+      |          ^
+</code></pre>
+<p>Both I, and gcc version &lt;= 14, and clang version &lt;= 17, think that the call seems non-ambiguous because <code>B::f</code> is more constrained than <code>A::f</code>, so <code>B::f</code> can be preferred. But if both compilers generate the error in more recent versions, I do realize that they are probably right and there is something I don't understand...</p>
+<ol>
+<li><p>Which is the correct behavior, according to the standard? Why can't it resolve the call by choosing the more constrained <code>f</code>?</p>
+</li>
+<li><p>I see that I can make this work by replacing <code>using A::f;</code> by <code>void f() { A::f(); }</code> in <code>B</code>, and this works also in my real world code. But this pattern could potentially be harder to apply if the base class contains many overloads of the function, and/or the function prototypes are complex. Is there a workaround that does not require duplicating all prototypes from the base class into the derived class?</p>
+</li>
+</ol>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-04-03 10:06:45) [OTHER] There are a similar ["issue" with SFINAE case](https://stackoverflow.com/questions/14600201/why-should-i-avoid-stdenable-if-in-function-signatures) (so template with special wording), not sure how the wording evolve with constraints.
+- (2025-04-03 10:56:02) [OTHER] What language version are you asking the compilers to use? It's not clear from "gcc version <= 14, and clang version <= 17" whether those are compiler versions or language versions.
+- (2025-04-03 11:24:19) [ASKER] Good point about language vs compiler version. I meant compiler versions, and in both cases compiling in C++20 mode. Clarified the question.
+
+[ACCEPTED ANSWER]
+<p>This behavior change is related to <a href="https://cplusplus.github.io/CWG/issues/2789" rel="noreferrer">CWG2789</a>, which made this example ambiguous.</p>
+<p>Per <a href="https://timsong-cpp.github.io/cppwp/n4950/over.match.funcs.general#4.sentence-4" rel="noreferrer">[over.match.funcs.general]/4</a>, the types of the implicit object parameters of both candidates are considered to be the same in this case, so neither function is better than the other based on the ranking of implicit conversion sequences.</p>
+<p>The only thing distinguishing them, then, is the <em>requires-clause</em>. In C++20 (and C++23) as published, the relevant tiebreaker (<a href="https://timsong-cpp.github.io/cppwp/n4950/over.match.best.general#2.6" rel="noreferrer">[over.match.best.general]/2.6</a>) reads:</p>
+<blockquote>
+<p>... a viable function F<sub>1</sub> is defined to be a better function than another viable function F<sub>2</sub> if [...]</p>
+<ul>
+<li>F<sub>1</sub> and F<sub>2</sub> are non-template functions with the same parameter-type-lists, and F<sub>1</sub> is more constrained than F<sub>2</sub> according to the partial ordering of constraints described in <a href="https://timsong-cpp.github.io/cppwp/n4950/temp.constr.order" rel="noreferrer">[temp.constr.order]</a></li>
+</ul>
+</blockquote>
+<p>(The referenced subclause considers a declaration with associated constraints to be more constrained than one without, as you'd expect.)</p>
+<p>CWG2789 changed this to:</p>
+<blockquote>
+<ul>
+<li>F<sub>1</sub> and F<sub>2</sub> are non-template functions and
+<ul>
+<li>they have the same non-object-parameter-type-lists, and</li>
+<li>if they are member functions, both are direct members of the same class, and</li>
+<li>if both are non-static member functions, they have the same types for their object parameters, and</li>
+<li>F<sub>1</sub> is more constrained than F<sub>2</sub> according to the partial ordering of constraints described in [temp.constr.order]</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>Since the two <code>f</code> are not direct members of the same class, this bullet no longer applies, and the call is ambiguous.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2025-04-04 17:05:30) [OTHER] Arguably with `-std=c++20` the program should still compile. But sometimes compiler developers will apply a change to older standard compile modes, if they consider the change to be a fix that "should have been" the rule all along.
+- (2025-04-05 03:00:58) [OTHER] But isn't using-declaration changing the semantics? This is potentially hierarchy-breaking change
+- (2025-04-05 11:17:42) [ASKER] The cited page that describes CWG2789 mentions that this change proposal has been approved. I am not sure what that means: is it known which language version the change will be part of?
+- (2025-04-06 10:41:05) [OTHER] I understand the motivation behind the change, but why is _"both are direct members of the same class"_ necessary?
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-04-04 00:05:22)
+<p><strong>Yes</strong>, this should work: [over.match.funcs.general]/4 specifies that implicit-object member functions are not distinguished by their originating class during overload resolution (so the <code>B&amp;</code> that is <code>*this</code> isn’t a better match for <code>B</code>’s member function than for <code>A</code>’s).  Perhaps the compilers are confused by their support for explicit-object member functions added in recent versions.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-04-03 11:23:33) [ASKER] target=question
+- (2025-04-04 01:15:30) [OTHER] target=answer
+
+Now produce the JSON only.

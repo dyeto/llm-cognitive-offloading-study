@@ -1,0 +1,141 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79308163
+- CreatedAt: 2024-12-25 18:42:18
+- Tags: <node.js><websocket><graphql><subscription><apollo-server>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to handle GraphQL subscription errors in Apollo Server, similar to formatError for queries and mutations?
+
+<p>I'm trying to handle errors in GraphQL subscriptions in Apollo Server the same way I handle them for queries and mutations using <code>formatError</code>.</p>
+<p>Here’s my setup:</p>
+<pre><code>export default async () =&gt; {
+  const typeDefs = readFileSync(path.resolve(import.meta.dirname, './schema.graphql'), 'utf8');
+  const schema = makeExecutableSchema({typeDefs, resolvers});
+  const app = express();
+  const httpServer = http.createServer(app);
+  const wsServer = new WebSocketServer({
+    server: httpServer,
+    path: '/subscriptions',
+  });
+  const pubsub = new PubSub();
+  const serverCleanup = useServer({
+    schema,
+    context: async () =&gt; (Promise.resolve({
+      pubsub: pubsub,
+    })),
+    onError: (ctx, msg, errors) =&gt; {
+      console.log('onError', ctx, msg, errors); // Doesn't print anything; server crashes instead
+      return [];
+    },
+  }, wsServer);
+
+  const server = new ApolloServer({
+    schema,
+    plugins: [
+      ApolloServerPluginDrainHttpServer({httpServer}),
+      {
+        async serverWillStart() {
+          return Promise.resolve({
+            async drainServer() {
+              await serverCleanup.dispose();
+            },
+          });
+        },
+      },
+    ],
+    formatError: (formattedError) =&gt; {
+      switch (formattedError.extensions?.code) {
+        case GRAPHQL_USER_FRIENDLY_ERROR:
+          return {message: formattedError.message};
+        case ApolloServerErrorCode.INTERNAL_SERVER_ERROR:
+          console.error(formattedError);
+          return {message: 'An unexpected error occurred.'};
+        default:
+          return formattedError;
+      }
+    },
+  });
+
+  await server.start();
+
+  app.use(
+    '/graphql',
+    cors(),
+    express.json(),
+    expressMiddleware(server, {
+      context: async () =&gt; (Promise.resolve({
+        pubsub: pubsub,
+      })),
+    }),
+  );
+
+  httpServer.listen(4000, () =&gt; {
+    console.log('Server is ready!');
+  });
+}
+</code></pre>
+<p>How can I catch and handle GraphQL subscription errors in Apollo Server (e.g., caused by one-time invalid data) to prevent server crashes, log the errors, or return custom error messages, similar to how <code>formatError</code> works for queries and mutations?</p>
+<p>Any guidance, correctoins, best practices, or relevant sources would be greatly appreciated.</p>
+<pre><code>    &quot;@apollo/server&quot;: &quot;^4.11.2&quot;,
+    &quot;graphql-ws&quot;: &quot;^5.16.0&quot;,
+    &quot;ws&quot;: &quot;^8.18.0&quot;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-01-02 21:15:31) [OTHER] Can you clarify where in the lifecycle the error is happening? If the error is happening during the resolution of the request, I believe the `onError` you've defined should be used. If it's during the subscription or context-creation, I'm less sure. Also during testing (or unexpected and unwanted critical failure), I think you could also add a `wsServer.onerror` that prevents crashing the server.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

@@ -1,0 +1,161 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 57956062
+- CreatedAt: 2019-09-16 11:39:53
+- Tags: <javascript><jquery><ajax><xml><cors>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 3
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+CORS issue with calling an API using jQuery
+
+<p>I'm trying to call an <code>API</code> which returns <code>XML</code> data in response.</p>
+
+<p>When I run that .htm file on my local machine, it gives me the following <strong>error</strong>.
+<a href="https://i.sstatic.net/FsvZ0.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/FsvZ0.png" alt="Calling from local machine"></a></p>
+
+<p>And, when running it from the <code>codepen.io</code> platform, it gives me the following <strong>error</strong>.
+<a href="https://i.sstatic.net/xkPHp.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/xkPHp.png" alt="Calling from codepen platform"></a></p>
+
+<p>But, when I call the API from <a href="https://www.getpostman.com" rel="nofollow noreferrer">Postman</a> or <a href="https://jsonformatter.org/xml-viewer" rel="nofollow noreferrer">JSON Formatter</a>, it works gives the response. When I simply paste it in the browser and hit Enter, it works there too. But not working with my code. I'm not sure what's the problem. Can anyone please help me?</p>
+
+<p>Here's my <strong>code</strong>:</p>
+
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;jQuery.parseXML demo&lt;/title&gt;
+    &lt;script src="https://code.jquery.com/jquery-3.4.1.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;p id="someElement"&gt;Hello&lt;/p&gt;
+    &lt;p id="anotherElement"&gt;&lt;/p&gt;
+
+    &lt;script&gt;
+        $(document).ready(function () {
+            var api_url = 'http://lb.50g.nl/xml/29474bb065f2b30ca5eb3496f231bced.xml'
+
+            $.ajax({
+                url: api_url + $(this).text(),
+                dataType: "xml",
+                async: true,
+                method: "GET",
+                headers: {
+                    "accept": "text/xml",
+                    "Access-Control-Allow-Origin": "*"
+                },
+                crossDomain: true,
+                success: function (result) {
+                    console.log(result);
+                }
+            })
+        });
+
+    &lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-09-16 12:20:33) [OTHER] double check the datatype you insert in postMan and compare that one with the the data you insert in browser etc. compare those you will find the difference.
+
+[ACCEPTED ANSWER]
+<p>API Gateway from AWS will help you solve this all day long.</p>
+
+<p>When you run an HTTP request it's a good practice to call a module from the back end (with js/node) this will get you around the CORS issue. but why set up a server/back-end when you can use AWS for it. </p>
+
+<p>with a few extra steps you can make an API that passes the request and then call that from your browser where it will send your page a cross domain allowed response.</p>
+
+<p>see my answer here:</p>
+
+<p><a href="https://stackoverflow.com/questions/55231697/how-to-retrieve-cross-origin-volcanic-data-in-xml/57940455#57940455">How to retrieve cross origin volcanic data in xml?</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2019-09-16 11:46:53)
+<p>What you are seeing has something to do with what is called CORS.</p>
+
+<p>In essence, you are not allowed to request resources from an other server ( domain ) than the one your document is served from.
+This is to help mitigate risks of xSite attacks.</p>
+
+<p>The API is working just fine, that is why postman gets you the data, it is actually the browser forbidding the request from been fired from your document.</p>
+
+<p>In order to request resources from a different domain than the one you are serving you have to enforce some security policies.</p>
+
+<p>You can take a look in the <a href="https://stackoverflow.com/questions/5750696/how-to-get-a-cross-origin-resource-sharing-cors-post-request-working">answer</a> for more info.</p>
+
+[Other Answer 1 Comments]
+  - (2019-09-16 12:54:13) [ASKER] This may help me, but I'm not a pro developer. Still figuring out what exactly I have to do. :)
+  - (2019-09-16 13:07:22) [OTHER] Try to follow the answer given by 'Miracool' on the link i posted, it should let you hit the API normally from your page. If not let me know again
+  - (2019-09-16 13:44:08) [ASKER] Yes, I tried that. Getting the same errors. I'm still trying to figure it out. :)
+
+[Other Answer 2] (score=1, created_at=2019-09-16 14:39:36)
+<p>I totally agree with <code>MKougiouris</code>. you are getting the error as a result of <code>Cross-Origin Resource Sharing (CORS)</code>. so your back end reject any <code>API</code> call that is not from the same origin eg <code>server</code>. CORS help you restrict access to some resources from a specified origin. how ever if you are the one that is managing the back-end you can use this code to give access to all origin. <code>header("Access-Control-Allow-Headers", "*")</code>. but this worked for my node project. </p>
+
+<pre><code>app.all('*', function(req, res, next) {
+  var origin = req.get('origin'); 
+  res.header('Access-Control-Allow-Origin', origin);
+  res.header("Access-Control-Allow-Headers", "X-Requested-With");
+  res.header('Access-Control-Allow-Headers', 'Content-Type');
+  next();
+})
+</code></pre>
+
+<p>Note: if you are working on a confidential project you should restrict access but the above give access to all.</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-09-16 11:52:07) [OTHER] target=question
+- (2019-09-16 13:43:03) [ASKER] target=question
+- (2019-09-16 14:16:17) [ASKER] target=question
+- (2019-09-17 04:49:58) [ASKER] target=question
+
+Now produce the JSON only.

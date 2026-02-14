@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have this example setup"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "(2023-03-28 10:39:46) [OTHER] Indeed, I read through some of the information here. Thanks for the additional information, it"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "When A references Class&lt;E&gt; instead of an E.E enum value, I still don't get any warnings"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "How to avoid javac warning: unknown enum constant, reason: class file not found, when dependency has optional annotations"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "JDK-6550655 is slightly different. The warning was introduced for cases where only the enum p.E is absent, not"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Class&lt;?&gt; a()"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

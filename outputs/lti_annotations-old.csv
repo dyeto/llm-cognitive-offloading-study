@@ -1,0 +1,6 @@
+question_id,created_at,asker_id,asker_reputation,experience_group,TA,PL,EN,MO,EV,SC,HR,RF,LTI,LTIv2,prompt_version
+54647338,2019-02-12 09:59:05,672452,7782,"Experienced(1k-9,999)",1,0,1,0,0,1,1,0,4,2.333333333333333,v1,mistral-large-latest
+54862092,2019-02-25 08:23:47,1028741,2865,"Experienced(1k-9,999)",1,1,1,0,0,0,1,0,4,2.5,v1,mistral-large-latest
+54316995,2019-01-22 21:52:11,1429387,38681,Expert(>=10k),1,1,1,1,0,0,1,0,5,2.8333333333333335,v1,mistral-large-latest
+55264589,2019-03-20 15:34:18,1235929,20236,Expert(>=10k),1,0,0,0,0,0,0,0,1,1.0,v1,mistral-large-latest
+54185996,2019-01-14 17:00:32,5631874,145,Intermediate(100-999),1,0,1,0,0,1,1,0,4,2.333333333333333,v1,mistral-large-latest

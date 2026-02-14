@@ -1,0 +1,93 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 66291885
+- CreatedAt: 2021-02-20 13:06:45
+- Tags: <reactjs><firebase><google-cloud-firestore><google-cloud-functions>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Attempted import error: 'XhrIoPool' is not exported from '@firebase/webchannel-wrapper'
+
+<p>I installed firebase version 4.6.2. When I try to set up the firebase config I got this error. Can anyone help me with this.</p>
+<p>Note: I set up the database config on the firebase website and everything fine.</p>
+<pre><code>import firebase from &quot;firebase/app&quot;;
+import &quot;firebase/firestore&quot;;
+import &quot;firebase/auth&quot;;
+
+const firebaseConfig = {
+  apiKey: &quot;key&quot;,
+  authDomain: &quot;project.firebaseapp.com&quot;,
+  projectId: &quot;project&quot;,
+  storageBucket: &quot;project.appspot.com&quot;,
+  messagingSenderId: &quot;1234&quot;,
+  appId: &quot;appid&quot;,
+};
+
+// Initialize the app
+firebase.initializeApp(firebaseConfig);
+
+// Exporting the authentication(auth) and the database (firestore)
+export const auth = firebase.auth();
+export const firestore = firebase.firestore();
+
+export const provider = new firebase.auth.GoogleAuthProvider();
+
+export default firebase;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-02-27 00:37:02) [OTHER] Which versions of firebase and firebase-admin are you using? As suggestion a recoment you not post your api Key and the other credentials in a public website with that information any one can use your database.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-02-20 15:07:18) [OTHER] target=question
+
+Now produce the JSON only.

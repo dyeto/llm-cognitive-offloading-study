@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have a question about the event loop and how queued tasks are pushed to the stack in"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "console.log(\"Click the button!\")"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "console.log(\"Click the button!\")"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2020-12-11 07:06:46) [OTHER] (to the previous comment) \"the main thread isn't busy\" means the same as \"the stack"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Javascript: Understanding when a tasked job gets into the stack?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

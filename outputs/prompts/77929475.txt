@@ -1,0 +1,80 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 77929475
+- CreatedAt: 2024-02-02 19:37:35
+- Tags: <python><async-await><python-asyncio><event-loop>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Is it possible to check if an asyncio.Task is blocked vs ready?
+
+<p>I'm working on a make-like system written in Python and I want to be able to throttle how many cores are in use for parallel building, similar to the <a href="https://www.gnu.org/software/make/manual/html_node/Parallel.html" rel="nofollow noreferrer"><code>-j</code>/<code>--jobs</code> option supported by GNU make</a>. Each build &quot;job&quot; is an <code>asyncio.Task</code>, and may spawn subprocesses with as part of its work. I require jobs to only spawn external processes through a function I provide, so I can track how many external processes are running at any given time, and add/subtract from the in-use core count accordingly (for now I naively assume every external process is single threaded) and block waiting for more cores if necessary using a semaphore.</p>
+<p>Separate from the external processes there is a question of CPython itself. A build job may launch a subprocess asychronously, in which case 2 cores should be required, one for CPython and one for the external job. However if the build job launches a subprocess and waits on it, and no other build jobs are running (all other <code>asyncio.Task</code> are blocked) then only 1 core should be required, since CPython as a whole is blocked.</p>
+<p>In other words, since the CPython interpreter is single threaded even when using <code>asyncio.Task</code>s, I think CPython itself should only ever count as consuming either exactly 0 cores (all tasks blocked) or 1 cores (at least 1 task unblocked). However this requires being able to query from within the current task if any other tasks are currently runnable; if not, and we are about to block waiting on a process to complete, we should temporarily decrement the in-use core count since CPython is about to sleep, and then we can increment it back as soon as any task resumes running.</p>
+<p>Is this possible with asyncio? I see I can query if a task is finished but I don't see a runnable concept. Do I need my own event loop implementation for this? How would I do it?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2024-02-02 19:59:11)
+<p>I think it hard and next to impossible to implement without a custom event loop, or some monkey patching shenanigans.</p>
+<p>Remember, a task can wait for another internal task such as <code>sleep(0)</code>. Does that mean it's going to stop? Theoretically it is waiting on a task. Practically it is sleeping for 0 seconds. You can create an ugly timer for 0.00001 seconds and check if the task resumed but it's ugly.</p>
+<p>What you're looking for is to either patch the selectors and force a selector event loop, and if the select receives time greater than 0, it means it's about to sleep (barring incoming network activity or other sorts), or completely create a new event loop, with the major reconstruction in the <code>_run_once()</code> section.</p>
+<p>I don't think it is possible with introspection of <code>all_tasks()</code> as it will require lots of ugly jumps into the internals, and will result in the same need of monkey patching probably, together with building a dependency tree for the tasks.</p>
+<p>Altogether, it might probably be easier to approach it outside the box and introspect the Python program for CPU usage, or just let the OS schedule and choose the cores by launching an additional process just in case.</p>
+<p>If you want, I can probably have a take at monkey patching the selectors event loop. Shouldn't be too hard...</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-02-02 19:43:48) [ASKER] target=question
+
+Now produce the JSON only.

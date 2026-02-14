@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am trying to download dozens of large files (10-25 GB each) from some public S3 buckets. I"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried to run something like the following"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "# Some logic to only check the remote file exists and is older than output"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2019-12-21 00:27:32) [ASKER] @charlesreid1 yeah credentials are fine (Boto3 autoloads them correctly). It downloads, just not in a"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

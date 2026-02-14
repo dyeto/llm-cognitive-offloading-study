@@ -1,0 +1,132 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 59781061
+- CreatedAt: 2020-01-17 04:08:19
+- Tags: <python><pandas>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to create new column from groupby column and conditional check on another column in pandas?
+
+<p>I have a pandas dataframe, </p>
+
+<pre><code>data = pd.DataFrame([['TRAN','2019-01-06T21:44:09Z','T'],
+                     ['LMI','2019-01-06T19:44:09Z','U'],
+                     ['ARN','2019-01-02T19:44:09Z','V'],
+                     ['TRAN','2019-01-08T06:44:09Z','T'],
+                     ['TRAN','2019-01-06T18:44:09Z','U'],
+                     ['ARN','2019-01-04T19:44:09Z','V'],
+                     ['LMI','2019-01-05T16:34:09Z','U'],
+                     ['ARN','2019-01-08T19:44:09Z','V'],
+                     ['TRAN','2019-01-07T14:44:09Z','T'],
+                     ['TRAN','2019-01-06T11:44:09Z','U'],
+                     ['ARN','2019-01-10T19:44:09Z','V'],
+                     ], 
+                    columns=['Type', 'Date', 'Decision'])
+</code></pre>
+
+<p>I need to groupby Type column and find min Date of each type and create a new column for the min date as "First" else "Later"</p>
+
+<p>I can <code>data.groupby('Type')</code> based on the Type, i dont know how to find <code>min(data['Date'])</code> in the groupdyDF and create a new column.</p>
+
+<p>My final data looks like</p>
+
+<pre><code>['TRAN','2019-01-06T21:44:09Z','T','Later'],
+['LMI','2019-01-06T19:44:09Z','U','Later'],
+['ARN','2019-01-02T19:44:09Z','V','First'],
+['TRAN','2019-01-08T06:44:09Z','T','Later'],
+['TRAN','2019-01-06T18:44:09Z','U','Later'],
+['ARN','2019-01-04T19:44:09Z','V','Later'],
+['LMI','2019-01-05T16:34:09Z','U','First'],
+['ARN','2019-01-08T19:44:09Z','V','Later'],
+['TRAN','2019-01-07T14:44:09Z','T','Later'],
+['TRAN','2019-01-06T11:44:09Z','U','First'],
+['ARN','2019-01-10T19:44:09Z','V','Later'],
+], 
+columns=['Type', 'Date', 'Decision']
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>IICU, you can use <a href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.where.html" rel="nofollow noreferrer">np.where</a> to get your output </p>
+
+<pre><code>data['check']=np.where(data.Date &gt; data.groupby('Type')['Date'].transform(min), 'Later','First')
+print(data)
+</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre><code>    Type            Date    Decision    check
+0   TRAN    2019-01-06T21:44:09Z    T   Later
+1   LMI     2019-01-06T19:44:09Z    U   Later
+2   ARN     2019-01-02T19:44:09Z    V   First
+3   TRAN    2019-01-08T06:44:09Z    T   Later
+4   TRAN    2019-01-06T18:44:09Z    U   Later
+5   ARN     2019-01-04T19:44:09Z    V   Later
+6   LMI     2019-01-05T16:34:09Z    U   First
+7   ARN     2019-01-08T19:44:09Z    V   Later
+8   TRAN    2019-01-07T14:44:09Z    T   Later
+9   TRAN    2019-01-06T11:44:09Z    U   First
+10  ARN     2019-01-10T19:44:09Z    V   Later
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2020-01-17 04:16:24)
+<p>IIUC you can use this:</p>
+
+<pre><code>df.groupby('Type').agg(First=('Date','first'), Later=('Date','last')).reset_index()
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-01-17 06:08:37) [OTHER] target=question
+
+Now produce the JSON only.

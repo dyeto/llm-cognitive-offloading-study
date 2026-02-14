@@ -1,0 +1,87 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 56960471
+- CreatedAt: 2019-07-09 21:02:05
+- Tags: <javascript><angular><office365><outlook-addin>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 6
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+ExtensionPoint For Finding Phone Numbers In Native Outlook
+
+<p>I am building an outlook add-in to support detecting phone numbers in emails. I am using the "DetectedEntity" ExtensionPoint. It works fine when using the outlook on web platform (OWA), however the same extension point does not seem to work on the native mac and windows outlook application. </p>
+
+<p>From what I've found in Microsoft's documentation they say "DetectedEntity" will only work for OWA. Anyone know of an ExtensionPoint/Rule or workaround for finding phone numbers in the Native Outlook client(mac/pc).</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-07-10 10:24:40)
+<p>You can use rules for detecting keywords on the message body:</p>
+
+<pre><code>&lt;Rule xsi:type="RuleCollection" Mode="And"&gt;
+   &lt;Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" /&gt;
+   &lt;Rule xsi:type="ItemHasRegularExpressionMatch" RegExName="myMatch" RegExValue="my_app_name" PropertyName="BodyAsPlaintext"/&gt;
+&lt;/Rule&gt;
+</code></pre>
+
+<p>Currently only Win Outlook, and OWA support Detected Entity. If a client does not support a certain version override, it should load either older version override sections that it does support, or the legacy section (so you can provide support for older clients that may not support newer features).</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-07-09 21:44:09) [ASKER] target=question
+- (2019-07-09 21:44:09) [ASKER] target=question
+- (2019-07-09 21:50:29) [ASKER] target=question
+- (2019-07-09 21:50:29) [ASKER] target=question
+- (2019-07-09 22:09:24) [ASKER] target=question
+- (2019-07-10 15:10:59) [ASKER] target=question
+
+Now produce the JSON only.

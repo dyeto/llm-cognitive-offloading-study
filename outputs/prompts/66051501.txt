@@ -1,0 +1,113 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 66051501
+- CreatedAt: 2021-02-04 18:18:15
+- Tags: <c++><equality><c++20><defaulted-functions><default-comparisons>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Why C++20 allows defaulted comparison to compile even when it is deleted?
+
+<p>Consider the following code:</p>
+<pre><code>struct A {
+};
+struct B {
+    A a;
+    bool operator == (const B&amp; other) const = default;
+};
+</code></pre>
+<p>clang gives a nice warning :</p>
+<blockquote>
+<p>warning: explicitly defaulted equality comparison operator is
+implicitly deleted [-Wdefaulted-function-deleted]
+bool operator == (const B&amp; other) const = default;</p>
+</blockquote>
+<p>But I wonder why is this code even accepted by the standard.
+I would assume that if somebody defaults the <code>operator ==</code> in his nontemplate struct/class his intention is <strong>never</strong> to get deleted <code>operator ==</code>.</p>
+<p>But this is C++ with a million corner cases so there might a good reason.
+Maybe not to special case templates?</p>
+<p>But clang is smart enough to <strong>not</strong> warn on this code...</p>
+<pre><code>struct A {
+};
+
+template&lt;typename T&gt;
+struct TS{
+    T t;
+    bool operator == (const TS&amp; other) const = default;
+};
+int main() {
+    TS&lt;int&gt; ti;
+}
+</code></pre>
+<p>... so in theory standard could do the same.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-02-04 18:21:57) [OTHER] Maybe for consistency with explicitly defaulted constructors and assignment operators?
+- (2021-02-04 18:30:01) [OTHER] Generic code, I reckon. A class template may default it. Its specializations shouldn't be ill-formed upon instantiation if the operator is never used (like all ill-formed member function bodies of class templates).
+- (2021-02-04 19:02:40) [ASKER] @StoryTeller-UnslanderMonica maybe I am misunderstanding you, but clang is NOT issuing a warning in template case, I consider that a feature not a bug since it is silly to diagnose templates just on known uses.
+- (2021-02-04 19:05:25) [OTHER] No it is I who simply missed the word "no".
+- (2021-02-04 19:19:37) [ASKER] @StoryTeller-UnslanderMonica not really nice English, will fix
+- (2021-02-04 19:39:26) [OTHER] Nitpick: The spaceship operator isn't involved here (though the C++20 changes that introduced it are related to the changes that allow defaulting `operator==`). Did you mean to use the spaceship operator, `operator<=>`, or did you mistag?
+- (2021-02-04 19:42:52) [ASKER] @ShadowRanger AFAIK there is no nice tag for c++ comparison operator changes in c++20... and this is the closes I know of beside useless generic tags, e.g. equality or comaprisons...
+- (2021-02-04 19:51:42) [OTHER] @NoSenseEtAl: You're right. The defaulted-functions tag definitely applies, and I've made a default-comparisons tag as well (matching the existing default-constructor for the other common case of defaulting, and broader that questions specific to the spaceship operator). spaceship-operator is related, but not super-helpful in terms of tying to other questions (most of those tagged with it are real
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=5, created_at=2021-02-04 18:50:26)
+<p>In a template, you may want <code>==</code> if it can exist, and otherwise not.</p>
+<p>The same technique is used for copy/move/assign special member functions; <code>=default;</code> can delete the member function as well.</p>
+
+[Other Answer 1 Comments]
+  - (2021-02-04 19:37:27) [OTHER] I can see why the OP is confused though. The cases you mention can be implicitly deleted for two reasons: 1) A paired function is defined (e.g. copy constructor defined deletes implicit move), or 2) A member prevents the function from being generated (e.g. `std::unique_ptr` member suppresses implicit copy constructor). `= default` never defines the function for #2, but #2 doesn't come up as often 
+...(TRUNCATED)
+
+[EDIT EVENTS] (limited)
+- (2021-02-04 19:19:52) [ASKER] target=question
+
+Now produce the JSON only.

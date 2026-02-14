@@ -1,0 +1,177 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79130694
+- CreatedAt: 2024-10-27 13:39:08
+- Tags: <reactjs><spring-boot><websocket>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+react.js can't connect to websocket from spring boot application
+
+<p>I created a little spring boot server with</p>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-websocket&lt;/artifactId&gt;
+    &lt;version&gt;3.3.4&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>having a WebSocketConfigurer</p>
+<pre><code>@Override
+public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+    registry.addHandler(new ServerWebSocketHandler(), &quot;/socket&quot;);
+}
+</code></pre>
+<p>and in the ServerWebSocketHandler</p>
+<pre><code>@Override
+public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+    log.info(&quot;Connection open&quot;);
+
+    TextMessage message = new TextMessage(&quot;initial message from server&quot;);
+    log.info(&quot;Sending message: {}&quot;, message);
+    session.sendMessage(message);
+}
+</code></pre>
+<p>When I use Postman to create a websocket connection to <code>ws://localhost:8080/socket</code>, the connection is established and I'm seeing the expected messages and log entries.
+However, trying to establish the connection from within a react.js application fails.
+This is from the App.tsx:</p>
+<pre><code>function App() {
+  const ws : MutableRefObject&lt;WebSocket|null&gt; = useRef(null);
+
+  useEffect(() =&gt; {
+    ws.current = new WebSocket(&quot;ws://localhost:8080/socket&quot;);
+    ws.current.onopen = () =&gt; console.log(&quot;ws open&quot;);
+    ws.current.onclose = () =&gt; console.log(&quot;ws closed&quot;);
+
+    const wsCurrent = ws.current;
+
+    return () =&gt; {
+      wsCurrent.close();
+    };
+  }, []);
+
+  useEffect(() =&gt; {
+    if (!ws.current) return;
+
+    ws.current.onmessage = e =&gt; {
+      const message = JSON.parse(e.data);
+      console.log(&quot;e&quot;, message);
+    };
+  }, []);
+
+  return (
+    &lt;div className=&quot;App&quot;&gt;
+
+      &lt;div&gt;
+        Hey world.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>and the log entries:</p>
+<pre><code>App.tsx:15 WebSocket connection to 'ws://localhost:8080/socket' failed: WebSocket is closed before the connection is established.
+App.tsx:10 ws closed
+App.tsx:8 WebSocket connection to 'ws://localhost:8080/socket' failed: 
+(anonymous) @ App.tsx:8
+commitHookEffectListMount @ react-dom.development.js:23189
+invokePassiveEffectMountInDEV @ react-dom.development.js:25193
+invokeEffectsInDev @ react-dom.development.js:27390
+commitDoubleInvokeEffectsInDEV @ react-dom.development.js:27369
+flushPassiveEffectsImpl @ react-dom.development.js:27095
+flushPassiveEffects @ react-dom.development.js:27023
+(anonymous) @ react-dom.development.js:26808
+workLoop @ scheduler.development.js:266
+flushWork @ scheduler.development.js:239
+performWorkUntilDeadline @ scheduler.development.js:533
+</code></pre>
+<p>There's nothing in the server logs from these attempts...</p>
+<p>So why can Postman connect to the server while react fails? What am I missing?</p>
+<p>Edit: Digging a little deeper, I noticed that the request from react fails with a 403 Forbidden...
+But I fail to see the what makes one request fail and the other one succed..</p>
+<pre><code>GET /socket HTTP/1.1
+Host: localhost:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0
+Accept: */*
+Accept-Language: de,en-US;q=0.7,en;q=0.3
+Accept-Encoding: gzip, deflate, br, zstd
+Sec-WebSocket-Version: 13
+Origin: http://localhost:3000
+Sec-WebSocket-Extensions: permessage-deflate
+Sec-WebSocket-Key: -----------------------==
+DNT: 1
+Sec-GPC: 1
+Connection: keep-alive, Upgrade
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: websocket
+Sec-Fetch-Site: same-site
+Pragma: no-cache
+Cache-Control: no-cache
+Upgrade: websocket
+</code></pre>
+<p>(websocket key removed)</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>So the problem was that the react.js request triggered cors in the spring-boot application while the postman request ommitted the origin header and thus skipped the cors check.</p>
+<p>For now I changed my WebSocketConfigurer to</p>
+<pre><code>@Override
+public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+    registry.addHandler(new ServerWebSocketHandler(), &quot;/socket&quot;)
+            .setAllowedOrigins(&quot;http://localhost:3000&quot;);
+}
+</code></pre>
+<p>avoiding the issue.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-10-27 16:48:46) [ASKER] target=question
+
+Now produce the JSON only.

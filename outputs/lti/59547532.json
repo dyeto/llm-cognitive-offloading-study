@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have a list of booleans. I want to apply || (\"or\") on each of them, and get"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "My approach"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "console.log(value)"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2019-12-31 19:02:13) [OTHER] .some works, but .includes in the other answer really is a more appropriate choice"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "I guess that this is possible as one statement. How?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

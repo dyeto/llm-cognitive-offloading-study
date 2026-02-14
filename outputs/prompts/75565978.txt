@@ -1,0 +1,136 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 75565978
+- CreatedAt: 2023-02-25 14:13:46
+- Tags: <javascript><php><reactjs><next.js><server-side-rendering>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to integrate Next.js server-side rendering with a legacy PHP application?
+
+<p>I have a legacy PHP application and I'm trying to add server-side rendering using Next.js. I've followed the instructions on the Next.js documentation and created a pages directory for my Next.js application. However, I'm not sure how to go forward, the goal being that I inject next.js components or pages in different files of the php application.</p>
+<p>Here's what I've done so far:</p>
+<p>I've created a Next.js page at pages/Index.js that contains a simple component:</p>
+<pre><code>import { useEffect } from &quot;react&quot;;
+export default function HomePage() {
+  useEffect = () =&gt; {
+    console.log(&quot;Hello from Next.js&quot;);
+  };
+  return &lt;div&gt;Welcome to my Next.js homepage!&lt;/div&gt;;
+}
+</code></pre>
+<p>I've added the next dependency to my package.json file and added a script to watch for changes to my pages and components directories:</p>
+<pre><code>{
+  &quot;dependencies&quot;: {
+    &quot;next&quot;: &quot;^12.1.0&quot;,
+    &quot;react&quot;: &quot;^17.0.2&quot;,
+    &quot;react-dom&quot;: &quot;^17.0.2&quot;
+  },
+  &quot;scripts&quot;: {
+    &quot;next&quot;: &quot;nodemon --watch pages --watch components --exec 'next build'&quot;
+  }
+}
+</code></pre>
+<p>I've added a build configuration to my next.config.js file:</p>
+<pre><code>const { WebpackManifestPlugin } = require(&quot;webpack-manifest-plugin&quot;);
+module.exports = {
+  distDir: &quot;/output&quot;,
+  optimizeFonts: false,
+  webpack: (config, { isServer }) =&gt; {
+    config.plugins.push(
+      new WebpackManifestPlugin({
+        fileName: &quot;manifest.json&quot;,
+        publicPath: &quot;/output&quot;,
+      })
+    );
+    if (!isServer) {
+      config.devtool = &quot;source-map&quot;;
+    }
+    config.optimization.minimize = false;
+    return config;
+  },
+};
+</code></pre>
+<p>I've added a div element with the id of next_component to my PHP template:</p>
+<pre><code>&lt;div id=&quot;next_component&quot;&gt;&lt;/div&gt; 
+</code></pre>
+<p>In my parent PHP template, I've added a script tag that loads the latest build of my Next.js page:</p>
+<pre><code>&lt;?php 
+$manifest = json_decode(file_get_contents(TL_ROOT . '/output/manifest.json'), true); 
+$latestBuild = $manifest['pages/Index.js']; 
+&gt; 
+&lt;script src=&quot;&lt;?php echo $latestBuild; ?&gt;&quot;&gt;&lt;/script&gt;&lt;!-- //! NEXT JS HERE --&gt; 
+</code></pre>
+<p>Finally, I've added a script to my Next.js page that mounts the component to the next_component element:</p>
+<pre><code>import &quot;regenerator-runtime/runtime&quot;;
+import { render } from &quot;react-dom&quot;;
+import HomePage from &quot;./Index&quot;;
+const ComponentToRender = (Component, element, reduxStore) =&gt; {
+  render(&lt;Component {...element.dataset} /&gt;, element);
+};
+const element =
+  typeof window !== &quot;undefined&quot; &amp;&amp; document.getElementById(&quot;next_component&quot;);
+if (element) {
+  ComponentToRender(HomePage, element, false);
+}
+</code></pre>
+<p>However, when I load my PHP page in the browser, the Next.js component doesn't seem to be rendering. What am I missing ?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-02-25 14:28:44) [OTHER] I'm gonna guess that you haven't deployed your app using the build comman.
+- (2023-02-25 14:48:10) [ASKER] npm run next script will run the next build command which should deploy the next app.
+the Network clearly show the Index.js file has been correctly downloaded. but at not point is this     console.log("Hello from Next.js"); executed on the client side for some reason.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

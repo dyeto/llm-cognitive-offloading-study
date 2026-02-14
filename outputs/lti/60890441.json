@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Currently I'm trying to convert a py::dict into its counterpart C++ s std::map . Trying to use the"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "with an exception stating"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "That is, a Python dictionary may very well, include different pairs (such as string:string , string:int , int:float"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How to convert Python dict to the C++ counter part in Pybind11?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

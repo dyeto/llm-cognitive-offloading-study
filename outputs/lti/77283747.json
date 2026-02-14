@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "The number of issues I'm having with a STABLE python environment operating beneath R/Rstudio is overwhelming... and the"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "First, I used reticulate to uninstall_miniconda . I wiped the computer of any trace of python. I have"
+  },
+  "MO": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "After trying different ways to activate the conda environment, or install tensorflow first, or keras first, or activating"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Why is posit/rstudio suggesting using install_python() instead of install_miniconda() ?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have some faceted bar graphs displaying the amounts of different colors in different paintings"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Here's the result"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I have some faceted bar graphs displaying the amounts of different colors in different paintings"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2024-04-06 15:23:25) [OTHER] Does it work as expected if you remove just the facetting part? And are you"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

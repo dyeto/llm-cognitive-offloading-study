@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "The c compiler seems working fine to me. what is missing here? Is it configuration?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "buildozer build error : configure: error: C compiler cannot create executables"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "buildozer build error : configure: error: C compiler cannot create executables"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "File &quot;/opt/homebrew/Cellar/python@3.11/3.11.12_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/threading.py&quot;, line 1045, in _bootstrap_inner"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "The c compiler seems working fine to me. what is missing here? Is it configuration?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm using reactMUI autocomplete with virtualization as the listbox is expected to have thousands of items. Virtualization works"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "console.log(error)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "} catch (error) {"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I'm using reactMUI autocomplete with virtualization as the listbox is expected to have thousands of items. Virtualization works"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "onSelectedProductsChanged?: (products: Product[]) =&gt; void"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

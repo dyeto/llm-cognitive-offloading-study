@@ -1,0 +1,151 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78275111
+- CreatedAt: 2024-04-04 15:58:49
+- Tags: <python><pyspark><databricks><data-loss>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Databricks value is null after loading a saved df when using specific type in schema
+
+<p>I am facing an issue when using databricks, when I set a specific type in my schema and read a json, its values are fine, but after saving my df and loading again, the value is gone.</p>
+<p>I have this sample code that shows this issue:</p>
+<pre class="lang-py prettyprint-override"><code>from pyspark.sql.types import StructType, StructField, StringType, MapType, DoubleType, ArrayType, LongType, BooleanType
+import os
+from pyspark.sql.functions import lit, current_date, date_sub, input_file_name, regexp_extract, split,expr, to_date, date_format,from_json, col
+from pyspark.sql.types import StructType, StructField, StringType
+from pyspark.sql.utils import AnalysisException
+from datetime import datetime, timedelta
+from delta.tables import *
+import logging
+import tempfile
+import inspect 
+import collections 
+import json
+
+logging.basicConfig()
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+mockschema = StructType([
+    StructField(&quot;bot&quot;, BooleanType(), True),
+    StructField(&quot;channel&quot;, StringType(), True),
+    StructField(&quot;chills&quot;, StringType(), True),
+    StructField(&quot;cookies&quot;, MapType(StringType(), StringType()), True),
+    StructField(&quot;geo&quot;, StructType([
+        StructField(&quot;city&quot;, StringType(), True),
+        StructField(&quot;country&quot;, StringType(), True),
+        StructField(&quot;region&quot;, StringType(), True),
+        # StructField(&quot;latitude&quot;, StringType(), True), # this works, user id is shown
+        # StructField(&quot;longitude&quot;, StringType(), True) # this works, user id is shown
+        StructField(&quot;latitude&quot;, DoubleType(), True),  # this does not work, user id is null
+        StructField(&quot;longitude&quot;, DoubleType(), True)  # this does not work, user id is null
+    ]), True),
+    StructField(&quot;ip&quot;, StringType(), True),
+    StructField(&quot;timestamp&quot;, LongType(), True),
+    StructField(&quot;ua&quot;, StringType(), True),
+    StructField(&quot;url&quot;, StringType(), True),
+    StructField(&quot;user_id&quot;, StringType(), True),
+    StructField(&quot;vibes&quot;, StringType(), True)
+])
+
+mock_data = {
+    &quot;bot&quot;: False,
+    &quot;channel&quot;: &quot;YES&quot;,
+    &quot;chills&quot;: &quot;VERY_COLD&quot;,
+    &quot;cookies&quot;: {
+        &quot;1111&quot;: &quot;aa&quot;,
+        &quot;2222&quot;: &quot;bb&quot;,
+        &quot;3333&quot;: &quot;cc&quot;,
+        &quot;4444&quot;: &quot;dd&quot;,
+        &quot;5555&quot;: &quot;ee&quot;,
+        &quot;6666&quot;: &quot;ff&quot;, 
+    },
+    &quot;geo&quot;: {
+        &quot;city&quot;: &quot;Such City&quot;,
+        &quot;country&quot;: &quot;AA&quot;,
+        &quot;region&quot;: &quot;WOWW&quot;,
+        &quot;latitude&quot;: -1.924868,
+        &quot;longitude&quot;: 25.424055
+    },
+    &quot;ip&quot;: &quot;123.45.678.90&quot;,
+    &quot;timestamp&quot;: 1711711760169,
+    &quot;ua&quot;: &quot;SOME_BROWSER_USER_AGENT&quot;,
+    &quot;url&quot;: &quot;www.some.url.com&quot;,
+    &quot;user_id&quot;: &quot;123456789&quot;
+}
+
+output_format = 'delta'
+
+with tempfile.TemporaryDirectory() as d:
+    
+    spark.createDataFrame(
+        [mock]
+    ).write.mode(&quot;overwrite&quot;).format(&quot;json&quot;).save(d)
+
+            
+    df = spark.read.schema(mockschema).json(d)
+    df = df.withColumn(&quot;date_partition&quot;, regexp_extract(input_file_name(), r'.*\/(\d{4}-\d{1,2}-\d{1,2})\/.*', 1))
+    df = df.withColumn(&quot;date_partition&quot;, date_format(to_date(&quot;date_partition&quot;, &quot;yyyy-M-d&quot;), &quot;yyyy-MM-dd&quot;)) #Fortmat with leading zeros for better sorting
+    df = df.withColumn(&quot;filename&quot;, expr(&quot;regexp_extract(input_file_name(), '[^/]+$', 0)&quot;))
+    display(df[['user_id', 'filename']]) # df before saving, have user id
+    
+    df_repartitioned = df.repartition(&quot;date_partition&quot;)
+    
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

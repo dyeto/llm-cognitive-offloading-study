@@ -1,0 +1,86 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78105102
+- CreatedAt: 2024-03-05 03:01:20
+- Tags: <python>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Merge multiple sublists where the value is not zero
+
+<p>What is the best way in Python to perform a merge where the value is not 0, resulting in the following outcome?</p>
+<pre><code>list = [
+    [0, 0, 0, '', 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 'b', 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 'c', 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, '', 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, '']
+]
+
+[[0, 0, 0, '', 'b', 0, 'c', '', '']] # result
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2024-03-05 03:06:10) [OTHER] _where the value is not 0_ I see plenty of zeroes in your result... Please explain exactly what you mean by "merge where the value is not 0".  Also please show us the code you have tried so far.
+- (2024-03-05 03:40:39) [OTHER] What if one column has two non-zeros?
+
+[ACCEPTED ANSWER]
+<p>You can filter 0s from the sublists transposed with <code>zip</code>:</p>
+<pre><code>[next((i for i in s if i != 0), 0) for s in zip(*lst)]
+</code></pre>
+<p>Demo: <a href="https://ideone.com/brrPH3" rel="nofollow noreferrer">https://ideone.com/brrPH3</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2024-03-05 03:48:48) [OTHER] Or just `map(max, zip(*lst))` :-) https://ideone.com/VWXHsB
+- (2024-03-05 03:53:47) [OTHER] Interesting code golfing, I did not know that a string is considered greater than a number in Python 2. But then even in Python 2 the code would fail to produce the right result when the input contains a negative number.
+- (2024-03-05 03:57:31) [OTHER] It's because `'str' > 'int'`. Oh, the good old times.
+- (2024-03-05 04:00:06) [OTHER] Ah hahaha, whoever came up with such a default behavior for comparisons must've been high at the time.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

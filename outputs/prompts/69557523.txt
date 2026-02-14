@@ -1,0 +1,92 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 69557523
+- CreatedAt: 2021-10-13 14:40:08
+- Tags: <javascript><jquery><tinymce-4>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Filter jQuery object by class AND no tags
+
+<p>using the following code:</p>
+<pre><code>// Get the highlighted content
+let $content = $(editor.selection.getContent());
+</code></pre>
+<p>I get the content that is currently highlighted in TinyMCE.  When I print out the value of <code>$content</code> in the Console window I get the following:</p>
+<pre><code>$content
+jQuery.fn.init(5)
+    0: span.element.text-element
+    1: text
+    2: span.element.text-element
+    3: text
+    4: span.element.text-element
+    length: 5
+</code></pre>
+<p>what I'm trying to do is verify if all the objects are either of type <code>.text-element</code> or text.  So I am performing the following <code>$content.filter('.text-element').length</code> and compare it to <code>$content.length</code>.  If they are equal my object is good.  But of course just filtering on <code>'.text-element'</code> only gives me 3 elements.</p>
+<p>I have also tried <code>$content.filter('.text-element,:not([class]').length</code> which doesn't work.</p>
+<p>How do I return all <code>'.text-element'</code>s &amp; elements without a class?</p>
+<p>I'll add a TinyMCE tag.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2021-10-13 14:43:10) [OTHER] I'm interested what selector you're using to return a text node within a jQuery object?
+- (2021-10-13 14:53:14) [ASKER] I'm working with TinyMCE and when I perform a `$(editor.selection.getContent())` that's what I get back.  `editor` is a reference to the TinyMCE editor.
+- (2021-10-13 14:57:11) [ASKER] I'll give it a go.
+
+[ACCEPTED ANSWER]
+<p>You can achieve your goal by passing a function to <code>filter()</code>. The function can check for the presence of the element, or check the nodeType of the element:</p>
+<pre><code>let $filtered = $foo.filter((i, el) =&gt; el.classList.contains('text-element') || el.nodeType == Node.TEXT_NODE);
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2021-10-13 14:51:47) [ASKER] I'm getting `classList` and `nodeType` errors of `is not a function at HTMLSpanElement.eval`
+- (2021-10-13 14:54:54) [OTHER] Can you please edit the question to include a working example.
+- (2021-10-13 15:10:52) [ASKER] This answer got me on the right track.  Thanks.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-10-13 15:01:37) [ASKER] target=question
+
+Now produce the JSON only.

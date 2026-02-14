@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Checkbox menu items toggle, but submenu closes immediately after each click."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"played a lot with params of 'click' methods\" and tried preventDefault."},
+  "MO": {"value": 1, "evidence": "\"state updates correctly, but... only after reopening submenu\"."},
+  "EV": {"value": 1, "evidence": "Confirms checkbox state changes yet interaction UX is unsatisfactory."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Clear targeted help request about Electron submenu behavior."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "Sum aggregation returns `21.0` instead of expected `21.28`."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"tried changing the type... to float\" with same result."},
+  "MO": {"value": 1, "evidence": "Shows query, mapping, and aggregation result `value: 21.0`."},
+  "EV": {"value": 1, "evidence": "\"I'd expect to see 21.28... and not 21.0\"."},
+  "SC": {"value": 1, "evidence": "\"My solution was to update to Elasticsearch 6.x\"."},
+  "HR": {"value": 1, "evidence": "Targeted troubleshooting question with reproducible details."},
+  "RF": {"value": 1, "evidence": "Consolidates fix: upgrading Elasticsearch version resolved issue."}
+}

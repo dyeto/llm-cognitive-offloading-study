@@ -1,0 +1,81 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 65169277
+- CreatedAt: 2020-12-06 14:38:55
+- Tags: <javascript><dom><svelte-3>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+In Svelte, when using "bind:group" in a radio input , the "checked" property is not getting set
+
+<p>Context: I am new to Svelte and I am using the bind:group to assign true/false to a variable yes, but there is no default selection of any radio button. Using the checked=&quot;checked&quot; in the radio input does not seem to work if there is a binding. It works fine when there is no binding.</p>
+<p>REPL: <a href="https://svelte.dev/repl/28833b3a65d2417ea97c2594a5b3edbb?version=3.31.0" rel="nofollow noreferrer">https://svelte.dev/repl/28833b3a65d2417ea97c2594a5b3edbb?version=3.31.0</a> (I have used checked=&quot;checked&quot; in the first radio input but it doesnt get checked)</p>
+<p>Question: Is there a way to have both binding and the radio input checked by default, that is can there be a default binding and radio input selection?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Svelte will place in the <em>value</em> of the selected radiobutton in your variable. But you do not have a value defined on your inputs.  This value will also be used to compare the currently selected value to the input's value and check/uncheck accordingly</p>
+<pre class="lang-html prettyprint-override"><code>&lt;label&gt;
+    &lt;input name=&quot;yes&quot; value={true} bind:group={yes} type=&quot;radio&quot;&gt;
+    Yes! Send me regular email spam
+&lt;/label&gt;
+&lt;label&gt;
+    &lt;input name=&quot;yes&quot; value={false} bind:group={yes} type=&quot;radio&quot;&gt;
+    Yes! Send me regular email spam
+&lt;/label&gt;
+</code></pre>
+<p>(also don't forget to bind <em>both</em> inputs to the same variable)</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2020-12-07 18:27:11) [ASKER] I had understood the bind: incorrectly, thank you for the clarification!
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

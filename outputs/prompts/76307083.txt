@@ -1,0 +1,113 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 76307083
+- CreatedAt: 2023-05-22 14:12:05
+- Tags: <c++><ffmpeg><name-mangling>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Linking my static C++ library with libavutil cause to undefined reference
+
+<p>I'm facing some strange problem. I have a static library that uses the Ffmpeg libraries internally. For some reason I get the error:
+<code>undefined reference to `av_log_set_level(int)</code></p>
+<p>the code is as follows:</p>
+<pre class="lang-cpp prettyprint-override"><code>#ifdef __cplusplus
+extern &quot;C&quot; {
+#endif
+#include &lt;libavcodec/avcodec.h&gt;
+#include &lt;libavutil/avutil.h&gt;
+#ifdef __cplusplus
+}
+#endif
+int some_func()
+{
+    av_log_set_level(AV_LOG_QUIET);        
+}
+</code></pre>
+<p>As you can see the Ffmpeg libraries are enclosed into <code>extern &quot;C&quot;</code>.
+I use CMake file, that looks like follows:</p>
+<pre class="lang-make prettyprint-override"><code>cmake_minimum_required (VERSION 3.23)
+
+add_library(MyLib STATIC lib.cpp)
+target_link_libraries(MyLib  -lavformat -lavcodec -lswscale -lavutil)
+
+add_executable(MyApp main.cpp)
+target_link_libraries(MyApp  MyLib -lavformat -lavcodec -lswscale -lavutil)
+</code></pre>
+<p>But nothing helps, I still get the same error.</p>
+<p>I've tried to check the symbols of my library with nm:</p>
+<pre><code>nm .MyLib.a | grep av_log_set_level
+U _Z16av_log_set_leveli
+</code></pre>
+<p>the same function in libavutil:</p>
+<pre><code>nm /usr/lib/x86_64-linux-gnu/libavutil.a | grep av_log_set_level
+0000000000000ff0 T av_log_set_level
+</code></pre>
+<p>I guess that for some reason my static library uses c++ mangling and so it looks for the incorrect function, <code>_Z16av_log_set_leveli</code> instead of <code>av_log_set_level</code> that causes for undefined reference error. What can I do, how can I fix that?</p>
+<p>The environment:</p>
+<ul>
+<li>Ubuntu 22.04</li>
+<li>g++ 9.4.0</li>
+<li>libavutil-dev:amd64 7:4.2.7-0ubuntu0.1</li>
+</ul>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-05-22 14:17:44) [OTHER] The link libraries are order dependent.  How come `-lavutil` is at the end of the list?  It'll never have its dependencies fulfilled.
+- (2023-05-22 14:26:16) [OTHER] Regardless of the linking order, the sample code you provided doesn't exhibit the name mangling issue. Your issue with the name mangling is coming through from some other place. you should be able to track the mangled routine to the .o file (and thus the .cpp file) that it originated within from the more full output of the nm command.
+- (2023-05-22 14:48:27) [OTHER] My guess would be you're including ffmpeg headers somewhere else without the `extern "C"` guards
+- (2023-05-23 05:22:05) [ASKER] Ok, the real project is big but there is only one place in the project where I use ffmpeg. So I've removed almost all the dependencies and tested the specified *.o file with the `mn` utility and I get the same result: `_Z16av_log_set_leveli` so that's the file that causes to error, the same file with the `extern "C"` guards.
+- (2023-05-23 07:25:46) [ASKER] ok, I've solved the issue. in one of #include inside #include inside #include ... was `#include avutil.h` not enclosed in the extern "C" guard. sorry for the inattention and thanks for the help
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

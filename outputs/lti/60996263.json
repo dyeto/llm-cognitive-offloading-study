@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am trying to run the image segmentation tutorial from tensorflow"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I am trying to run the image segmentation tutorial from tensorflow"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "AttributeError: module 'tensorflow.data' has no attribute 'experimental'"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2020-04-02 17:24:34) [ASKER] @desertnaut okay i am installing it now. Will let you know when it works. Thank"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2020-04-02 16:21:22) [OTHER] What's your Tensorflow version ( import tensorflow as tf , then tf.__version__ )?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

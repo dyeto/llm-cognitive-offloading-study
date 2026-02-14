@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I want to get familiar with the fourier based convolutions. Therefore, I created a small example using numpy.fft"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Using the convolution theorem and FFT does not lead to the same result as the scipy.convolve function"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Using the convolution theorem and FFT does not lead to the same result as the scipy.convolve function"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Does someone has an idea?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "const xml = &lt;?xml version='1.0' standalone='no'?&gt;&lt;foobar /&gt"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "console.log(\"output of serializeToString\", str)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "console.log(\"output of serializeToString\", str)"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Your function may produce output in a different encoding"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "const xml = &lt;?xml version='1.0' standalone='no'?&gt;&lt;foobar /&gt"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

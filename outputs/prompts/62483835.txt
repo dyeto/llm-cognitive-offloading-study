@@ -1,0 +1,141 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 62483835
+- CreatedAt: 2020-06-20 09:08:15
+- Tags: <c++><qt><qml>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Qt signal multiple definitions
+
+<p>I don't understand, I have a header :</p>
+<pre><code>#pragma once
+
+#include &lt;QObject&gt;
+#include &lt;QString&gt;
+#include &lt;QtQml&gt;
+#include &lt;qqml.h&gt;
+#include &lt;iostream&gt;
+
+class MainWindow : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QString userName READ userName WRITE setUserName NOTIFY userNameChanged)
+
+public:
+    explicit MainWindow(QObject *parent = nullptr);
+
+    QString userName();
+
+    void setUserName(const QString &amp;userName);
+
+public slots:
+
+signals:
+    void userNameChanged();
+
+private:
+    QString m_userName;
+};
+</code></pre>
+<p>And the cpp :</p>
+<pre><code>#include &quot;MyWindow.h&quot;
+
+MainWindow::MainWindow(QObject *parent) : QObject(parent)
+{
+
+}
+
+QString MainWindow::userName()  {
+    return m_userName;
+}
+
+void MainWindow::setUserName(const QString &amp;userName) {
+    std::cout &lt;&lt; &quot;SET USERNAME&quot; &lt;&lt; std::endl;
+    m_userName = userName;
+}
+
+void MainWindow::userNameChanged() {
+    std::cout &lt;&lt; &quot;UPDATED&quot; &lt;&lt; std::endl;
+}
+</code></pre>
+<p>When I compile, I have an error :</p>
+<p>/path/to/file/build/moc_MyWindow.cpp:169: error: multiple definition of `MainWindow::userNameChanged()'; MyWindow.o:/path/to/file/build/../project/Views/MyWindow.cpp:17: first defined here</p>
+<p>I don't understand what is the problem.</p>
+<p>Thank you</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-06-20 09:13:46) [OTHER] Don't define the signal yourself in the cpp, moc does it for you. (and with your version, no slots would ever be called)
+- (2020-06-20 09:14:07) [OTHER] You must not implement signals by your own.
+- (2020-06-20 09:21:56) [ASKER] @FrankOsterfeld it's thank to the Q_PROPERTY macro (i'm a qt/qml beginner) ? If i want to have a specific behaviour for my signal what can I do ?
+- (2020-06-20 09:22:05) [ASKER] @chehrlic t's thank to the Q_PROPERTY macro (i'm a qt/qml beginner) ? If i want to have a specific behaviour for my signal what can I do ?
+- (2020-06-20 09:36:35) [OTHER] Signals are just the sending side of a notification mechanism with optional attached data. That’s all the behaviour they can have. Can you update the question with more details about what special behaviour you need and when (e.g. directly before sending the signal).
+- (2020-06-20 09:39:36) [ASKER] @besc ok i understand better, thank you
+- (2020-06-20 10:37:50) [OTHER] btw the usage here is pretty similar to the official example for signals/slots here https://doc.qt.io/qt-5/signalsandslots.html#a-small-example
+
+[ACCEPTED ANSWER]
+<p><code>userNameChanged</code> is a <code>signal</code> not a <code>slot</code>. You can <code>emit</code> this signal anywhere you want, and there is no need to implement it. It seems that you want to emit this signal once a user name is set in the <code>setUserName</code> function. So do it as follows:</p>
+<pre><code>void MainWindow::setUserName(const QString &amp;userName) {
+    std::cout &lt;&lt; &quot;SET USERNAME&quot; &lt;&lt; std::endl;
+    m_userName = userName;
+    emit userNameChanged;
+
+}
+</code></pre>
+<p>and remove the implementation of <code>MainWindow::userNameChanged()</code>.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2020-06-20 10:34:39) [OTHER] pretty sure that should be `emit userNameChanged();`
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-06-20 09:41:02)
+<p>Don't define yourself the signal function, because MOC do that for you.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

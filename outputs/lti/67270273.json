@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm trying to implement live chat in my React application. This is my first time working with socket.io"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "Do you know what am I doing wrong? I tried to pass socket via the line from Chatroom.js"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "&lt;Route path=&quot;/login&quot"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Do you know what am I doing wrong? I tried to pass socket via the line from Chatroom.js"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

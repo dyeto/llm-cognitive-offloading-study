@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "While trying to run task with gradle task to deploy my micronaut project to azure function using following"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "While trying to run task with gradle task to deploy my micronaut project to azure function using following"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Error when executing task azureFunctionsDeploy status code 401 empty body"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Failed to deploy to Function App with resource creation or updating, status code 401, (empty body)"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "at java.base@11.0.22/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

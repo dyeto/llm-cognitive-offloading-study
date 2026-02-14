@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm trying to integrate a Model Context Protocol (MCP) server into IntelliJ IDEA (via **Settings &gt; Tools &gt"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I also tried changing the &quot;command&quot; field to &quot;npx.cmd&quot; but IntelliJ still fails with the same or similar"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "IntelliJ IDEA: Cannot run program \"C:\\Program Files\\nodejs\\npx\": CreateProcess error=193 when using MCP server"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "npx mcp-remote https://gitmcp.io/saadeghi/daisyui works perfectly when I run it from the terminal (PowerShell)"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How can I correctly configure IntelliJ's AI Assistant to run npx mcp-remote ... without this error?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,132 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78110176
+- CreatedAt: 2024-03-05 19:37:05
+- Tags: <javascript><angular>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Angular: How to prevent non-router link from being always active when using routerLinkActive?
+
+<p>I have component that is a list item of a list in navbar:</p>
+<pre><code>&lt;div
+  [routerLink]=&quot;link&quot;
+  routerLinkActive=&quot;bg-blue-100&quot;
+  class=&quot;flex w-[80%] mx-auto p-3 rounded-md font-bold text-xl justify-between items-center group shadow-sm cursor-pointer border-2 border-transparent&quot;
+&gt;
+  &lt;ng-icon
+    [name]=&quot;icon&quot;
+    class=&quot;text-3xl text-black group-hover:text-blue-800 transition-all duration-300&quot;
+  &gt;&lt;/ng-icon&gt;
+  &lt;p class=&quot;group-hover:text-blue-800 transition-all duration-300&quot;&gt;
+    {{ title }}
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>and then how i use it:</p>
+<pre><code>&lt;div class=&quot;h-screen w-[15rem] border-r-2 border-gray-100 flex flex-col&quot;&gt;
+  &lt;div class=&quot;w-full text-center p-5&quot;&gt;
+    &lt;p class=&quot;font-bold text-blue-700 text-xl mx-auto&quot;&gt;bankify&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;flex flex-col gap-5 w-full my-auto&quot;&gt;
+    @for(item of items; track item.title){
+    &lt;app-side-navbar-item
+      [title]=&quot;item.title&quot;
+      [icon]=&quot;item.icon&quot;
+      [link]=&quot;item.link&quot;
+    &gt;&lt;/app-side-navbar-item&gt;
+    }
+  &lt;/div&gt;
+  &lt;div class=&quot;mt-auto mb-5&quot;&gt;
+    &lt;app-side-navbar-item
+      title=&quot;logout&quot;
+      icon=&quot;tablerLogout2&quot;
+      link=&quot;&quot;
+    &gt;&lt;/app-side-navbar-item&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>the problem is that:</p>
+<pre><code>&lt;app-side-navbar-item
+  title=&quot;logout&quot;
+  icon=&quot;tablerLogout2&quot;
+  link=&quot;&quot;
+&gt;&lt;/app-side-navbar-item&gt;
+</code></pre>
+<p>i tried:</p>
+<pre><code> routerLinkActiveOptions=&quot;{ exact: true }&quot;
+</code></pre>
+<p>but it didnt work.</p>
+<p>is always active. Currently active navbar item works, but the logout button is always active, which is annoyoing. How to fix it?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Instead of using an empty string, you can use <code>undefined</code> or <code>null</code> to represent items without a link:</p>
+<pre><code>&lt;app-side-navbar-item
+  title=&quot;logout&quot;
+  icon=&quot;tablerLogout2&quot;
+  [link]=&quot;undefined&quot;
+/&gt;
+</code></pre>
+<p>Here is a <a href="https://stackblitz.com/edit/so-78110176?file=src%2Fmain.ts" rel="nofollow noreferrer">StackBlitz example</a></p>
+<hr />
+<p>You could probably simplify and just not specify the link input at all (<em>assuming your component isn't forcing a default value</em>):</p>
+<pre class="lang-js prettyprint-override"><code>&lt;app-side-navbar-item
+  title=&quot;logout&quot;
+  icon=&quot;tablerLogout2&quot;
+/&gt;
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-03-05 21:23:01) [OTHER] target=answer
+
+Now produce the JSON only.

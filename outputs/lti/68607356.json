@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"works on macOS with mono\" but fails on Windows with `FileNotFoundException`."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"tried running the exe with mono\" and sent exe to Windows friend."},
+  "MO": {"value": 1, "evidence": "\"Could not load file or assembly 'System.Console, Version=5.0.0.0'\"."},
+  "EV": {"value": 1, "evidence": "\"TargetFramework to netstandard2.0... worked\" but new tradeoff appeared."},
+  "SC": {"value": 1, "evidence": "Changed approach to `netstandard2.0` and reassessed new limitations."},
+  "HR": {"value": 1, "evidence": "\"How can I run the exe on a Windows Machine?\" plus clarifying comments."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

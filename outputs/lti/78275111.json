@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am facing an issue when using databricks, when I set a specific type in my schema and"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I am facing an issue when using databricks, when I set a specific type in my schema and"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "from pyspark.sql.utils import AnalysisException"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "# StructField(&quot;latitude&quot;, StringType(), True), # this works, user id is shown"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

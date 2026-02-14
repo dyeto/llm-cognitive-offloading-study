@@ -1,0 +1,221 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79801845
+- CreatedAt: 2025-10-27 13:03:38
+- Tags: <java><swing>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Selected row not updated due to JTable filling method
+
+<p>Here's a test case:</p>
+<p>If the user:</p>
+<ol>
+<li>Selects the second table row.</li>
+<li>Types &quot;Smith&quot; in the filter field, presses Enter.</li>
+</ol>
+<p>then the table stats label should read: &quot;Rows: 1&quot;</p>
+<p>Here's an MRE. It includes both a good and a bad implementation of the table filling logic.</p>
+<p>If you keep the good implementation, the test case is passed.</p>
+<p>However, if you keep the bad implementation, the test case is failed. What makes it more interesting, is that if you clear the field, press Enter, and repeat the test case, it passes.</p>
+<pre class="lang-java prettyprint-override"><code>package demos.table;
+
+import javax.swing.DefaultRowSorter;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
+import javax.swing.WindowConstants;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Container;
+import java.util.regex.Pattern;
+
+public class SimpleTableDemo {
+
+    static JTable table;
+    private static JLabel tableLabel;
+
+    public static void main(String[] args) {
+        Container mainPanel = createMainPanel();
+        JFrame frame = new JFrame(&quot;Simple Table Demo&quot;);
+        frame.setContentPane(mainPanel);
+        frame.setLocationRelativeTo(null);
+        frame.pack();
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+
+    private static Container createMainPanel() {
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel.add(createFilterField(), BorderLayout.NORTH);
+        mainPanel.add(createScroller());
+        mainPanel.add(createTableLabel(), BorderLayout.SOUTH);
+        return mainPanel;
+    }
+
+    private static Component createTableLabel() {
+        tableLabel = new JLabel(createTableLabelText());
+        return tableLabel;
+    }
+
+    private static Component createFilterField() {
+        JTextField field = new JTextField();
+        field.addActionListener(e -&gt; onFilter(field));
+        return field;
+    }
+
+    private static void onFilter(JTextField field) {
+        DefaultRowSorter&lt;? extends TableModel, ?&gt; rowSorter = (DefaultRowSorter&lt;? extends TableModel, ?&gt;) table.getRowSorter();
+        String regex = String.format(&quot;(?i)%s&quot;, Pattern.quote(field.getText()));
+        rowSorter.setRowFilter(RowFilter.regexFilter(regex, 1, 2));
+    }
+
+    private static Component createScroller() {
+        JScrollPane scroller = new JScrollPane();
+        scroller.setViewportView(createTable());
+        return scroller;
+    }
+
+    private static Component createTable() {
+        table = new JTable();
+        table.setAutoCreateRowSorter(true);
+        fillTableGood();
+//        fillTableBad();
+        table.getSelectionModel().addListSelectionListener(e -&gt; updateTableLabel());
+        return table;
+    }
+
+    /**
+     * Good implementation.
+     */
+    private static void fillTableGood() {
+        DefaultTableModel model = new DefaultTableModel(createRows(), createColumns());
+        table.setModel(model);
+    }
+
+    private static String[][] createRows() {
+        return new String[][]{{&quot;21&quot;, &quot;Peter&quot;, &quot;Smith&quot;},
+                {&quot;25&quot;, &quot;Helen&quot;, &quot;Brown&quot;},
+                {&quot;30&quot;, &quot;Josh&quot;, &quot;Brown&quot;},
+        };
+    }
+
+    private static String[] createColumns() {
+        return new String[]{&quot;Age&quot;, &quot;First Name&quot;, &quot;Last Name&quot;};
+    }
+
+    /**
+     * Bad implementation.
+     */
+    private static void fillTableBad() {
+        DefaultTableModel model = new DefaultTableModel();
+        table.setModel(model);
+
+        String[] columns = createColumns();
+        mod
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-10-27 16:24:50) [OTHER] I’d say, this is a bug. `lastModelSelection` should be set to `null` when `modelSelection` is set to a non-`null` value. Otherwise, the `modelSelection != null` check should be first, to not use the outdated `lastModelSelection`. The way it is, the problem can appear every time a `TableModelEvent` is followed by a `RowSorterEvent`.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2025-10-27 13:46:12)
+<blockquote>
+<p>are there any tweaks to the &quot;bad&quot; implementation that would make it work?</p>
+</blockquote>
+<p>I moved the creation of the RowSorter after the creation of the table and they both seem to work the same:</p>
+<pre><code>private static Component createTable() {
+    table = new JTable();
+    //table.setAutoCreateRowSorter(true);
+    //fillTableGood();
+    fillTableBad();
+    table.setAutoCreateRowSorter(true);
+    table.getSelectionModel().addListSelectionListener(e -&gt; updateTableLabel());
+    return table;
+}
+</code></pre>
+<p>Using your original code you could also set the model as the last step of the method:</p>
+<pre><code>private static void fillTableBad() {
+    DefaultTableModel model = new DefaultTableModel();
+    //table.setModel(model);
+
+    String[] columns = createColumns();
+    model.setColumnCount(columns.length);
+    model.setColumnIdentifiers(columns);
+
+    String[][] rows = createRows();
+    for (int rowIndex = 0; rowIndex &lt; rows.length; rowIndex++) {
+        String[] row = rows[rowIndex];
+        model.setRowCount(model.getRowCount() + 1);
+        for (int columnIndex = 0; columnIndex &lt; row.length; columnIndex++) {
+            String cellData = row[columnIndex];
+            model.setValueAt(cellData, rowIndex, columnIndex);
+        }
+    }
+
+    table.setModel(model);
+}
+</code></pre>
+<p>Setting the model last should also be a little more efficient since your won't have to generate any TableModelEvents for changes in the model.</p>
+
+[Other Answer 1 Comments]
+  - (2025-10-27 13:56:20) [ASKER] The point is there should be no sorter at the point of table filling. Is it correct?
+  - (2025-10-27 17:44:43) [OTHER] Not sure what the exact problem is. You should be able to dynamically add/remove rows from the model and sorting should still work. I also found another solution. See updated answer.
+
+[EDIT EVENTS] (limited)
+- (2025-10-27 13:58:29) [OTHER] target=answer
+- (2025-10-27 17:42:41) [OTHER] target=answer
+- (2025-10-28 06:08:47) [ASKER] target=question
+
+Now produce the JSON only.

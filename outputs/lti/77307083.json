@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "In my Quarkus service project I'm using Google Cloud Storage (GCS) to read from and write to GCS"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tested without explicit credential setting but that lead to similar results"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "public Storage realStorage() throws IOException { // Default storage when not in tests"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "This works as expected in unit tests and in Quarkus JVM mode both locally and on Google Cloud"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How are the &quot;Application Default Credentials&quot; not detected when using injection with native binary in Cloud Run?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

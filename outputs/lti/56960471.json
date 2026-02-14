@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "DetectedEntity works in OWA but not native Outlook clients."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Checked Microsoft docs and tested extension point across platforms."},
+  "MO": {"value": 1, "evidence": "\"works fine... OWA\"; \"does not seem to work\" on native clients."},
+  "EV": {"value": 1, "evidence": "Compares behavior between web and native Outlook environments."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Asks for specific workaround/alternative ExtensionPoint or Rule."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

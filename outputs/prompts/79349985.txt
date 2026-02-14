@@ -1,0 +1,98 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79349985
+- CreatedAt: 2025-01-12 13:42:12
+- Tags: <javascript><node.js><typescript><openai-api>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to attach image file with purpose vision to OpenAI assistant thread?
+
+<p>I want to upload an image file to my OpenAI assistant thread. I specifically want the file to not be used by <code>code_interpreter</code> or <code>file_search</code>. How can this be achieved?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2025-01-12 13:42:12)
+<p>In order for your assistant to process an image file, you need to perform three steps.<br />
+The below code uses OpenAI's beta API for assistants!<br />
+Note: I use streaming for the thread run.</p>
+<pre class="lang-js prettyprint-override"><code>async processImageFile(
+  assistantId: string,
+  threadId: string,
+  text: string,
+  fileContent: Buffer,
+  fileName: string,
+  openAI: OpenAI,
+): Promise&lt;AssistantStream&gt; {
+  // Step 1: Upload file with purpose 'vision'
+  const file = await openAI.files.create({ file: await toFile(fileContent, fileName), purpose: 'vision' });
+
+  // Step 2: Create message referencing the image file
+  const message = await openAI.beta.threads.messages.create(threadId, {
+    role: 'user',
+    content: [
+      { type: 'image_file', image_file: { file_id: file.id } },
+      { type: 'text', text },
+    ],
+  });
+
+  // Step 3: Create new run &amp; stream it
+  return openAI.beta.threads.runs.stream(threadId, { assistant_id: assistantId });
+}
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

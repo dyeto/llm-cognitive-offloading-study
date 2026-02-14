@@ -1,0 +1,169 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 59445206
+- CreatedAt: 2019-12-22 14:43:17
+- Tags: <c++><c++20><spaceship-operator>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Is there a wrapper for floating point numbers in C++20 that would enable me to default the spaceship operator?
+
+<p>I was watching "Using C++20 three way comparison - Jonathan Müller - Meeting C++ 2019" talk and it mentioned problems with classes that contain floating point members. </p>
+
+<p>Problem comes from the fact that IEEE 754 comparisons involving NaN(s) are weird and do not provide total ordering. 
+Talk gives a way to work around this problems, for example using <a href="https://en.cppreference.com/w/cpp/utility/compare/strong_order" rel="nofollow noreferrer">strong_order</a> or manually ignoring NaN values when implementing &lt;=> (assuming that values are never NaN).</p>
+
+<p>My questions is if there are some library wrappers that would enable me to say that "I promise" that my floats are never NaN <strong>or</strong> that would do slow but valid comparisons on floats(slower but safer since NaNs are now ordered). My goal is to avoid manual implementation of spaceship by making member float spaceship friendly(so I can default spaceship).</p>
+
+<p>Using example from the talk:</p>
+
+<pre><code>// original class
+struct Temperature{
+    double value;
+};
+
+struct TemperatureNoNan{
+    std::a_number&lt;double&gt; value; // I promise value will never be NaN
+    // Now spaceship defaulting works
+};
+
+struct TemperatureStrongO{
+    std::s_ordered&lt;double&gt; value; // I want strong ordering(2 diff NaNs are not the same)
+    // Now spaceship defaulting works
+};
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-12-22 15:21:42) [OTHER] I'd assume you'd compare with NaNs by `bit_cast`ing to a uint of the same size if both arguments are NaNs, or something.
+- (2019-12-22 15:29:30) [ASKER] @Deduplicator fixed my link(sorry for it being broken) there it says how fp NaNs are handled, but no implementation is provided
+- (2019-12-22 16:13:10) [OTHER] You can default `operator<=>` for types that contain `float`s. They simply can't be strongly ordered; they'll have to be weakly ordered. What's the problem? Do you specifically need to have a strong order?
+
+[ACCEPTED ANSWER]
+<blockquote>
+  <p>"I promise" that my floats are never NaN </p>
+</blockquote>
+
+<pre><code>template &lt;std::floating_point T&gt;
+struct NeverNaN {
+    T val;
+    constexpr NeverNaN(T val) : val(val) { }
+    constexpr operator T() const { return val; }
+
+    constexpr bool operator==(NeverNaN const&amp;) const = default;
+
+    constexpr std::strong_ordering operator&lt;=&gt;(NeverNaN const&amp; rhs) const {
+        auto c = val &lt;=&gt; rhs.val;
+        assert(c != std::partial_ordering::unordered);
+        return c &gt; 0 ? std::strong_ordering::greater :
+                c &lt; 0 ? std::strong_ordering::less :
+                std::strong_ordering::equal;
+    }
+};
+</code></pre>
+
+<p>Unfortunately, there's no good way to "lift" a comparison category like this. And it doesn't optimize very well at the moment. </p>
+
+<blockquote>
+  <p>that would do slow but valid comparisons on floats(slower but safer since NaNs are now ordered)</p>
+</blockquote>
+
+<p>This one has specific library support by way of either <code>std::strong_order()</code> or <code>std::weak_order()</code> <a href="http://eel.is/c++draft/cmp.alg" rel="nofollow noreferrer">[cmp.alg]</a> depending on what kind of comparison you want:</p>
+
+<pre><code>template &lt;std::floating_point T&gt;
+struct TotallyOrdered {
+    T val;
+    constexpr TotallyOrdered(T val) : val(val) { }
+    constexpr operator T() const { return val; }
+
+    // depends on whether or not you want == NaN to still be false?
+    // might need to be: return (*this &lt;=&gt; rhs) == 0; 
+    constexpr bool operator==(TotallyOrdered const&amp;) const = default;
+
+    constexpr auto operator&lt;=&gt;(TotallyOrdered const&amp; rhs) const {
+        return std::strong_order(val, rhs.val);
+        // ... or std::weak_order(val, rhs.val)
+    }
+};
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2019-12-22 17:12:00) [ASKER] A bit of oftopic but do you know if this utility in std:: was ever discussed? I ask because you wrote many <=> papers.
+- (2019-12-22 17:35:36) [ASKER] also for if somebody is confused with syntax in second example, recently concepts changed their casing https://en.cppreference.com/w/cpp/concepts/floating_point
+- (2019-12-23 15:18:33) [OTHER] @NoSenseEtAl I don't think this was ever discussed. There are other languages which model partial ordering as like the equivalent of `optional<strong_ordering>`, at which point lifting it to a `strong_ordering` is easy (both from the user and optimizer standpoint).
+- (2019-12-23 16:13:51) [ASKER] Shame. I am sure WG21 pays a lot of attention to anon comments on S ;) but if this ever gets considered please tell them I would like this feature. As for your example I am not certain how optional<something_that_is_int> is actually optimizer friendly, but I assume that it is still better than code in your answer(from optimizer standpoint, I like your code as far as source code goes), especially i
+...(TRUNCATED)
+- (2019-12-23 19:08:12) [OTHER] @NoSenseEtAl It's super optimizer friendly - `optional<T>` basically holds a `T` and a `bool` so getting the `T` out of it is simple: https://godbolt.org/z/_nr5hx
+- (2019-12-23 19:35:56) [ASKER] I misunderstood you, I thought we are talking about comparing 2 optionals, and that is obviously wrong, you are just converting single optional of partial order to strong one because in my Q i promised I will not do NaNs so it is safe.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2019-12-22 16:08:57)
+<p>There’s nothing in the standard library for this, but it’s trivial to implement:</p>
+
+<pre><code>template&lt;class T,class O=std::weak_ordering&gt;
+struct a_number {
+  T t;
+  O operator&lt;=&gt;(const a_number &amp;rhs) const {
+    return t&lt;rhs.t ? O::less : t==rhs.t ? O::equivalent : O::greater;
+  }
+};
+
+template&lt;class T&gt;
+struct s_ordered {
+  T t;
+  auto operator&lt;=&gt;(const s_number &amp;rhs) const {
+    return std::strong_order(t,rhs.t);
+  }
+};
+</code></pre>
+
+<p>…with whatever other conversion operators or other conveniences desired.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-12-22 15:08:41) [ASKER] target=question
+- (2019-12-22 15:28:44) [ASKER] target=question
+
+Now produce the JSON only.

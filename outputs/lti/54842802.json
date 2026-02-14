@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"why Vue can detect... object, but not an array?\""},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "MO": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EV": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Direct conceptual help-seeking question about documented limitation."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

@@ -1,0 +1,96 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 60996263
+- CreatedAt: 2020-04-02 16:19:55
+- Tags: <python><python-3.x><tensorflow>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+AttributeError: module 'tensorflow.data' has no attribute 'experimental'
+
+<p>I am trying to run the image segmentation tutorial from tensorflow.</p>
+
+<p>i am getting this error in the line</p>
+
+<p><code>from tensorflow_examples.models.pix2pix import pix2pix</code></p>
+
+<p>The comeplete error is following</p>
+
+<pre><code>AttributeError                            Traceback (most recent call last)
+&lt;ipython-input-3-bfebd9cf4be1&gt; in &lt;module&gt;()
+----&gt; 1 from tensorflow_examples.models.pix2pix import pix2pix
+      2 
+      3 import tensorflow_datasets as tfds
+      4 tfds.disable_progress_bar()
+      5 
+
+~\Anaconda3\lib\site-packages\tensorflow_examples\models\pix2pix\pix2pix.py in &lt;module&gt;()
+     37 IMG_WIDTH = 256
+     38 IMG_HEIGHT = 256
+---&gt; 39 AUTOTUNE = tf.data.experimental.AUTOTUNE
+     40 
+     41 
+
+AttributeError: module 'tensorflow.data' has no attribute 'experimental'
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-04-02 16:21:22) [OTHER] What's your Tensorflow version (`import tensorflow as tf`, then `tf.__version__`)?
+- (2020-04-02 16:27:28) [ASKER] @ desertnaut it is 1.10.0
+- (2020-04-02 16:36:07) [ASKER] @desertnaut the tensorflow version is 1.10.0
+- (2020-04-02 17:07:08) [OTHER] You'll need TF 2.x to run this
+- (2020-04-02 17:24:34) [ASKER] @desertnaut okay i am installing it now. Will let you know when it works. Thank you!
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

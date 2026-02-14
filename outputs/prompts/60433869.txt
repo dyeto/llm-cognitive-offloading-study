@@ -1,0 +1,195 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 60433869
+- CreatedAt: 2020-02-27 13:01:36
+- Tags: <javascript><reactjs><object><ecmascript-6><setstate>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to conditionally remove a value from a javascript object during a setState call in ReactJS?
+
+<pre class="lang-js prettyprint-override"><code>updateDishDetails(id, quantity) {
+
+    if (quantity !== 0) {
+      this.setState(
+        prevState =&gt; ({
+          bookingFormData: {
+            ...prevState.bookingFormData,
+            dishDetails: {
+              ...prevState.bookingFormData.dishDetails,      // WORKING
+              [id]: quantity,                                // PERFECTLY
+            },
+          },
+        })
+      );
+    }
+
+   if (quantity === 0) {
+      this.setState(
+        prevState =&gt; ({
+          bookingFormData: {
+            ...prevState.bookingFormData,
+            dishDetails: {
+             // ...prevState.bookingFormData.dishDetails,   // NEED HELP HERE
+            // [id]: quantity,                             // AND HERE
+            },
+          },
+        })
+      );
+    }
+
+  }
+</code></pre>
+
+<p>I have the above function where I set the state of <strong>dishDetails</strong> based on the value of quantity.</p>
+
+<p>What do I want to achieve? </p>
+
+<ol>
+<li>When the quantity !== 0 set the state of dishDetails as shown. <em>( This is working Perfectly )</em></li>
+<li>When the quantity === 0, I want to remove that particular id from the <strong>dishDetails</strong>, but the previous state should be maintained. <em>( I need help in solving this )</em></li>
+</ol>
+
+<p>The relevant state is a follows: </p>
+
+<pre class="lang-js prettyprint-override"><code>this.state = {
+   bookingFormData: {
+      dishDetails: []
+   }
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-02-27 13:05:07) [OTHER] you have dish details as an array and an object in the examples above
+- (2020-02-27 13:14:56) [OTHER] can you provide some sample for the dishDetails list, its looks confusing, because in code its shows like object, but below state information, you mentioned as arrary.
+
+[ACCEPTED ANSWER]
+<p>You can use destructuring assignment and the rest operator to create a new object and remove a prop :</p>
+
+<pre><code>if (quantity === 0) {
+      this.setState(
+        prevState =&gt; {
+          const { [id]: removedId, ...newDishDetails } = prevState.bookingFormData.dishDetails;
+          return {
+            bookingFormData: {
+              ...prevState.bookingFormData,
+              dishDetails: newDishDetails,
+            },
+          },
+        }
+      );
+    }
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-02-27 13:04:23)
+<h1>Can you nullify the id?</h1>
+
+<p>Set the id's value to null to remove the content.</p>
+
+<pre><code>dishDetails: {
+  ...prevState.bookingFormData.dishDetails,
+  [id]: null,
+},
+</code></pre>
+
+<p>if its an array thats easier</p>
+
+<pre><code>dishDetails: {
+  ...prevState.bookingFormData.dishDetails.filter((item) =&gt; item.id !== id),
+},
+</code></pre>
+
+<p>or if input and output are both objects</p>
+
+<pre><code>dishDetails: {
+  ...Object.entries(prevState.bookingFormData.dishDetails)
+    .filter(([key, item]) =&gt; item.id !== id)
+    .reduce((acc, [key, item]) =&gt; ({...acc, [key]: item}), {}),
+},
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-02-27 13:05:38) [ASKER] Will nulling the [id] remove that specific ID completely? or will is show as ```{id: null}```
+  - (2020-02-27 13:07:48) [ASKER] Exactly ! I would like to completely remove that specific id from the object. Any way to achieve that @Joe Lloyd?
+  - (2020-02-27 13:11:27) [OTHER] turn you object to an array with entries, then filter, then reduce back to object
+  - (2020-02-27 13:20:58) [ASKER] will doing this, remove the ID from the object when quantity === 0? after doing this.
+  - (2020-02-27 13:22:46) [OTHER] if you put it in the if statement `if (quantity === 0) { ` then yes it will do that.
+  - (2020-02-27 13:38:58) [ASKER] I tried it out man, It isnt removing that specific ID from the object, but still thanks alot of the effort, the other solution worked for me. :)
+
+[Other Answer 2] (score=-1, created_at=2020-02-27 13:14:38)
+<p>I'll use the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete" rel="nofollow noreferrer">delete operator</a>: </p>
+
+<pre><code>if (quantity === 0) {
+ const dishDetails = {...this.state.bookingFormData.dishDetails}
+ delete dishDetails[id];
+
+this.setState(
+  prevState =&gt; ({
+    bookingFormData: {
+      ...prevState.bookingFormData,
+      dishDetails
+   }
+  })
+ )
+}
+</code></pre>
+
+[Other Answer 2 Comments]
+  - (2020-02-27 13:19:31) [ASKER] Do i have to write lines 3 & 4 inside setState ? because I am getting this error: 'prevState' is not defined
+  - (2020-02-27 13:21:36) [OTHER] My bad, `prevState` is inside the setState, so you can use `this.state.bookingFormData.dishDetails`
+  - (2020-02-27 13:25:47) [OTHER] Never use delete in react when state is involved. it mutates. I know you have a spread to copy but its a shallow copy and we dont know whats inside dishDetails.
+  - (2020-02-27 13:27:50) [ASKER] This isnt working my friend. btw i didnt downvote :)
+  - (2020-02-27 13:33:40) [OTHER] We need to mutate the original object so what's the point? delete operator is made for it, and we use in on a copy... you can test the presence of the key before doing it...
+
+[EDIT EVENTS] (limited)
+- (2020-02-27 13:06:21) [OTHER] target=answer
+- (2020-02-27 13:10:53) [OTHER] target=answer
+- (2020-02-27 13:22:21) [OTHER] target=answer
+- (2020-02-27 13:47:41) [OTHER] target=answer
+
+Now produce the JSON only.

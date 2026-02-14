@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I don't understand why it doesn't get the product.html and why the redirection doesn't work right"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "app.listen(8000,console.log( App listening at http://localhost:8000 ))"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "When I run the code like above, I get the following error: The page isn\u2019t redirecting properly"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "//note that product.html file is in the same directory or you specify"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How to manage the redirection in express.js?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

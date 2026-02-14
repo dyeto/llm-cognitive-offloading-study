@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have a problem with the marquee Effect. Adding a margin when it goes off-screen affects other elements"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried deleting the second marquee tried using for loop"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "I apologize if my question seems silly, but I have been trying hard to solve this problem with"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2023-07-15 21:32:15) [ASKER] I don't use a marquee I made the same effect with CSS"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2023-07-15 21:30:49) [OTHER] @j08691 Expand, please?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

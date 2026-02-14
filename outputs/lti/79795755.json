@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"2 machines... different nuget folders... want to know why\"."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "\"I did dotnet --list-runtimes and dotnet --list-sdks\"."},
+  "MO": {"value": 1, "evidence": "\"dotnet --version shows... 9.0.111 and 9.0.102\"."},
+  "EV": {"value": 1, "evidence": "\"package listing... are identical\" across both machines."},
+  "SC": {"value": 1, "evidence": "\"After some investigation my guess\" about SDK compatibility."},
+  "HR": {"value": 1, "evidence": "Responds to comments with new evidence and clarifications."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

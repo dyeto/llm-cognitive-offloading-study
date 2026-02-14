@@ -1,0 +1,133 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 57311867
+- CreatedAt: 2019-08-01 14:58:58
+- Tags: <java><docker><docker-compose>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+container discovery in docker-compose
+
+<p>I've the following docker-compose, how can moduleA find what IP or port the moduleB is running on so it can make a REST call to it.</p>
+
+<p>question is how should I configure docker properties that moduleA get's the ip port of ModuleB</p>
+
+<pre><code>version: "3"
+
+services:
+  moduleA:
+    image: jboss/wildfly
+    ports:
+      - 9080:8080
+      - 9990:9990
+      - 65193:65193
+    volumes:
+      - ./ModuleA/target/ModuleA.war:/opt/jboss/wildfly/standalone/deployments/ModuleA.war
+    environment:
+      - MONGO_HOST=mongo
+      - MONGO_PORT=27017
+      - MONGO_USERNAME=myuser
+      - MONGO_PASSWORD=mypass
+      - MONGO_DATABASE=mydb
+      - MONGO_AUTHDB=admin
+    command: &gt;
+      bash -c "/opt/jboss/wildfly/bin/add-user.sh admin Admin#007 --silent &amp;&amp; /opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0"
+    links:
+      - mongo
+    depends_on:
+      - mongo
+
+  moduleb:
+    image: jboss/wildfly
+    ports:
+      - 9081:8080
+      - 9991:9990
+      - 65194:65193
+    volumes:
+      - ./ModuleB/target/ModuleB.war:/opt/jboss/wildfly/standalone/deployments/ModuleB.war
+    environment:
+      - MONGO_HOST=mongo
+      - MONGO_PORT=27017
+      - MONGO_USERNAME=myuser
+      - MONGO_PASSWORD=mypass
+      - MONGO_DATABASE=mydb
+    command: &gt;
+      bash -c "/opt/jboss/wildfly/bin/add-user.sh admin Admin#007 --silent &amp;&amp; /opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0"
+    links:
+      - mongo
+    depends_on:
+      - mongo
+
+
+  mongo:
+    image: mongo:4.0.10
+    container_name: mongo
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongouser
+      - MONGO_INITDB_ROOT_PASSWORD=mongopass
+    ports:
+      - 27017:27017
+      - 27018:27018
+      - 27019:27019
+</code></pre>
+
+<p>I've the ports hard coded, are we supposed to inject hard coded ports or how does it work?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-08-01 15:09:27) [OTHER] How is the question any different than how the modules know where Mongo exists? You wouldn't use IPs, you would use the container service names & ports.
+- (2019-08-01 15:23:33) [OTHER] `moduleA` and `moduleb` are host names in a Docker Compose context and you can just use them.  The `links:` are unnecessary and you should probably remove them too.
+
+[ACCEPTED ANSWER]
+<p>You can link <code>moduleA</code> in <code>moduleB</code> same way you did for <code>mongo</code>. And then either use the same in your environment to define <code>MODULEA_HOST</code> or use in your properties file.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2019-08-02 03:47:14) [ASKER] Thanks, I'll try that, can you please upvote my question. not sure why someone didn't like it
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "try (InputStream ins = responseCode &gt;= 400 ? con.getErrorStream() : con.getInputStream()"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "BufferedReader in = new BufferedReader(new InputStreamReader(ins))) {"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "try (InputStream ins = responseCode &gt;= 400 ? con.getErrorStream() : con.getInputStream()"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Should I close HttpUrlConnection and InputStream in this case? Only closing the connection will close the stream also?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,106 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 63609499
+- CreatedAt: 2020-08-27 05:02:16
+- Tags: <java><spring-boot><elasticsearch><spring-repositories>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Spring Boot Elasticearch Repository - @Id with Class instead of @Id with String
+
+<p>Should be simple, but I find no way to solve this issue. I have a repository of <code>Profile</code> with a class @Id <code>User</code> with interface:</p>
+<pre><code>public interface ProfileRepository extends ElasticsearchRepository&lt;Profile, User&gt; {
+</code></pre>
+<p>The Profile is:</p>
+<pre><code>public class Profile {
+    @Id
+    private User user;
+    [... plus getters, setters, constructors]
+</code></pre>
+<p>The User is:</p>
+<pre><code>public class User {
+    private String id;
+    private String role;
+    [... plus getters, setters, constructors]
+</code></pre>
+<p>No problem saving the Profile (as you can see ElasticSearch puts a String representation of the user):</p>
+<pre><code>      &quot;_id&quot;: &quot;User(id=TestID, role=TestRole)&quot;,
+            &quot;_score&quot;: 1.0,
+            &quot;_source&quot;: {
+                &quot;_class&quot;: &quot;com.example.model.Profile&quot;,
+                &quot;user&quot;: {
+                    &quot;id&quot;: &quot;TestID&quot;,
+                    &quot;role&quot;: &quot;TestRole&quot;
+                },
+</code></pre>
+<p>But after that I can't retrieve any of the profiles.
+If I do any of the following:</p>
+<pre><code>profileRepository.findAll();
+profileRepository.customFindByIdRole(&quot;TestID&quot;, &quot;TestRole&quot;);
+profileRepository.findById(new User(&quot;TestID&quot;, &quot;TestRole&quot;));
+</code></pre>
+<p>I always get:</p>
+<pre><code>org.springframework.core.convert.ConverterNotFoundException: No converter found capable of converting from type [java.lang.String] to type [com.example.model.User]
+</code></pre>
+<p>Note: customFindByIdRole is implemented this way:</p>
+<pre><code>@Query(&quot;{\&quot;query\&quot;: { \&quot;bool\&quot;: { \&quot;must\&quot;: [ { \&quot;match\&quot;: { \&quot;user.id\&quot;: \&quot;?0\&quot; } }, { \&quot;match\&quot;: { \&quot;user.role\&quot;: \&quot;?1\&quot; } } ] } }}&quot;)
+Profile customFindByIdRole(String id, String role);
+</code></pre>
+<p>Also please note that if I add any of the Spring JPA dependencies a lot is being broken, so I'm not sure I can rely on @Embedded @IdClass etc.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

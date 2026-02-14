@@ -1,0 +1,143 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 58013306
+- CreatedAt: 2019-09-19 14:28:21
+- Tags: <python><pandas><numpy><dataframe>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Comparing two columns of the dataframe against a new dataframe column
+
+<p>I have two dataframes which looks like </p>
+
+<pre><code>   team  points
+0     1     2.5
+1     2     3.2
+2     5     5.8
+3     3     2.8
+4     4     1.9
+</code></pre>
+
+<p>and:</p>
+
+<pre><code>   team1  team2
+0      1      5
+1      2      4
+2      3      1
+</code></pre>
+
+<p>Expected output should give me a new column with the winner (more points) :</p>
+
+<pre><code>team1   team2   winner
+ 1         5       5
+ 2         4       2
+ 3         1       3
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-09-19 14:30:39) [OTHER] Welcome to SO. People can help you debug your code here, not simply code for you. Can you please read [how to ask](https://stackoverflow.com/help/how-to-ask) and create a [mcve], which has the efforts you made and the error(s) you get in your code? From the question, it is highly unclear what rules are at use here.
+- (2019-09-19 14:38:06) [ASKER] Thank you @harvpan for the information. I am new to SO .I will make sure i will put clear picture next time.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2019-09-19 14:33:24)
+<p>here is a way using <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.applymap.html" rel="nofollow noreferrer"><code>applymap</code></a>,<a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.idxmax.html" rel="nofollow noreferrer"><code>df.idxmax()</code></a> and <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.lookup.html" rel="nofollow noreferrer"><code>df.lookup</code></a>:</p>
+
+<pre><code>s=df2.applymap(df1.set_index('team')['points'].get).idxmax(1)
+</code></pre>
+
+<p>Or better alternative courtesy @user3483203</p>
+
+<pre><code>s=df2.stack().map(df1.set_index('team')['points']).unstack().idxmax(1)
+#s.tolist() gives ['team2', 'team1', 'team1']
+df2['winner']=df2.lookup(s.index,s)
+print(df2)
+</code></pre>
+
+<hr>
+
+<pre><code>   team1  team2  winner
+0      1      5       5
+1      2      4       2
+2      3      1       3
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2019-09-19 15:03:59) [OTHER] An alternative to `applymap` is `df2.stack().map(df1.set_index('team')['points']).unstack().idxmax(1)`, which should be much faster on large inputs.  Still doubtful it will beat an approach that drops to `numpy`
+  - (2019-09-19 15:12:44) [OTHER] @user3483203 agreed ,would update your suggestion though :) Appreciate it, thank you
+
+[Other Answer 2] (score=3, created_at=2019-09-19 14:42:55)
+<p>Trying to avoid <code>applymap</code> and use <code>lookup</code>+<code>reshape</code></p>
+
+<pre><code>x = df.set_index('team').lookup(df2.values.ravel('F'), ["points"]*df2.size)
+                        .reshape(df2.shape, order='F')
+                        .argmax(1)
+
+df2['winner'] = df2.lookup(df2.index, df2.columns[x])
+</code></pre>
+
+<hr>
+
+<pre><code>   team1  team2  winner
+0      1      5       5
+1      2      4       2
+2      3      1       3
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-09-19 14:28:46) [OTHER] target=question
+- (2019-09-19 14:37:24) [OTHER] target=question
+- (2019-09-19 15:14:07) [OTHER] target=answer
+- (2019-09-19 20:51:01) [OTHER] target=question
+- (2019-09-19 20:51:01) [OTHER] target=question
+- (2020-01-10 08:29:14) [OTHER] target=answer
+
+Now produce the JSON only.

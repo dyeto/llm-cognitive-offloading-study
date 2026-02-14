@@ -1,0 +1,120 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79671372
+- CreatedAt: 2025-06-18 22:55:49
+- Tags: <c++><deployment><qml>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+print available qml types
+
+<p>any ideas how to get a list of available QML types</p>
+<p>declared in an unqualified namespace via Import</p>
+<p>as well as declared in the current document via component</p>
+<p>it would be most convenient to get not only a list of names but also the list format</p>
+<p>since it is very convenient</p>
+<p>for example, I have a practice
+so I get a list of pure components and find out their names by which they are indicated in the document
+I would like to read such a list in the document</p>
+<pre><code>OtObject{
+
+
+default property Component peer 
+onPeerChanged: delegate.push(peer)
+property list&lt;Component&gt; delegate
+/*
+   feature default which does not allow to get list&lt;Component&gt;
+   but is bypassed because on default Component one comes at a time 
+   and before before deleted it is possible to put it in the list
+*/
+
+onDelegateChanged:
+{
+    if(complete)
+    {
+         ...
+         let object =  Qt.createObject( parent , delegate[index], establishment )
+         let component_detector = name (object)
+         Qt.destroy( object )
+         ...
+    }
+
+function name(object)
+{
+    let name =  object.toString()
+    let typename = name.substring(0, name.length -15 - object[&quot;objectName&quot;].length - (object[&quot;objectName&quot;].length&gt;0)*4 )
+    let liter_position = typename.indexOf(&quot;_QML&quot;)
+    if( liter_position !== -1 )
+    { typename = typename.substring(0, liter_position ) }
+    return typename
+}
+
+}
+</code></pre>
+<p>I can explain in detail in the future how this can be used</p>
+<p>postscript</p>
+<pre><code>import QtQuick
+compoment Royalty_Button: MouseArea{...}
+</code></pre>
+<p>data interceptor format - two lists</p>
+<p>1:
+[Item, Rectungle, MouseArea, ..... Royalty_Button ]</p>
+<p>2:
+[Component, Component, Component, ...., Component ]</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-06-19 09:18:31) [OTHER] Please clarify your specific problem or provide additional details to highlight exactly what you need. As it's currently written, it's hard to tell exactly what you're asking.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

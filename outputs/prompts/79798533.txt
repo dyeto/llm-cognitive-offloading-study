@@ -1,0 +1,158 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79798533
+- CreatedAt: 2025-10-24 07:58:44
+- Tags: <c#><performance><reflection><delegates>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 7
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Create an open delegate via MethodInfo of a Value Type instance method with out parameters
+
+<p>I have an instance of <code>ReadOnlyMemory&lt;byte&gt;</code> over a <code>byte[]</code> that I need to convert to <code>ArraySegment&lt;byte&gt;</code>.  I'm doing this as part of a major code refactor, and I'm having to adapt an existing interface for code that can't be changed at the moment.  This conversion happens for every packet captured promiscuously on a very high-traffic network, so performance is important.</p>
+<p>My current approach is using <code>MemoryMarshal.TryGetArray&lt;byte&gt;()</code>.  This works, and it's fast.  To be honest, it's probably fast enough that my question amounts to more of a curiosity than a problem in need of a solution.  Still...</p>
+<p>In looking at the source code for <code>MemoryMarshal.TryGetArray&lt;byte&gt;()</code>, I noticed that it calls <code>ReadOnlyMemory&lt;T&gt;.GetObjectStartLength()</code>.  This is an internal method, so it's not available for direct use.  But, it returns everything I'd need to create the <code>ArraySegment&lt;byte&gt;</code> instance, and there's always reflection, right?</p>
+<p>So for due diligence and curiosity's sake, I profiled the <code>MemoryMarshal</code> approach against a reflection-based approach using Benchmark.NET.  As expected, the <code>MemoryMarshal</code> approach won handily.</p>
+<p>That'd be the end of it, except that I stumbled across <a href="https://codeblog.jonskeet.uk/2008/08/09/making-reflection-fly-and-exploring-delegates" rel="nofollow noreferrer">this article</a> by @JonSkeet, and it made me wonder about the performance of using a created open delegate instance against the <code>MethodInfo</code> for <code>ReadOnlyMemory&lt;T&gt;.GetObjectStartLength()</code>.</p>
+<p>I implemented the approach in the article, and while it compiles, I get a runtime error due to the two <code>int</code> out parameters (doesn't work with <code>Func&lt;TTarget, TInput1, TInput2, TResult&gt;</code>).  Even if I could figure out how to work around that, I wonder if the fact that <code>ReadOnlyMemory&lt;byte&gt;</code> is a value type wouldn't cause yet another a problem since @JonSkeet purposefully limits the solution to classes (&quot;It's feasible, but a bit of a faff&quot;).</p>
+<p>I <em>think</em> I understand how the solution works, but I cannot figure out how to get it to work for an instance method on a value type that has two out parameters.  And it needs to be an open delegate, one that can take a <code>ReadOnlyMemory&lt;byte&gt;</code> as input and return the resulting <code>byte[]</code> and the values for both <code>int</code> out parameters.</p>
+<p>Can this even be done?  Like I said, this is probably an academic exercise, but I'd really love to know how such a solution would stack up performance-wise.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-10-24 08:08:25) [OTHER] If I understand correctly, the "faff" is just creating your own delegate type with the correct signature. Did you try that?
+- (2025-10-24 08:27:13) [ASKER] @Sweeper, the `GetObjectStartLength()` function operates against private members in the `ReadOnlyMemory<T>` instance.  I can declare a delegate that matches its signature and call `Delegate.CreateDelegate()` against that delegate's type and the `MethodInfo` retrieved via reflection. But how do I get it to operate against an arbitrary instance of `ReadOnlyMemory<T>`?
+- (2025-10-24 08:46:56) [OTHER] I'm confused. You want a `ArraySegment<byte>`. `MemoryMarshal.TryGetArray<byte>()` gives you exactly that (if it succeed). So what would your method do differently, and why would it be better?
+- (2025-10-24 08:52:09) [ASKER] @JonasH, it's a question of performance at this point.
+- (2025-10-24 09:06:18) [OTHER] Yes, I get that it is about performance. But why do you think that your method would be faster than the existing one? Does `TryGetArray` do something that you think hurt performance?
+- (2025-10-24 09:47:08) [ASKER] @JonasH, the first thing that `TryGetArray` does is call `GetObjectStartLength`.  It then does some checks to make sure the underlying memory is an array before creating the `ArraySegment<byte>`.  My question was whether eliminating those checks (since I know it's an array) would speed things up.  I posted the benchmarks below.
+- (2025-10-24 09:56:19) [OTHER] Is that really a good idea? What will happen if someone changes the code at some later time so that it is not in fact an array? Is 1ns worth the potential of a serious bug and the impacts to readability? Are there no other areas that would give larger performance improvements?
+- (2025-10-24 10:09:55) [ASKER] @JonasH, `MemoryMarshal` is slightly faster, so I won't be using the open delegate approach. As to whether it's a good idea, as I said, this is a temporary solution, so I'm not worried about longevity, it'll always be an array, and readability isn't so much of a concern. I understand this was a curiosity around a micro-optimization, but the code base I work in is filled with such things given that
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+<p>I believe the &quot;faff&quot; that Jon Skeet mentioned is referring to the hassle of creating your own delegate type. Quote:</p>
+<blockquote>
+<p>In particular, you can’t use <code>Func</code> as that doesn’t have any
+by-reference parameters.</p>
+</blockquote>
+<p>For <code>GetObjectStartLength</code>, you can easily create a delegate type that matches its signature,</p>
+<pre><code>public delegate object? MyDelegate&lt;T&gt;(ref ReadOnlyMemory&lt;T&gt; mem, out int start, out int length);
+</code></pre>
+<p>Since this is a value type instance method, the first parameter (representing <code>this</code>) should be <code>ref</code>.</p>
+<p>Example usage:</p>
+<pre><code>var arr = new byte[] { 1, 2, 3 };
+var memory = new ReadOnlyMemory&lt;byte&gt;(arr, 1, 2);
+var methodInfo = typeof(ReadOnlyMemory&lt;byte&gt;).GetMethod(&quot;GetObjectStartLength&quot;, BindingFlags.NonPublic | BindingFlags.Instance);
+if (methodInfo is not null)
+{
+    var openDelegate = methodInfo.CreateDelegate&lt;MyDelegate&lt;byte&gt;&gt;();
+    var obj = openDelegate(ref memory, out int start, out int length);
+    Console.WriteLine(obj == arr); // True
+    Console.WriteLine(start); // 1
+    Console.WriteLine(length); // 2
+    // new ArraySegment&lt;byte&gt;((byte[])obj!, start, length);
+}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2025-10-24 08:34:54) [ASKER] Awesome!!! That works!! I think all I was missing was the `ref` on the first parameter.  I don't remember reading that detail anywhere. Thanks so much!!
+- (2025-10-24 08:35:10) [OTHER] @Charlieface I was trying to find a generic version of that on `Delegate` and didn't find any. So that's where it were!
+- (2025-10-24 08:48:05) [OTHER] @MattDavis I tried benchmarking this and it turned out that using an open delegate is ever so slightly faster than `MemoryMarshal.TryGetArray`. Did you get similar results?
+- (2025-10-24 08:53:28) [ASKER] @Sweeper I'm seeing the same thing...open delegate just slightly faster.  I'm going to add an answer that includes the benchmarks.
+- (2025-10-24 09:38:18) [ASKER] Actually, I wasn't comparing apples to apples. `MemoryMarshal.TryGetArray` returns the `ArraySegment<byte>` directly. With the open delegate, I have to create it from the return values. It's close, but `MemoryMarshal` is actually just a bit faster. And it's the published API, not an internal method.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-10-24 09:27:28)
+<p>Thanks to @Sweeper for the help.</p>
+<p>I've profiled the three options.  It turns out that the <code>MemoryMarshal.TryGetArray</code> solution is just slightly faster than the open delegate solution.  @JonSkeet was right about making reflection fly, though.  Here's the code I used with Benchmark.NET and the results.</p>
+<pre><code>[MemoryDiagnoser]
+public class Program
+{
+    public delegate object Delegate&lt;T&gt;(ref ReadOnlyMemory&lt;T&gt; rom, out int start, out int length);
+
+    public static MethodInfo mi = typeof(ReadOnlyMemory&lt;byte&gt;).GetMethod(&quot;GetObjectStartLength&quot;, BindingFlags.Instance | BindingFlags.NonPublic);
+    public static Delegate&lt;byte&gt; method = mi.CreateDelegate&lt;Delegate&lt;byte&gt;&gt;();
+    public static ReadOnlyMemory&lt;byte&gt; rom = new byte[] { 0, 1, 2, 3, 4 };
+    public static ArraySegment&lt;byte&gt; segment;
+
+    [Benchmark]
+    public void InvokeViaMethodInfo()
+    {
+        var parameters = new object[] { 0, 0 };
+        var array = (byte[])mi.Invoke(rom, parameters);
+        var index = (int)parameters[0];
+        var count = (int)parameters[1];
+        segment   = new(array, index, count);
+    }
+
+    [Benchmark]
+    public void InvokeViaMemoryMarshal()
+    {
+        if (!MemoryMarshal.TryGetArray(rom, out segment)) { throw new Exception(); }
+    }
+
+    [Benchmark]
+    public void InvokeViaOpenDelegate()
+    {
+        var array = (byte[])method(ref rom, out var index, out var count);
+        index &amp;= 0x7FFFFFFF; // remove any pinned flag
+        segment = new(array, index, count);
+    }
+
+    static void Main(string[] args)
+    {
+        var summary = BenchmarkRunner.Run&lt;Program&gt;();
+        Console.ReadLine();
+    }
+}
+</code></pre>
+<p><a href="https://i.sstatic.net/gYjnPYeI.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/gYjnPYeI.png" alt="enter image description here" /></a></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-10-24 08:42:22) [OTHER] target=answer
+- (2025-10-24 09:41:50) [ASKER] target=answer
+
+Now produce the JSON only.

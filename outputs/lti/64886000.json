@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "How can I signal to datashader to preserve the different colors and plot a legend?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Here is the result (without datashader on the left, with datashader on the right)"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "How can I signal to datashader to preserve the different colors and plot a legend?"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "How can I signal to datashader to preserve the different colors and plot a legend?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

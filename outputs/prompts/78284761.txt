@@ -1,0 +1,124 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 78284761
+- CreatedAt: 2024-04-06 14:35:54
+- Tags: <python><altair>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Altair sorting not working properly on faceted chart
+
+<p>I have some faceted bar graphs displaying the amounts of different colors in different paintings.</p>
+<pre><code>base = alt.Chart(df).mark_bar().encode(
+        x=alt.X(
+            'color',
+            title='',
+        ),
+        y=alt.Y(
+            'amount',
+            title='',
+            ),
+        color=alt.Color('color',scale= alt.Scale(domain=rp,range=rph))
+    ).properties(
+        width=80,
+        height=80
+    ).facet(
+        facet='TITLE',
+        columns=5
+    )
+</code></pre>
+<p>Here's the first row:
+<a href="https://i.sstatic.net/uYJAI.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/uYJAI.png" alt="enter image description here" /></a></p>
+<p>I want to sort each graph descending on the x-axis, so I add:</p>
+<pre><code>x=alt.X(
+  'color',
+  title='',
+  sort='-y'
+)
+</code></pre>
+<p>Here's the result:
+<a href="https://i.sstatic.net/cgFPq.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/cgFPq.png" alt="enter image description here" /></a></p>
+<p>The 2nd and 5th graphs <em>almost</em> sort correctly, but not quite, and the same for the 1st and 3rd graphs but they're ascending for some reason. what would cause this strange behavior? Is it something to do with faceting?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2024-04-06 15:23:25) [OTHER] Does it work as expected if you remove just the facetting part? And are you able to post a sample the data to create `df` that reproduces the problem? You can see an [example of a reproducible snippet here](https://stackoverflow.com/questions/73408883/pandas-altair-plot-multiple-series/73412548#73412548)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-09-25 12:12:43)
+<p>Does adding .resolve_scale(x='independent') produce desired output?</p>
+<pre class="lang-py prettyprint-override"><code>import altair as alt
+
+base = (
+    alt.Chart(df)
+    .mark_bar()
+    .encode(
+        x=alt.X(
+            &quot;color&quot;,
+            title=&quot;&quot;,
+            sort=&quot;-y&quot;,
+        ),
+        y=alt.Y(
+            &quot;amount&quot;,
+            title=&quot;&quot;,
+        ),
+        color=alt.Color(&quot;color&quot;, scale=alt.Scale(domain=rp, range=rph)),
+    )
+    .properties(width=80, height=80)
+    .facet(facet=&quot;TITLE&quot;, columns=5)
+    .resolve_scale(x=&quot;independent&quot;)
+)
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

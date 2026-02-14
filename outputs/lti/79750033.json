@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am observing an unintuitive behavior when writing to S3 from polars with specifying partitions. Namely"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "(2025-08-29 08:52:52) [OTHER] I did see someone file a bug for this recently: https://github.com/pola-rs/polars/issues/23221"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "with use_pyarrow=True I am getting Uploading to &lt;file&gt; FAILED with error When initiating multiple part upload for key"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "with use_pyarrow=True I am getting Uploading to &lt;file&gt; FAILED with error When initiating multiple part upload for key"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Thanks a ton @jqurious"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

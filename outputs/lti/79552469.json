@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Which is the correct behavior, according to the standard? Why can't it resolve the call by choosing the"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "B&lt;int&gt;().f(); // &lt;-- clang 18 and gcc trunk: &quot;error: call to 'f' is ambiguous&quot"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "void f() requires std::same_as&lt;T, int&gt; {"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Which is the correct behavior, according to the standard? Why can't it resolve the call by choosing the"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

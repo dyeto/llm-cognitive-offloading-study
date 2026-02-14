@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Boost.Unordered unordered_flat_map: why does it need sentinel?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "(2025-12-08 15:18:47) [OTHER] Apparently that's been longer ago, https://www.reddit.com/r/cpp/comments/vbdr3z/new_boostunordered_containers_have_big/. I *think* this is the independent benchmark (2022) I"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2025-12-08 22:54:04) [ASKER] Well, that wouldn't be an \"additional\" branching logic, but \"instead\". But I suppose this would"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "( This is a very detailed explanation of how the hashmap works, by the author Joaqu\u00edn M L\u00f3pez"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Boost.Unordered unordered_flat_map: why does it need sentinel?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

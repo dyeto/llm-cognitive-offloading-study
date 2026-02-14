@@ -1,0 +1,181 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 75966417
+- CreatedAt: 2023-04-08 16:32:00
+- Tags: <javascript><node.js><reactjs><cors><vite>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Access to XMLHttpRequest at 'http://localhost:8800/api/auth/login' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy in React JS
+
+<p>I am trying to make a request from my client side React JS to server side Node JS and Backend on MongoDB. But whenever I am trying to make a post request for my login functionality but it is giving me the below error and
+<strong>I am using VITE for my react project and my route is : <em><a href="http://127.0.0.1:5173/login" rel="nofollow noreferrer">http://127.0.0.1:5173/login</a></em></strong></p>
+<pre><code>login:1 Access to XMLHttpRequest at 'http://localhost:8800/api/auth/login' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+</code></pre>
+<pre><code>{
+    &quot;message&quot;: &quot;Network Error&quot;,
+    &quot;name&quot;: &quot;AxiosError&quot;,
+    &quot;stack&quot;: &quot;AxiosError: Network Error\n    at XMLHttpRequest.handleError (http://127.0.0.1:5173/node_modules/.vite/deps/axios.js?v=b0cda0cd:1440:14)&quot;,
+    &quot;config&quot;: {
+        &quot;transitional&quot;: {
+            &quot;silentJSONParsing&quot;: true,
+            &quot;forcedJSONParsing&quot;: true,
+            &quot;clarifyTimeoutError&quot;: false
+        },
+        &quot;adapter&quot;: [
+            &quot;xhr&quot;,
+            &quot;http&quot;
+        ],
+        &quot;transformRequest&quot;: [
+            null
+        ],
+        &quot;transformResponse&quot;: [
+            null
+        ],
+        &quot;timeout&quot;: 0,
+        &quot;xsrfCookieName&quot;: &quot;XSRF-TOKEN&quot;,
+        &quot;xsrfHeaderName&quot;: &quot;X-XSRF-TOKEN&quot;,
+        &quot;maxContentLength&quot;: -1,
+        &quot;maxBodyLength&quot;: -1,
+        &quot;env&quot;: {},
+        &quot;headers&quot;: {
+            &quot;Accept&quot;: &quot;application/json, text/plain, */*&quot;,
+            &quot;Content-Type&quot;: &quot;application/json&quot;
+        },
+        &quot;withCredentials&quot;: true,
+        &quot;method&quot;: &quot;post&quot;,
+        &quot;url&quot;: &quot;http://localhost:8800/api/auth/login&quot;,
+        &quot;data&quot;: &quot;{\&quot;username\&quot;:\&quot;as\&quot;,\&quot;password\&quot;:\&quot;as\&quot;}&quot;
+    },
+    &quot;code&quot;: &quot;ERR_NETWORK&quot;,
+    &quot;status&quot;: null
+}
+</code></pre>
+<pre><code>POST http://localhost:8800/api/auth/login net::ERR_FAILED
+</code></pre>
+<p>Below is my <strong>client side code</strong>:</p>
+<pre><code>const Login = () =&gt; {
+  const [username, setUsername] = useState(&quot;&quot;);
+  const [password, setPassword] = useState(&quot;&quot;);
+  const [error, setError] = useState(false);
+
+  const handleSubmit = async (e) =&gt; {
+    e.preventDefault();
+
+    try {
+      const res = await axios.post(
+        &quot;http://localhost:8800/api/auth/login&quot;,
+        {
+          username,
+          password,
+        },
+        {
+          withCredentials: true,  
+        }
+      );
+      console.log(res);
+    } catch (err) {
+      setError(err);
+      console.log(error);
+      console.log(err);
+    }
+  };
+
+  return (
+    &lt;div className=&quot;login&quot;&gt;
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;h1&gt;Sign in&lt;/h1&gt;
+        &lt;label htmlFor=&quot;&quot;&gt;Username&lt;/label&gt;
+        &lt;input
+          type=&quot;text&quot;
+          name=&quot;username&quot;
+          placeholder=&quot;ahmed&quot;
+          onChange={(e) =&gt; setUsername(e.target.value)}
+        /&gt;
+
+        &lt;label htmlFor=&quot;&quot;&gt;Password&lt;/label&gt;
+        &lt;input
+          type=&quot;password&quot;
+          name=&quot;password&quot;
+          placeholder=&quot;password&quot;
+          onChange={(e) =&gt; setPassword(e.target.value)}
+        /&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+};
+
+</code></pre>
+<
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-04-08 16:41:04) [OTHER] localhost and 127.0.0.1 are not necessary the same thing. (localhost is commonly also ::1.) Does it work if you used the same domain in both places?
+- (2023-04-08 16:44:59) [ASKER] same domain where?
+- (2023-04-08 16:57:11) [OTHER] The error says you requested a page from localhost from a page from 127.0.0.1
+- (2023-04-08 17:08:09) [ASKER] yes it saying ```from origin 'http://127.0.0.1:5173'```. Sorry I am beginner in MERN and not getting what are you saying. Can you explain more what changes should I make?
+- (2023-04-08 17:08:59) [OTHER] But the page isn't ocming from 127.0.0.1, it's coming from localhost. Change it to localhost. Not saying it's going to work, but it's worth a try. Either use 127.0.0.1 everywhere, or use localhost everywhere.
+- (2023-04-08 17:18:40) [ASKER] This Didn't work.
+- (2023-04-08 17:21:23) [OTHER] Why is your client running on a completely different domain and port?
+- (2023-04-08 17:27:45) [OTHER] Why is your client running on a completely different domain and port? And why are you using Vite if you've written your own server.js? Vite already handles that, you should not have one...?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=-1, created_at=2023-04-12 04:33:43)
+<p>i had the same error but i solved by this way.
+on your server.js try to use this code : <code>app.use(cors({ origin: &quot;http://127.0.0.1:5173&quot;, credentials: true  }))</code> instead of what you use above. after this go to your login page
+write this code  <code>const res= await axios.post(&quot;http://127.0.0.1:8800/api/auth/login&quot;,{ username, password, })</code> you can or not write the credentiel parameter in this line it will works.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

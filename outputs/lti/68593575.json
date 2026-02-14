@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "For my Java Spring test, I have decided to fake the system clock in order to make testing"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "This approach allows an alternate clock, such as fixed or offset to be used during testing"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "SpringApplication.run(Application.class, args)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "@AutoConfigureMockMvc(print = MockMvcPrint.LOG_DEBUG)"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I found that the following works. This is a slightly alternative solution to @Michiel's. Initially (and before an"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Any smart idea to declare additional primary beans in a Web MVC test?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

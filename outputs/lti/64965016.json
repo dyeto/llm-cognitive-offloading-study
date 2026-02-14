@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am using cx_oracle to make db proc calls to our database. We have to strictly avoid positional"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "(2020-11-23 09:29:37) [ASKER] @ChristopherJones, I will but that is a time taking process. Was wondering if someone has"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "show errors"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2020-12-01 06:50:18) [ASKER] Ah, I was looking in a completely different direction and ignored this simple option. Thanks"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Is there a workaround?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

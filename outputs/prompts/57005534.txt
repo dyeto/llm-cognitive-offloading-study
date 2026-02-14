@@ -1,0 +1,97 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 57005534
+- CreatedAt: 2019-07-12 10:53:44
+- Tags: <c++><bitmap>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+C++ win32 BITMAP object from raw pixel data
+
+<p>I am new to GDI, in my program, I am converting a BITMAP to an array of pixel data, and streaming it. But I can't seem to find any information on how to reconstruct a Bitmap object from the pixel data, there is info on how to do this in C#, and how to save a pixel array as a bmp, but I can't find any examples on how to make a BITMAP object from raw pixel data.</p>
+
+<p>Any help appreciated</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-07-12 10:59:48) [OTHER] If the purpose of streaming is to show a video, a BMP is a very bad choice.
+- (2019-07-12 11:02:52) [ASKER] I only need about 1fps and I have only a few days to get this done, with no libraries allowed (as the file has to be one exe with no external dependancies)
+- (2019-07-12 11:04:57) [OTHER] Just create a [`BITMAP` struct](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-tagbitmap) and fill in the fields? Or call [CreateBitmap](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createbitmap) , which does the same.
+- (2019-07-12 12:31:12) [ASKER] I tried doing this:
+
+```
+for (int i = 0; i < 128; i++)
+			{
+				for (int j = 0; j < 128; j++)
+				{
+					buf[c + 0] = (BYTE)255;
+					buf[c + 1] = (BYTE)0;
+					buf[c + 2] = (BYTE)0;
+
+					c += 3;
+				}
+			}
+
+			BITMAP b;
+			b.bmType = 0;
+			b.bmBitsPixel = 24;
+			b.bmHeight = 128;
+			b.bmWidth = 128;
+			b.bmWidthBytes = ((b.bmWidth*b.bmBitsPixel + 31) / 32) * 4;
+			b.bmPlanes = 1;
+			b.bmBits = b
+...(TRUNCATED)
+- (2019-07-12 16:37:21) [OTHER] You can use [CreateDIBSection](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createdibsection) and if you have a stream (_IStream_) you just call _IStream::Read_ to fill _ppvBits_
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

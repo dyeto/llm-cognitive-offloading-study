@@ -1,0 +1,104 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79443208
+- CreatedAt: 2025-02-16 13:25:42
+- Tags: <javascript><html><htmx>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+HTMX afterSwap and afterRequest events not raised on swapped content
+
+<p>A list of items with a &quot;load more&quot; button; the response will contain more items and a new button:</p>
+<pre class="lang-html prettyprint-override"><code>&lt;div&gt;Item 1&lt;/div&gt;
+&lt;div&gt;Item 2&lt;/div&gt;
+&lt;div&gt;Item 3&lt;/div&gt;
+
+&lt;!-- ... --&gt;
+
+&lt;div id=&quot;more&quot;&gt;
+  &lt;button hx-get=&quot;/load-items?page=2&quot;
+          hx-on:htmx:after-swap=&quot;alert('swapped!')&quot;
+          hx-target=&quot;#more&quot;
+          hx-swap=&quot;outerHTML&quot;
+  &gt;Load more&lt;button&gt;
+&lt;/div&gt;
+</code></pre>
+<p>The <code>afterSwap</code> and <code>afterRequest</code> events are not raised / handled. I assume that's because it removes the original content?</p>
+<p>How can I raise and handle the event despite the swap?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-02-18 21:07:57) [OTHER] Could you just include a script tag in the returned html or do you need the event details? If you want to reference the button you could use `document.currentScript.previousElementSibling`.
+
+[ACCEPTED ANSWER]
+<p>That isn't possible as the button is swapped (i.e. removed) before the handler can run.</p>
+<p>Option 1: based on info from <a href="https://github.com/bigskysoftware/htmx/discussions/3190#discussioncomment-12224361" rel="nofollow noreferrer">the repo</a>, one can use the <a href="https://htmx.org/events/#htmx:beforeCleanupElement" rel="nofollow noreferrer">beforeCleanupElement</a> event:</p>
+<pre class="lang-html prettyprint-override"><code>hx-on:htmx:before-cleanup-element=&quot;console.log('hello')&quot;
+</code></pre>
+<p>Option 2: One can use a regular event handler instead:</p>
+<pre class="lang-js prettyprint-override"><code>document.addEventListener('htmx:afterSwap', ev =&gt; {
+  let elSwapped = ev.detail.elt;
+  // use elSwapped...
+  console.log('hello');
+};
+</code></pre>
+<p>Option 3: One can use <a href="https://htmx.org/attributes/hx-preserve" rel="nofollow noreferrer">hx-preserve</a>.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-02-17 16:22:42)
+<p>Since the event is bubbled, You can move the <code>hx-on</code> to parent element (outside of the swapped content).</p>
+<p>The small downside in your case is that you additionally need to limit the logic to catch the latest event (since swap event will be fired multiple times - once for each parent element coming from the response)</p>
+<p>e.g.</p>
+<pre><code>hx-on:htmx:after-swap=&quot;if(event.target.id == 'more') {console.log('hello')}&quot;
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2025-02-18 02:42:18) [ASKER] Another useful option, thank you!
+
+[EDIT EVENTS] (limited)
+- (2025-02-17 21:11:12) [OTHER] target=answer
+
+Now produce the JSON only.

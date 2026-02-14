@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "Why puppeteer page.goto() hangs?"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I also tried the waitForSelector() version too, that doesn't load either"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "log('before nav')"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "and this works sometimes. but it's very sporadic"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Why puppeteer page.goto() hangs?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

@@ -1,0 +1,102 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 61872176
+- CreatedAt: 2020-05-18 14:41:37
+- Tags: <python><sockets><helper>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to send python socket bytes and strings?
+
+<p>I want to send images and text for the server from the client file. But since I'm new to the socket, I don't know how to do it. Please help me.</p>
+
+<p>codes:</p>
+
+<pre><code>#server.py
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.bind(("localhost", 1236))
+s.listen(5)
+c, addr = s.accept()
+image_datas, d1, d2 = c.recv(1024)
+f = open("C:\\Users\\SD\\Desktop\\image.jpg", "wb")
+while image_datas:
+    f.write(image_datas)
+    image_datas = c.recv(1024)
+print(d1,d2)
+f.close()
+c.close()
+s.close()
+
+
+#client.py
+import socket
+c = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+c.connect(("tcp.ngrok.io", ))
+f = open("image.jpg", "rb")
+img_data = f.read()
+data1 = "hello"
+data2 = "server"
+c.send(img_data,data2,data3)
+f.close()
+c.close()
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-05-18 16:53:27) [OTHER] You really need to start by reading [this](https://docs.python.org/3/howto/sockets.html).
+- (2020-05-18 16:58:00) [OTHER] Plenty of similar questions and answers, such as: https://stackoverflow.com/q/56194446/235698
+- (2020-05-19 13:55:12) [ASKER] Please help me. How do I assign incoming data to variables?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-05-18 14:44:14) [OTHER] target=question
+
+Now produce the JSON only.

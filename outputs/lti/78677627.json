@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "(2024-06-27 12:29:01) [ASKER] I am using MongoDB @phuzi"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "(2024-06-27 12:37:38) [OTHER] Sidenote: props for considering this problem at all, instead of just pretending that all email"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2024-06-27 12:37:12) [ASKER] @NicoHaase because if you try to log in using johndoe@gmail.com after having registered with JohnDoe@gmail.com"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "(2024-06-27 12:30:01) [OTHER] Do that for all languages. Users may try different ways each time. You can use"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Is it safe to convert emails with other characters than a-Z to lower case?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

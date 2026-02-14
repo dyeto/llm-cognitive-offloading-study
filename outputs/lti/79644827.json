@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I have several scanned book images that I'm trying to clean up. They've been thresholded and partially cleaned"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I tried adding a black border around the edges, then using a flood fill to remove black pixels"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2025-05-30 03:20:46) [OTHER] I'd consider a morphological close filter to get rid of black speckle, but you would"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "Here is my code in Python/OpenCV to do the same as my interpretation of what Imagemagick does"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2025-05-30 16:47:41) [ASKER] @fmw42, thank you. I didn't include them originally because I was afraid it would make"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

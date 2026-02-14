@@ -1,0 +1,89 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 64240816
+- CreatedAt: 2020-10-07 09:07:30
+- Tags: <node.js><firebase><google-cloud-firestore><firebase-admin>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Using set to only update a subset of write properties in a Firestore transaction
+
+<p>Is it possible to use <code>set</code> (within the context of a transaction) to create a document with some object, but only <em>update</em> it with a subset of properties?</p>
+<p>For example, I have a use case where I'd like to create or update a document, but in the update case only certain fields should be merged. In the code below, <code>created</code> should only be written on document creation (and not on update).</p>
+<p>I've tried <code>mergeFields</code> in <code>SetOptions</code> which I thought would only apply to the update case, but seems to apply to the write case as well and causes <code>created</code> to be omitted when creating the document.</p>
+<p>If that's the intended behaviour of <code>SetOption</code> is there another way to achieve this?</p>
+<pre class="lang-js prettyprint-override"><code>t.set(docRef, 
+  {
+    name: 'Alice',
+    updated: admin.firestore.FieldValue.serverTimestamp(),
+    created: admin.firestore.FieldValue.serverTimestamp(),
+  },
+  { mergeFields: ['name', 'updated'] });
+</code></pre>
+<p>Node.js Admin SDK 9.2.0</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Seems like your <a href="https://googleapis.dev/nodejs/firestore/latest/Transaction.html" rel="nofollow noreferrer">transaction</a> will first have to read the document with <a href="https://googleapis.dev/nodejs/firestore/latest/Transaction.html#get" rel="nofollow noreferrer">get()</a> to create or update, then make a decision about what to pass to <code>set()</code> in order to make sure the document contains the correct fields.  A single <code>set()</code> cannot make this decision for you.  So, something like:</p>
+<pre><code>const snap = await t.get(docRef)
+if (snap.exists) {
+    t.update(docRef, ...)
+}
+else {
+    t.create(docRef, ...)
+}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-10-12 14:53:39) [ASKER] target=answer
+
+Now produce the JSON only.

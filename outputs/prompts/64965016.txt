@@ -1,0 +1,122 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 64965016
+- CreatedAt: 2020-11-23 08:40:24
+- Tags: <python><python-3.x><oracle-database><cx-oracle>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+cx_oracle get input parameters back with keywordParameters
+
+<p>I am using cx_oracle to make db proc calls to our database. We have to strictly avoid positional parameters and use named parameters only in our db calls. The issues is that the document mentions -</p>
+<blockquote>
+<p>Keyword parameters will be included after the positional parameters
+and are not returned as part of the output sequence.</p>
+</blockquote>
+<p>and so clearly I am not getting the db input parameters back with my call. These input parameters are supposed to be updated and I need the updated values in my further calls to other db procs. <a href="https://readthedocs.org/projects/cx-oracle/downloads/pdf/latest/" rel="nofollow noreferrer">cx-Oracle document</a></p>
+<p>Call 1 with positional parameters -</p>
+<pre><code>output = connection.cursor() 
+result = cursor.callproc(&quot;get_some_data&quot;, [&quot;name&quot;, cx_Oracle.Binary(), output ])
+</code></pre>
+<p>returns a list with the updated input/output parameter values.</p>
+<p>Call 2</p>
+<pre><code>output = connection.cursor() 
+result = cursor.callproc(&quot;get_some_data&quot;, keywordParameters = {&quot;input_1&quot;:&quot;name&quot;, &quot;input_2&quot;: cx_Oracle.Binary(), &quot;output&quot;:output })
+</code></pre>
+<p>returns an empty list, cursor output is available via <code>output</code> variable.</p>
+<p>Is there a workaround?</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-11-23 09:29:37) [ASKER] @ChristopherJones, I will but that is a time taking process. Was wondering if someone has a quick workaround which I am missing. cx_Oracle for keywordParameters is not well documented.
+
+[ACCEPTED ANSWER]
+<p>You can access the IN OUT and OUT variables, and you know what passed for IN parameters. So you can do anything you want.</p>
+<pre class="lang-py prettyprint-override"><code>&quot;&quot;&quot;
+create or replace procedure get_some_data(input_1 in varchar2, input_2 in out varchar2, output out sys_refcursor) as
+begin
+input_2 := input_1 || ' ' || input_2;
+open output for select * from dual;
+end;
+/
+show errors
+&quot;&quot;&quot;
+
+import cx_Oracle
+import os
+
+import sys
+if sys.platform.startswith(&quot;darwin&quot;):
+    cx_Oracle.init_oracle_client(lib_dir=os.environ.get(&quot;HOME&quot;)+&quot;/Downloads/instantclient_19_8&quot;)
+
+username = os.environ.get(&quot;PYTHON_USERNAME&quot;, &quot;cj&quot;)
+password = os.environ.get(&quot;PYTHON_PASSWORD&quot;, &quot;cj&quot;)
+connect_string = os.environ.get(&quot;PYTHON_CONNECTSTRING&quot;, &quot;localhost/orclpdb1&quot;)
+
+connection = cx_Oracle.connect(username, password, connect_string)
+
+with connection.cursor() as cursor:
+    output = connection.cursor()
+    v = cursor.var(str)
+    v.setvalue(0,'Smith')
+    result = cursor.callproc(&quot;get_some_data&quot;, keywordParameters = {&quot;input_1&quot;:&quot;Fred&quot;, &quot;input_2&quot;: v, &quot;output&quot;:output })
+    print(v.getvalue())
+    for row in output:
+        print(row)
+</code></pre>
+<p>gives:</p>
+<pre><code>Fred Smith
+('X',)
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2020-12-01 06:50:18) [ASKER] Ah, I was looking in a completely different direction and ignored this simple option. Thanks a lot.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-11-23 08:46:10) [ASKER] target=question
+- (2020-11-23 11:08:26) [OTHER] target=answer
+
+Now produce the JSON only.

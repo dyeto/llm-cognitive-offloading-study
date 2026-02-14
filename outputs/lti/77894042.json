@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I am writing my technique for converting numbers to words. This works perfectly fine as long as any"
+  },
+  "PL": {
+    "value": 1,
+    "evidence": "Iterating from the backward of the integer/long approaching to the most significant position of the integer"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "// Multiplier should ALWAYS be adapted"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I am writing my technique for converting numbers to words. This works perfectly fine as long as any"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "CAn anybody help me how can I accommodate test case of 11-19?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

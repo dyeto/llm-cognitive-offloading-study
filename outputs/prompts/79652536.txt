@@ -1,0 +1,139 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79652536
+- CreatedAt: 2025-06-04 10:01:28
+- Tags: <python><matplotlib><mplcursors>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Matplotlib Hover Coordinates with Labelled XTicks
+
+<p>I've got a matplotlib graph with labelled X-ticks:</p>
+<p><a href="https://i.sstatic.net/02h7A0CY.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/02h7A0CY.png" alt="Graph of random data, with labelled X-ticks" /></a></p>
+<p>The labels repeat (in case that's relevant).  In the real graph, there is a multi-level X-axis with more clarification in the lower layers.</p>
+<p>That works fine, but I want to be able to hover the mouse and see the X-coordinate in the top-right of the graph.  Whenever I set xticks to labels, I just get a blank X-coordinate:</p>
+<p><a href="https://i.sstatic.net/bZOPzkUr.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/bZOPzkUr.png" alt="Graph with cursor hover indicator highlighted" /></a></p>
+<p>If I use <code>ax.xaxis.set_major_formatter('{x:g}')</code>, it gets rid of my labels but the cursor coordinate starts working:</p>
+<p><a href="https://i.sstatic.net/9QWRmyYK.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/9QWRmyYK.png" alt="Graph with cursor hover indicator highlighted" /></a></p>
+<p>Is there any way to make the cursor location still show the X coordinate even when I have a labelled X axis?</p>
+<p>This also affects <code>mplcursors</code>: it shows the X value as empty if I click on a line between points or with the label if I click exactly on a point (whereas I'd like to see the underlying numerical X-coordinate as &quot;A&quot; is a bit meaningless without the context from the secondary axis):</p>
+<p><a href="https://i.sstatic.net/3KPaj1al.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/3KPaj1al.png" alt="mplcursors example graph" /></a></p>
+<p>Source code:</p>
+<pre class="lang-py prettyprint-override"><code>import matplotlib.pyplot as plt
+import numpy as np
+import mplcursors
+
+x = np.arange(0, 9)
+y = np.random.rand(*x.shape)
+labels = ['A', 'B', 'C']*3
+
+fig, ax = plt.subplots()
+ax.plot(x, y, 'bx-', label='random')
+ax.set_xticks(x, labels=labels)
+
+# This makes the coordinate display work, but gets rid of the labels:
+# ax.xaxis.set_major_formatter('{x:g}')
+
+mplcursors.cursor(multiple=True)
+
+plt.show()
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-06-04 10:06:04) [OTHER] Do you want to show numbers or A, B, C for the coordinate ?
+- (2025-06-04 10:06:18) [OTHER] This might be relevant/useful https://stackoverflow.com/a/70549498/1862861
+
+[ACCEPTED ANSWER]
+<p>From [ <a href="https://stackoverflow.com/a/65181328/30289489">Matplotlib mouse cursor coordinates not shown for empty tick labels</a> ] adding <code>ax.format_coord = lambda x, y: 'x={:g}, y={:g}'.format(x, y)</code> anywhere before <code>plt.show()</code> makes it show the right coordinates.</p>
+<p>If you want to display <code>A</code>, <code>B</code> or <code>C</code> as x coordinates, you can make a custom coordinates format string function in which you round the current x position to an integer to get an index and get the corresponding label from <code>labels</code></p>
+<pre><code>def custom_format_coord(x_val, y_val):
+    ix = int(round(x_val))
+
+    if 0 &lt;= ix &lt; len(labels):
+        x_label = labels[ix]
+    else:
+        x_label = f&quot;{x_val}&quot;
+
+    return f&quot;x={x_label}, y={y_val:g}&quot;
+
+ax.format_coord = custom_format_coord
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2025-06-04 10:22:09) [ASKER] Brilliant, thank you.  `format_coord` is what I was looking for but couldn't seem to find in the documentation.  `fmt_xdata` also works (from @Matt Pitkin's answer).
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2025-06-04 10:18:57)
+<p>Based on the answer <a href="https://stackoverflow.com/a/70549498/1862861">here</a>, you could set a custom <code>fmt_xdata</code> function, e.g.,</p>
+<pre class="lang-py prettyprint-override"><code>import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.arange(0, 9)
+y = np.random.rand(*x.shape)
+labels = ['A', 'B', 'C']*3
+
+fig, ax = plt.subplots()
+ax.plot(x, y, 'bx-', label='random')
+ax.set_xticks(x, labels=labels)
+
+# custom function to find the nearest label
+def fmt_func(x):
+    locs = ax.xaxis.get_ticklocs()
+    labels = ax.xaxis.get_ticklabels()
+    nearest = (np.abs(locs - x)).argmin()
+    return labels[nearest].get_text()
+
+ax.fmt_xdata = fmt_func
+
+plt.show()
+</code></pre>
+<p><img src="https://i.sstatic.net/kZ71RQhb.png" alt="(https://i.sstatic.net/kZ71RQhb.png)" /></p>
+
+[Other Answer 1 Comments]
+  - (2025-06-04 10:22:37) [ASKER] Brilliant, thank you.  That works perfectly too.  I accepted the other answer as it was the first one I tested, but both work equally well.
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

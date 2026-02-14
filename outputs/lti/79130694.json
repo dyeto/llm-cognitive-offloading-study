@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "When I use Postman to create a websocket connection to ws://localhost:8080/socket , the connection is established and I'm"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "ws.current.onopen = () =&gt; console.log(&quot;ws open&quot;)"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "public void afterConnectionEstablished(WebSocketSession session) throws Exception {"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "App.tsx:15 WebSocket connection to 'ws://localhost:8080/socket' failed: WebSocket is closed before the connection is established"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "So why can Postman connect to the server while react fails? What am I missing?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

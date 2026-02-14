@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"conversion happens for every packet... performance is important\"."},
+  "PL": {"value": 1, "evidence": "\"profiled the MemoryMarshal approach against a reflection-based approach\"."},
+  "EN": {"value": 1, "evidence": "\"implemented the approach... compiles, runtime error\" with out parameters."},
+  "MO": {"value": 1, "evidence": "\"get a runtime error due to the two int out parameters\"."},
+  "EV": {"value": 1, "evidence": "\"MemoryMarshal is actually just a bit faster\" after benchmark comparison."},
+  "SC": {"value": 1, "evidence": "\"Actually, I wasn't comparing apples to apples\"; revised conclusion."},
+  "HR": {"value": 1, "evidence": "Active clarifying follow-ups in comments and posted benchmark answer."},
+  "RF": {"value": 1, "evidence": "\"And it's the published API, not an internal method\"."}
+}

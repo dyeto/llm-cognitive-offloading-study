@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "(2025-09-18 13:40:32) [ASKER] Yes, I am. It is indeed a dupe"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "&lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "Getting CSharpCompilation error diagnostics despite seemingly having all the right settings"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 1,
+    "evidence": "Asker revised question/approach during thread"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2025-09-18 00:42:59) [ASKER] Could you elaborate, please? The subject code compiles fine with only System.Diagnostics.CodeAnalysis being implicitly defined"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

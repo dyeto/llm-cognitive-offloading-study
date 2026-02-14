@@ -1,0 +1,101 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79750033
+- CreatedAt: 2025-08-29 08:50:09
+- Tags: <python><dataframe><python-polars>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+polars `write_parquet` to S3 with partitions makes local copy
+
+<p>I am observing an unintuitive behavior when writing to S3 from polars with specifying partitions. Namely,</p>
+<ul>
+<li>with <code>use_pyarrow=False</code> a copy of the files is created locally before uploading, and not cleanup up afterwards automatically</li>
+<li>with <code>use_pyarrow=True</code> I am getting <code>Uploading  to &lt;file&gt; FAILED with error When initiating multiple part upload for key &lt;directory&gt; in bucket &lt;bucket&gt;: AWS Error ACCESS_DENIED during CreateMultipartUpload operation: Anonymous users cannot initiate multipart uploads.  Please authenticate.</code></li>
+</ul>
+<p>Here is a repro:</p>
+<pre class="lang-py prettyprint-override"><code>session = ... # boto3 session
+credentials = session.get_credentials()
+storage_options = {
+    &quot;aws_access_key_id&quot;: credentials.access_key,
+    &quot;aws_secret_access_key&quot;: credentials.secret_key,
+    &quot;aws_session_token&quot;: credentials.token,
+    &quot;aws_region&quot;: &quot;eu-west-1&quot;,
+}
+destination = f&quot;s3://{bucket}/{directory}&quot;
+
+data_frame.write_parquet(
+    destination,
+    partition_by=partitions,
+    storage_options=storage_options,
+    use_pyarrow = ... # True | False, different behavior
+)
+</code></pre>
+<p>I wonder if this is expected and/or I am missing something obvious</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-08-29 08:52:52) [OTHER] I did see someone file a bug for this recently: https://github.com/pola-rs/polars/issues/23221
+- (2025-08-29 08:59:01) [ASKER] Oh well, I guess I couldn't find the right keywords for the search!
+Thanks a ton @jqurious
+
+[ACCEPTED ANSWER]
+<p><strong>Update</strong>: As of polars v1.33, this is no longer an issue. Both <code>pl.LazyFrame.sink_parquet</code> and <code>pl.DataFrame.write_parquet</code> now behave as expected.</p>
+<hr />
+<p>As mentioned by @jqurious, this is a known issue for both <code>DataFrame.write_parquet</code> and <code>LazyFrame.sink_parquet</code>. I did a terrible job of searching for it.</p>
+<p>Here is the issue tracker:</p>
+<ul>
+<li><code>pl.LazyFrame.sink_parquet</code>: <a href="https://github.com/pola-rs/polars/issues/23114" rel="nofollow noreferrer">polars#23114</a></li>
+<li><code>pl.DataFrame.write_parquet</code>: <a href="https://github.com/pola-rs/polars/issues/23221" rel="nofollow noreferrer">polars#23221</a></li>
+</ul>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-09-08 07:53:55) [ASKER] target=answer
+
+Now produce the JSON only.

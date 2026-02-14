@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "That works fine, but I want to be able to hover the mouse and see the X-coordinate in"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "This also affects mplcursors : it shows the X value as empty if I click on a line"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "That works fine, but I want to be able to hover the mouse and see the X-coordinate in"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2025-06-04 10:06:04) [OTHER] Do you want to show numbers or A, B, C for the coordinate ?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

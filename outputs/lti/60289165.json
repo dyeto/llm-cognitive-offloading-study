@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "In JavaScript I have a function with a callback function that fires a request at a postcode API"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "I've searched the archives but not found anything specific to my query"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "https://www.thesslstore.com/blog/https-will-now-be-the-default-for-all-android-p-apps/"
+  },
+  "EV": {
+    "value": 1,
+    "evidence": "I am clear that it all works fine until it encounters the function call getPostCodeLatLng() where it never"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "Are there known problems or limitations to what I'm doing?"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

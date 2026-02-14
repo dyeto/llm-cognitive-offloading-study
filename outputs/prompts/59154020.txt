@@ -1,0 +1,180 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 59154020
+- CreatedAt: 2019-12-03 09:35:04
+- Tags: <html><css><angular><primeng>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 8
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to apply CSS dynamically on selected items only [Angular]
+
+<p>I'm learning <code>Angular</code>. I've created a custom <code>month-picker</code> from the scratch. It selects a range of months, no dates and no weeks. I wanted to highlight the range of months that'd been selected. You can think of <code>primeng</code> month picker but with range. I tried <a href="https://stackoverflow.com/questions/7504819/how-to-highlight-selected-dates-in-date-picker">this</a>, <a href="https://stackoverflow.com/questions/28899866/uiselect-multiple-apply-css-to-one-of-the-selected-items">this</a> and many other solutions but I failed. Here is my code:</p>
+
+<p><strong>monthpicker.component.html</strong></p>
+
+<pre><code>&lt;div class="my-table-div dropdown-content"&gt;
+  ...
+  &lt;br&gt;
+  &lt;div *ngFor="let row of matrix" class="my-table"&gt;
+    &lt;span *ngFor="let x of row"&gt;
+      &lt;span class="month-name" (click)="onClick(x)" [class.extraStyle]="someProperty"&gt;
+        {{ x }}
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><strong>monthpicker.component.ts</strong></p>
+
+<pre><code>  ...
+  clickCount: number =0; /*to determine lower bound and upper bound selection*/
+  someProperty:boolean=false;
+  flag:boolean= false;
+
+  ...
+  arr = [
+    'Jan', 'Feb', 'Mar', 'Apr',
+    'May', 'Jun', 'JuL', 'Aug',
+    'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+  ...
+
+  n = 4;
+  matrix = Array
+    .from({ length: Math.ceil(this.arr.length / this.n) }, (_, i) =&gt; i)
+    .map(i =&gt; this.arr.slice(i * this.n, i * this.n + this.n));
+
+  ...
+
+  onClick(x) {
+    this.clickCount++;
+    console.log("Month: " + x);
+    if(this.clickCount%2!=0) {
+      this.lowerMonth= x;
+      this.lowerYear=this.year;
+    }
+    console.log("Year: " + this.lowerYear);
+    console.log("Clicked "+this.clickCount +" times.");
+    if(this.clickCount%2==0) {
+      this.upperMonth=" "+x;
+      this.upperYear =this.year;
+      if(this.flag) {
+        this.someProperty=true;
+      }
+      else {
+        this.someProperty=false;
+      }
+    } 
+  }
+</code></pre>
+
+<p>And here is the css I'm applying <strong>monthpicker.component.css</strong></p>
+
+<pre><code>.extraStyle {
+    background-color: #1474A4 !important;
+    color: white !important;
+    text-align: center !important;
+}
+</code></pre>
+
+<p>And here is the result:
+<a href="https://i.sstatic.net/u0FhG.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/u0FhG.png" alt="enter image description here"></a></p>
+
+<p>See, CSS is applied to all the months even though the selection is from Jan to Jul only.</p>
+
+<p>Is there any way that I can apply css to selected <code>index</code> numbers only. Because index is starting from 0 to 11 and is kind of fixed for each month. Ok, This is what I thought, I'm sorry I may be completely wrong. Please correct me and help me implement that.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-12-03 09:37:47) [OTHER] Why not using some built in angular date pickers
+- (2019-12-03 09:40:18) [ASKER] @Awais. I'm gald you actually asked me this question. This is a group project and I'm not allowed to even touch anything inside `package.json`. ;-)
+- (2019-12-03 09:41:50) [ASKER] The team is using `primeng:^5.2.7` but the month-picker is available only after `Version: 6`. But as I told you. I should not upgrade any dependency. That's why I'm making it from the scratch.
+- (2019-12-03 09:42:37) [OTHER] someProperty is a state of the component, not the state of the month span. So when you set ``someProperty = true`` it is applied to every element.
+- (2019-12-03 09:44:08) [ASKER] @dallows. Good one Sir. is there any way to set that state for some specific index numbers only?
+- (2019-12-03 09:44:42) [OTHER] Then may be in `click` function you can add the class as well and style it yourself
+- (2019-12-03 09:46:04) [ASKER] @Awais. Sorry I did not understand. Can you please explain a little bit in detail.
+- (2019-12-03 09:48:15) [OTHER] May be this can help you https://stackoverflow.com/questions/40986464/angular-2-select-clicked-list-item-add-active-class-and-remove-from-sibling
+
+[ACCEPTED ANSWER]
+<p>You can add isSelected key in row array.
+Like this : </p>
+
+<pre><code>matrix: any = Array.from(
+    { length: Math.ceil(this.arr.length / this.n) },
+    (_, i) =&gt; i
+  ).map(i =&gt;
+    this.arr.slice(i * this.n, i * this.n + this.n).map(x =&gt; ({
+      monthName: x,
+      isSelected: false
+    }))
+  );
+</code></pre>
+
+<p>than use the isSelected key in html like this :</p>
+
+<pre><code>&lt;div *ngFor="let row of matrix" class="my-table"&gt;
+    &lt;span *ngFor="let x of row"&gt;
+      &lt;span class="month-name" (click)="onClick(x); x.isSelected = !x.isSelected" [ngClass]="{'extraStyle' : x.isSelected }"&gt;
+        {{ x.monthName }}
+      &lt;/span&gt;
+    &lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+- (2019-12-03 09:56:13) [ASKER] Can you please check your typescript once again. Because now i'm not even getting any month at all. Its just blank with `ERROR Error: "Cannot find a differ supporting object '[object Object]' of type 'object'. NgFor only supports binding to Iterables such as Arrays."` error on console. But a few red underlines on vscode editor.
+- (2019-12-04 06:11:39) [OTHER] We had replace i with i.data. So try row to row.data in html. See updated answer.
+- (2019-12-04 06:17:10) [ASKER] No Sir. Still cant see any month. Though console is clean. No errors.
+- (2019-12-04 06:18:07) [OTHER] Ok give me few minuntes. i will create stackblitz for that
+- (2019-12-04 06:36:26) [OTHER] Here is the stackblitz : https://stackblitz.com/edit/angular-rxfwfo. Also the answer is updated
+- (2019-12-04 07:33:35) [ASKER] And that solved my problem. Wish you all the very best Sir. :-)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-12-04 06:15:26) [OTHER] target=answer
+- (2019-12-04 06:35:42) [OTHER] target=answer
+
+Now produce the JSON only.

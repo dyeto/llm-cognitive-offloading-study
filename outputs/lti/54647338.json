@@ -1,0 +1,10 @@
+{
+  "TA": {"value": 1, "evidence": "\"code does not work as expected\" with namespaced base/extended classes."},
+  "PL": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "EN": {"value": 1, "evidence": "Implemented base `Core\\Auth\\Auth` and extended `App\\Auth\\Auth`."},
+  "MO": {"value": 1, "evidence": "\"it seems to use Core\\Models\\Users instead of App\\Models\\Users\"."},
+  "EV": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "SC": {"value": 0, "evidence": "No clear evidence in provided text."},
+  "HR": {"value": 1, "evidence": "Asks focused question and follow-up in answer comments."},
+  "RF": {"value": 0, "evidence": "No clear evidence in provided text."}
+}

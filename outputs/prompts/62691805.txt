@@ -1,0 +1,163 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 62691805
+- CreatedAt: 2020-07-02 08:06:51
+- Tags: <sql><postgresql><select><greatest-n-per-group>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Why is the LIMIT in my lateral join being ignored?
+
+<p>I have a table like so:</p>
+<pre><code>create table cars (
+    id serial primary key,
+    au_rating integer,
+    year integer
+);
+
+insert into cars (au_rating, year) VALUES 
+  (1,2019),
+  (1,2020),
+  (1,2016),
+  (2,2016),
+  (2,2019),
+  (3,2020),
+  (3,2018),
+  (3,2017),
+  (3,2019),
+  (3,2020),
+  (0,2020),
+  (0,2006)
+;
+</code></pre>
+<p>I want to select N first elements in each group using a <code>JOIN LATERAL</code> (similar to this: <a href="https://stackoverflow.com/a/37862028/1002814">https://stackoverflow.com/a/37862028/1002814</a>):</p>
+<pre><code>SELECT cars_outer.id, cars_top.au_rating, cars_top.year
+FROM cars cars_outer
+JOIN LATERAL (
+    SELECT * FROM cars cars_inner
+    WHERE cars_inner.au_rating = cars_outer.au_rating
+    ORDER BY ABS(cars_inner.year - 2019)
+    LIMIT 2
+) cars_top on true
+ORDER BY cars_outer.au_rating DESC
+</code></pre>
+<p>However as I only want a max of 2 rows in each group of au_rating, I supplied a <code>LIMIT 2</code> to the lateral join, however it seems to be ignored - why?</p>
+<p><a href="http://sqlfiddle.com/#!17/c0704/5" rel="nofollow noreferrer">http://sqlfiddle.com/#!17/c0704/5</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2020-07-02 08:24:31) [OTHER] BTW `join lateral (...) on true` is equal to `cross join lateral (...)`
+
+[ACCEPTED ANSWER]
+<p>If you want the top-2 records per rating group, then I would recommend filtering with window functions.</p>
+<p>The logic you seem to want is:</p>
+<pre><code>select (c.c).*
+from (
+    select c, row_number() over(partition by au_rating order by year) rn
+    from cars c
+) c
+where rn &lt;= 2
+</code></pre>
+<p>I am unsure about how you define the &quot;top 2&quot; records. This sorts records by year, so you get the two <em>oldest</em> records per <code>au_rating</code>. You can change the <code>order by</code> clause to your actual requirement.</p>
+<p><strong><a href="https://dbfiddle.uk/?rdbms=postgres_12&amp;fiddle=722b298a8731726084c68ce528c8aeba" rel="nofollow noreferrer">Demo on DB Fiddle</a></strong>:</p>
+<pre>
+id | au_rating | year
+-: | --------: | ---:
+12 |         0 | 2006
+11 |         0 | 2020
+ 3 |         1 | 2016
+ 1 |         1 | 2019
+ 4 |         2 | 2016
+ 5 |         2 | 2019
+ 8 |         3 | 2017
+ 7 |         3 | 2018
+</pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-07-02 10:34:29)
+<p>GMB's answer with the window functions that you accepted is best.</p>
+<p>The <code>LIMIT</code> was being honored in your <code>LATERAL JOIN</code> query.  The problem was that records repeat and you omitted <code>DISTINCT</code>.</p>
+<p><strong>Update</strong></p>
+<p>I failed to mention that you want <code>cars_top.id</code> instead of <code>cars_outer.id</code>, and the DISTINCT means the <code>order_by</code> column has to be in the result.</p>
+<pre><code>SELECT DISTINCT cars_top.id, cars_top.au_rating, cars_top.year
+    FROM cars cars_outer
+    JOIN LATERAL (
+        SELECT * FROM cars cars_inner
+        WHERE cars_inner.au_rating = cars_outer.au_rating
+        ORDER BY ABS(cars_inner.year - 2019)
+        LIMIT 2
+    ) cars_top on true
+  ORDER BY cars_top.au_rating DESC
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-07-02 12:19:36) [ASKER] Interesting, could you elaborate on that, I'm interested in seeing it in action, because just adding DISTINCT does not seem to do it.
+  - (2020-07-02 12:29:35) [OTHER] @NielsKristian Updated my answer.  Sorry I left that out.
+
+[Other Answer 2] (score=1, created_at=2020-07-02 12:31:00)
+<p>You query is doing <em>exactly</em> what you are requesting.  For each car in you table, it is returning to cars that match.</p>
+<p>You can do what you want by having the first &quot;table&quot; identify only the ratings you want:</p>
+<pre><code>SELECT cars_top.au_rating, cars_top.year
+FROM (SELECT DISTINCT au_rating FROM cars
+     ) cars_outer CROSS JOIN LATERAL
+     (SELECT *
+      FROM cars cars_inner
+      WHERE cars_inner.au_rating = cars_outer.au_rating
+      ORDER BY ABS(cars_inner.year - 2019)
+      LIMIT 2
+     ) cars_top 
+ORDER BY cars_outer.au_rating DESC;
+</code></pre>
+<p>Note that if you use <code>CROSS JOIN LATERAL</code>, you don't need an <code>ON</code> clause.</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-07-02 08:18:47) [OTHER] target=answer
+- (2020-07-02 12:29:08) [OTHER] target=answer
+
+Now produce the JSON only.

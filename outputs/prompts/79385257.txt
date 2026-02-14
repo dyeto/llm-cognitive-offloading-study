@@ -1,0 +1,109 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79385257
+- CreatedAt: 2025-01-24 18:00:16
+- Tags: <c#><postgresql><entity-framework-core><jsonb><.net-8.0>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to perform case-insensitive JSONB search with EF Core and PostgreSQL?
+
+<p>I am working with an EF Core application where I have a table structure like this:</p>
+<pre><code>public class XYZ {
+     List&lt;ABC&gt;? Containers { get; set; }
+}
+
+public class ABC {
+     string Name { get; set; }
+     List&lt;ABC&gt; Childrens { get; set; } // Recursive structure
+}
+
+</code></pre>
+<p>In PostgreSQL, the <code>Containers</code> column is of type <code>jsonb</code>, and it stores data like this:</p>
+<pre><code>Containers (column name)
+[
+  {
+    &quot;Name&quot;: &quot;Ch1&quot;
+  }
+]
+</code></pre>
+<p>I want to perform a case-insensitive search for the <code>Name</code> property in the <code>Containers</code> JSONB field. For example, if I search with &quot;Ch1&quot;, it works fine, but if I search with <code>ch1</code> (lowercase), it does not return any results.</p>
+<p>I am currently using the following EF Core code to query for the data:</p>
+<pre><code>var chapterNames = new[] { &quot;Ch1&quot; };
+var jsonContainers = chapterNames.Select(containerName =&gt; $&quot;[{{ \&quot;Name\&quot;: \&quot;{containerName}\&quot; }}]&quot;).ToList();
+var predicate = query.Where(x =&gt; x.Containers != null &amp;&amp; jsonContainers
+    .Any(container =&gt; EF.Functions.JsonContains(x.Containers, container)));
+
+</code></pre>
+<p><strong>The problem:</strong></p>
+<p>The issue I am facing is that the <code>EF.Functions.JsonContains</code> function is case-sensitive, and I need to perform a case-insensitive search for the <code>Name</code> property in the <code>jsonb</code> column.</p>
+<p>I cannot use <code>ToList()</code> or <code>AsEnumerable()</code> for performance reasons, as I will be dealing with a large dataset.</p>
+<p><strong>What I've tried:</strong></p>
+<ul>
+<li>Searching for <code>Name</code> without case sensitivity using <code>LOWER</code> or similar functions, but this isn't possible with <code>EF.Functions.JsonContains</code>.</li>
+<li>Using <code>jsonb</code> functions for case-insensitive search, but EF Core doesn’t seem to support them directly for <code>jsonb</code> columns.</li>
+<li>I tried creating <code>indexes</code> and running above query but it didnt worked out as well for me:
+<code>CREATE INDEX IF NOT EXISTS idx_abc_name_lower ON XYZ USING gin (lower(Containers-&gt;&gt;'Name') gin_trgm_ops);</code></li>
+</ul>
+<p><strong>Solution I’m looking for:</strong></p>
+<p>I want to know if there's a way to make this query case-insensitive without significantly affecting performance.</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2025-01-24 20:01:17) [OTHER] The last idea will be the fastest in terms of query performance, at the expense that you're externalising the value and the query has to use that exact expression to use the index, which makes non-rawsql statements tricky. You could set up a generated column that uses the expression to pull out the `lower()` of that value, index that and reference as a regular `text` type column, which would be a 
+...(TRUNCATED)
+- (2025-01-24 20:05:52) [OTHER] There's no quick way to do that with jsonb: the index does support `@@` where you could pass a jsonpath expression with a `regex_like` filter and a case insensitive `i` flag, but that part won't use the index. It'll only help discard rows with no `Name` key and those where it's not a string scalar but the actual case-insensitive lookup with regex doesn't know how to take any shortcuts on that inde
+...(TRUNCATED)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-01-25 04:46:33) [ASKER] target=question
+
+Now produce the JSON only.

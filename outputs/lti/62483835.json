@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I don't understand, I have a header"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "std::cout &lt;&lt; &quot;SET USERNAME&quot; &lt;&lt; std::endl"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "When I compile, I have an error"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2020-06-20 09:21:56) [ASKER] @FrankOsterfeld it's thank to the Q_PROPERTY macro (i'm a qt/qml beginner) ? If i want"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

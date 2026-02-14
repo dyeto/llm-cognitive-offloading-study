@@ -1,0 +1,112 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 57358129
+- CreatedAt: 2019-08-05 11:56:10
+- Tags: <javascript><electron><menu-items>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Is it possible by clicking on Electron's MenuItem of type checkbox not to close the current submenu?
+
+<p>I have in my Electron app the submenu with a couple of MenuItems of type 'checkbox': </p>
+
+<pre><code>{
+        label: 'Search settings',
+        submenu: [
+          {
+            type: 'checkbox',
+            checked: false,
+            label: 'Aerodromes',
+            click: (/* menuItem, currentWindow, event */) =&gt; {
+              console.log('')
+              console.log('menuItem Aerodromes is clicked')
+              // TODO: change userPrefs about search sources
+            }
+          },
+          {
+            type: 'checkbox',
+            checked: false,
+            label: 'Heliports and HL',
+            click: (/* event, focusedWindow, focusedWebContents */) =&gt; {
+              console.log('')
+              console.log('menuItem Heliports and HL is clicked')
+              // TODO: change userPrefs about search sources
+            }
+          },
+          {
+            type: 'checkbox',
+            checked: false,
+            label: 'LP',
+            click: (/* event, focusedWindow, focusedWebContents */) =&gt; {
+              console.log('')
+              console.log('menuItem LP is clicked')
+              // TODO: change userPrefs about search sources
+            }
+          },
+          ...
+        ]
+      },
+</code></pre>
+
+<p>When I click on every of these items, it's state 'checked/unchecked' updates correctly, but I can see the changes only after reopening this submenu again because immediately after clicking on any item the whole submenu gets closed (hidden). This is slightly not what I want. I would prefer to give the user the ability activate/inactivate (eg check/uncheck) all these checkbox-items inside the whole submenu until he decides he is done. How can I achieve this behaviour? Any good advice will be appreciated.</p>
+
+<p>P.S.: I've played a lot with params of 'click' methods but without success ('event.preventDefault is not a function' etc)</p>
+
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2019-12-31 18:36:28) [OTHER] did you find a solution to this?
+- (2020-02-13 09:00:47) [OTHER] Also curious if you found a solution to this!
+- (2022-04-21 09:21:37) [OTHER] I was just googling in search of the same thing. Did yoy find a solution?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+Now produce the JSON only.

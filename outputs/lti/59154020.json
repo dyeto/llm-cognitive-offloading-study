@@ -1,0 +1,34 @@
+{
+  "TA": {
+    "value": 1,
+    "evidence": "I'm learning Angular . I've created a custom month-picker from the scratch. It selects a range of months"
+  },
+  "PL": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "EN": {
+    "value": 1,
+    "evidence": "(2019-12-03 09:46:04) [ASKER] @Awais. Sorry I did not understand. Can you please explain a little bit in detail"
+  },
+  "MO": {
+    "value": 1,
+    "evidence": "(2019-12-04 06:17:10) [ASKER] No Sir. Still cant see any month. Though console is clean. No errors"
+  },
+  "EV": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "SC": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  },
+  "HR": {
+    "value": 1,
+    "evidence": "(2019-12-03 09:40:18) [ASKER] @Awais. I'm gald you actually asked me this question. This is a group project and"
+  },
+  "RF": {
+    "value": 0,
+    "evidence": "No clear evidence in provided text"
+  }
+}

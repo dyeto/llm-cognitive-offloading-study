@@ -1,0 +1,299 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 77536521
+- CreatedAt: 2023-11-23 11:31:31
+- Tags: <reactjs><typescript><material-ui>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+React MUI Virtualized Autocomplete scrolls back to top when selecting an option
+
+<p>I'm using reactMUI autocomplete with virtualization as the listbox is expected to have thousands of items. Virtualization works but if i add an onchange function the listbox scrolls back to top when selecting an item (multiple selection is allowed)
+i've tried following the advice from <a href="https://stackoverflow.com/questions/62166255/react-material-ui-autocmplete-with-react-window-rerenders-at-top-of-list">this similar question</a> but wrapping the listboxcomponent in useCallback did not solve the problem for me.
+this is my component's code:</p>
+<pre><code>import { Autocomplete, Chip, TextField, Typography } from &quot;@mui/material&quot;;
+import { ProductGroup, Product, NewGruppo } from &quot;../code/Types&quot;;
+import React from &quot;react&quot;;
+import Grid from &quot;@mui/material/Unstable_Grid2&quot;; // Grid version 2
+import { ListChildComponentProps, VariableSizeList } from &quot;react-window&quot;;
+
+interface Props {
+  selectedGroup: ProductGroup | undefined;
+  onSelectedProductsChanged?: (products: Product[]) =&gt; void;
+  selectedProducts: Product[];
+}
+
+export const ProductSelector: React.FC&lt;Props&gt; = ({
+  selectedGroup,
+  onSelectedProductsChanged,
+  selectedProducts,
+}) =&gt; {
+  const [isLoadingProdotti, setIsLoadingProdotti] = React.useState(false);
+  const [prodotti, setProdotti] = React.useState&lt;Product[]&gt;([]);
+  const [selectedProductsCount, setSelectedProductsCount] = React.useState(0);
+
+  React.useEffect(() =&gt; {
+    const retrieveProducts = async () =&gt; {
+      // retrieve all products for the selected group using xrm webapi
+      const xrm = window.parent.Xrm;
+      try {
+        setSelectedProductsCount(0);
+        setIsLoadingProdotti(true);
+
+        const result: NewGruppo = await xrm.WebApi.retrieveRecord(
+          &quot;new_gruppo&quot;,
+          selectedGroup?.id ?? &quot;&quot;,
+          &quot;?$select=new_gruppoid&amp;$expand=new_new_gruppo_new_prodotto($select=new_prodottoid,new_idprodotto,new_name,_nk_lineaprodotto_value;$filter=statecode eq 0;$orderby=new_name asc)&quot;
+        );
+
+        setProdotti((result.new_new_gruppo_new_prodotto as Product[]) ?? []);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsLoadingProdotti(false);
+      }
+    };
+
+    if (!selectedGroup) {
+      setProdotti([]);
+    } else {
+      retrieveProducts();
+    }
+  }, [selectedGroup]);
+
+  /**
+   * Handles the click event for a product chip.
+   * @param productId The ID of the product associated with the clicked chip.
+   */
+  const handleChipClick = (productId: string) =&gt; {
+    //open product form
+    const xrm = window.parent.Xrm;
+    xrm.Navigation.openForm({
+      entityName: &quot;new_prodotto&quot;,
+      entityId: productId,
+      openInNewWindow: true,
+    });
+  };
+
+  const renderRow = (props: ListChildComponentProps) =&gt; {
+    const { data, index, style } = props;
+    const dataSet = data[index];
+    const inlineStyle = {
+      ...style,
+      top: (style.top as number) + LISTBOX_PADDING,
+    };
+    const option = dataSet[1] as Product;
+
+    return (
+      &lt;li {...dataSet[0]} style={inlineStyle}&gt;
+        &lt;Grid container spacing={1}&gt;
+          &lt;Grid xs={12}&gt;
+            &lt;Typography variant=&quot;subtitle2&quot;&gt;{option.new_idprodotto}&lt;/Typography&gt;
+          &lt;/Grid&gt;
+          &lt;Grid xs={12}&gt;
+            &lt;Typography variant=&quot;body2&quot;&gt;
+              {option.new_name} -{&quot; &quot;}
+              {
+                option[
+                  &quot;_nk_lineaprodotto_value@OData.Community.Display.V1.FormattedValue&quot;
+                ]
+              }
+            &lt;/Typography&gt;
+          &lt;/Grid&gt;
+        &lt;/Grid&gt;
+      &lt;/li&gt;
+    );
+  };
+
+  function useResetCache(data: number) {
+    const ref = React.useRef&lt;VariableSizeList&gt;(null);
+    React.useEffect(() =&gt; {
+      if (ref.current != null) {
+...(TRUNCATED)
+
+[QUESTION COMMENTS] (showing up to 8)
+- (2023-11-23 11:47:06) [OTHER] Why do you create everything inside the component. Move them outside. You should not create component inside another component. This may fix it
+- (2023-11-23 11:59:50) [ASKER] Can you please elaborate on what you mean? i'm fairly new to react, and this is already a nested component that only renders the autocomplete
+- (2023-11-23 12:13:59) [OTHER] Go and play with it, you will see what rerender means, it executes the body of the component and everything inside it again and again. And so, if you create component inside another component, that component gets recreated on each render. This breaks the diffing algorithm
+- (2023-11-23 13:04:35) [ASKER] i don't think that's the problem unfortunately, because if i remove the onchange function it works as expected. the problem seems to be the same as the question i linked, moreover i've already tried to move this logic in the parent and topmost component and the problem persists. i'm fairly new to react, not to web development, i know the concept of render and rerenders, but thanks anyway
+- (2023-11-23 13:36:15) [OTHER] onChange changes the state, so it causes a rerender, so it recreates the components inside the component. I think this is the problem here. Move ```renderRow``` outside of ```ProductSelector```
+- (2023-11-23 13:59:56) [ASKER] thank you, i've just tried to do that but unfortunately it didn't make any difference.
+
+[ACCEPTED ANSWER]
+<p>The answer in the above comment is correct, if anyone ever stumbles upon this, thanks <a href="https://stackoverflow.com/users/13311273/oktay-yuzcan">Oktay</a>
+Moving all the render related funcions just outside of the ProductSelector component, but in the same file, resolved the problem, without having to use a callback hook or anything like this.
+this is the complete working component code, it could be more beautiful, but for now it works:</p>
+<pre><code>import {
+  Autocomplete,
+  Chip,
+  TextField,
+  Typography,
+  autocompleteClasses,
+  styled,
+} from &quot;@mui/material&quot;;
+import { ProductGroup, Product, NewGruppo } from &quot;../code/Types&quot;;
+import React from &quot;react&quot;;
+import Grid from &quot;@mui/material/Unstable_Grid2&quot;; // Grid version 2
+import { ListChildComponentProps, VariableSizeList } from &quot;react-window&quot;;
+import Popper from &quot;@mui/material/Popper&quot;;
+
+interface Props {
+  selectedGroup: ProductGroup | undefined;
+  onSelectedProductsChanged?: (products: Product[]) =&gt; void;
+  selectedProducts: Product[];
+}
+
+const renderRow = (props: ListChildComponentProps) =&gt; {
+  const { data, index, style } = props;
+  const dataSet = data[index];
+  const inlineStyle = {
+    ...style,
+    top: (style.top as number) + LISTBOX_PADDING,
+  };
+  const option = dataSet[1] as Product;
+
+  return (
+    &lt;li {...dataSet[0]} style={inlineStyle}&gt;
+      &lt;Grid container spacing={1}&gt;
+        &lt;Grid xs={12}&gt;
+          &lt;Typography variant=&quot;subtitle2&quot;&gt;{option.new_idprodotto}&lt;/Typography&gt;
+        &lt;/Grid&gt;
+        &lt;Grid xs={12}&gt;
+          &lt;Typography variant=&quot;body2&quot;&gt;
+            {option.new_name} -{&quot; &quot;}
+            {
+              option[
+                &quot;_nk_lineaprodotto_value@OData.Community.Display.V1.FormattedValue&quot;
+              ]
+            }
+          &lt;/Typography&gt;
+        &lt;/Grid&gt;
+      &lt;/Grid&gt;
+    &lt;/li&gt;
+  );
+};
+
+function useResetCache(data: number) {
+  const ref = React.useRef&lt;VariableSizeList&gt;(null);
+  React.useEffect(() =&gt; {
+    if (ref.current != null) {
+      ref.current.resetAfterIndex(0, true);
+    }
+  }, [data]);
+  return ref;
+}
+
+const OuterElementContext = React.createContext({});
+
+const OuterElementType = React.forwardRef&lt;HTMLDivElement&gt;((props, ref) =&gt; {
+  const outerProps = React.useContext(OuterElementContext);
+  return &lt;div ref={ref} {...props} {...outerProps} /&gt;;
+});
+
+// Adapter f
+...(TRUNCATED)
+
+[ACCEPTED ANSWER COMMENTS] (up to 8)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-05-17 12:27:32)
+<pre><code>const ListboxComponentCustom = (props) =&gt; {
+  const listboxRef = useRef(null);
+
+  console.log('props', props);
+  let optionLoader = (
+    &lt;Box sx={{ width: '100%' }}&gt;
+      &lt;CircularProgress size={12} /&gt;
+    &lt;/Box&gt;
+  );
+
+  useEffect(() =&gt; {
+    if (listboxRef.current) {
+      listboxRef.current.scrollTop = props?.scrollPosition;
+    }
+  }, [props?.scrollPosition]);
+  return (
+    &lt;Box
+      ref={listboxRef}
+      id='scrollable-listbox'
+      key='static-key'
+      {...props}
+      sx={{ position: 'relative', overflow: 'auto', maxHeight: 300 }}
+    &gt;
+      &lt;InfiniteLoading
+        isLoading={props.isLoading}
+        next={props.next}
+        hasMore={props.hasMore}
+        lastChildRef={props.lastChildRef}
+        loader={optionLoader}
+        endMessage={props.endMessage}
+        isEndReached={props.isEndReached}
+      &gt;
+        {props.children}
+      &lt;/InfiniteLoading&gt;
+    &lt;/Box&gt;
+  );
+};
+&lt;Autocomplete  ListboxComponent={(listboxProps) =&gt; (
+          &lt;ListboxComponentCustom
+            {...listboxProps}
+            isLoading={isOptionLoading}
+            next={handleNext}
+            hasMore={hasMore}
+            lastChildRef={lastOptionRef}
+            endMessage={noMoreOption}
+            isEndReached={isEndReached}
+            scrollPosition={scrollPosition}
+          /&gt;
+        )}
+         /&gt;
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2024-05-17 12:28:34) [OTHER] what if the ListboxComponentCustom needs some Props. after the scroll calling the api to update the options. when the options are updated the scroll goes back to top
+  - (2024-05-17 15:05:16) [OTHER] Might you please [edit] your answer and explain a little how it resolves the problem in the question?  As discussed in [Explaining entirely code-based answers](https://meta.stackoverflow.com/q/392712/3744182), it's a lot more helpful to people if your answer also explain why its code works.  Thanks!
+
+[EDIT EVENTS] (limited)
+- (2023-11-28 16:47:12) [ASKER] target=answer
+
+Now produce the JSON only.
