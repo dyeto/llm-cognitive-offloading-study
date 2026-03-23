@@ -1,1 +1,8 @@
-pip install -e .
+# LLM Cognitive Offloading Study
+
+This repository contains the code and analysis pipeline used in the study:
+
+"Do Large Language Models Change How Developers Seek Help? A Trace-Based Study of Stack Overflow Behavior"
+
+## Abstract
+The rapid integration of large language models (LLMs), notably ChatGPT, is transforming how developers search for information and solve technical problems. While these systems provide powerful assistance, they may also encourage cognitive offloading, potentially affecting independent problem-solving processes. This study examines whether the emergence of LLM tools is linked to changes in troubleshooting traces in developer questions on Stack Overflow. Grounded in cognitive offloading, transactive memory theory, and the self-regulated learning (SRL) framework, we analyze help-seeking behavior before and after the widespread adoption of LLM tools. Using machine learning–assisted annotation, we develop and operationalize a Learning Trace Index (LTI) that aggregates behavioral learning traces embedded in troubleshooting narratives and captures the extent to which questions exhibit active problem-solving processes. Comparing questions from the pre-LLM period (2019–2021) and the post-LLM period (2023–2025) across developer experience levels, we find that although overall activity on Stack Overflow declines sharply after 2023, differences in troubleshooting traces remain modest. These findings provide an empirical perspective on cognitive offloading in developer communities and introduce a trace-based measure for studying learning behaviors in large-scale developer data.
