@@ -1,0 +1,64 @@
+Thread metadata:
+- QuestionId: 65804761
+- Tags: <java><json><spring-boot><gson>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to Read Large Json File in chunks
+
+<p>I am using below JSON format:</p>
+<pre><code>[{object1},{object2},{object3}...]
+</code></pre>
+<p>I am reading a JSON file object wise means one by one (object by object) and my below code working fine.</p>
+<p>I want to read it in chunks(at a time 10 objects). I have tried a lot but I am not getting any solution (without using Spring Batch). Can anybody please help me how to read in chunks</p>
+<pre><code>@Component
+public class PdpiRunner3 implements CommandLineRunner {
+
+    
+    @Override
+    public void run(String... args) throws Exception {
+        
+            try {
+            JsonReader jsonRead...(truncated, removed 245 chars)</code></pre>
+<p>Is it possible to read json element In Chunk without spring Batch pleas help ?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-01-21 06:57:39) [OTHER] Parse the JSON yourself, the format looks simple enough, read from { to } and use Jackson or other library to parse the bytes as an individual object.
+- (2021-01-21 07:43:34) [OTHER] Your question is not about Spring Batch, why are you tagging it with `spring-batch`? I removed that tag and you re-added it. You seem to be new here, so please check this first: https://stackoverflow.com/help/tagging
+- (2021-01-21 09:41:21) [OTHER] There is a workaround. You can add a counter with a for loop to read n objects as a chunk once a time. And then process the chunk data together.
+- (2021-01-21 09:42:44) [ASKER] with my code, I am able to read from { to} using Gson. but  I want to read chunks wise (means at a time to read 10 objects again remaining 10 objects like that end of this array)  @ Ironluca
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-01-20 07:32:48) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

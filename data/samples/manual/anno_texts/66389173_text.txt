@@ -1,0 +1,89 @@
+Thread metadata:
+- QuestionId: 66389173
+- Tags: <python><pandas><dataframe>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to conduct row-wise operations between two pandas dataframes with nested string represented lists
+
+<p>I'm looking for a pandas-friendly way of conducting row-wise operations between two nested string-represented lists in two dataframes. Here is my incomplete attempt:</p>
+<pre><code>import pandas as pd
+import ast
+
+df1 = pd.DataFrame({'id': [0, 1, 2],
+                   'nested_ls': [&quot;[20, 15, 5]&quot;, &quot;[8, 7, 0]&quot;, &quot;[124, 23, 43]&quot;]})
+
+df2 = pd.DataFrame({...(truncated, removed 245 chars)</code></pre>
+<p>The desired output would be a dataframe that looks like this:</p>
+<pre><code>df3 = pd.DataFrame({'id': [0, 1, 2],
+                   'nested_ls_diff': [&quot;[10, 12, 3]&quot;, &quot;[-6, 0, 0]&quot;, &quot;[24, 20, 23]&quot;]})
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-02-26 16:12:02) [OTHER] What you posted doesn't even run. You didnot close `{'id': [0, 1, 2],`??
+- (2021-02-26 16:16:11) [OTHER] @TankoVines Next time please make sure your code runs :-).
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2021-02-26 16:22:21)
+<p>Your code: <code>ast.literal_eval(df1['nested_ls'])</code> tries to evaluate the <strong>string representation</strong> of the whole series. It's not what you want to do. Instead, you want:</p>
+<pre><code># this gives you a series of lists
+df1['nested_ls'].apply(ast.literal_eval)
+</code></pre>
+<p>or better:</p>
+<pre><code># this gives you a numpy array
+pd.eval(df1['nested_ls'])
+</code></pre>
+<p>So this would work for you (though not ideal):</p>
+<pre><code>df3 = pd.DataFrame()
+
+df3['nested_ls_diff'] = list(pd.eval(df1['nested_ls']) - pd.eval(df2['nested_ls']))
+</code></pre>
+<p>Note that each cell in <code>df3['nested_ls_diff']</code> is a list, not a string.</p>
+<hr />
+<p><strong>Update</strong> we can just do a list comprehension here for the general case:</p>
+<pre><code>df3['nested_ls_diff'] = [[a-b for a,b in zip(*xy)] 
+                         for xy in zip(pd.eval(df1['nested_ls']),pd.eval(df2['nested_ls']))
+                        ]
+</code></pre>
+<p>Due to the nature of data (object dtype), this would perform comparable to the other approach.</p>
+
+[Other Answer 1 Comments]
+  - (2021-02-26 16:24:47) [OTHER] I'm getting error `TypeError: unsupported operand type(s) for -: 'list' and 'list'` in this line `list(pd.eval(df1['nested_ls']) - pd.eval(df2['nested_ls']))`
+  - (2021-02-26 16:26:41) [OTHER] @Ch3steR runs fine on my system with Pandas 1.1.4. `pd.eval` returns a 2D numpy array of object dtype. This may change if the lists are not of the same length.
+  - (2021-02-26 16:27:33) [OTHER] I'm getting a `list`. My `pd.__version__` -> '1.2.2'
+  - (2021-02-26 16:30:09) [OTHER] I tried with OP's example. Maybe they have changed `pd.eval` source code.
+  - (2021-02-26 16:57:15) [ASKER] I'm getting the same error in 1.2.2 and also reverted to 1.1.3 I will update if I get a resolution.
+  - (2021-02-26 17:02:55) [OTHER] @TankofVines check out the updated answer as well.
+
+[EDIT EVENTS] (limited)
+- (2021-02-26 16:14:41) [ASKER] target=question
+- (2021-02-26 17:00:08) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

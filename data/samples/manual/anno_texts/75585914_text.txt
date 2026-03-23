@@ -1,0 +1,95 @@
+Thread metadata:
+- QuestionId: 75585914
+- Tags: <javascript><reactjs><react-native><react-hooks>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to display array of objects with flatlist react-native
+
+<p>I have a react native app. And I have a parent child relationship with two components. And a user can navigate from one component to a another component. But the problem is that if the user navigates to the other component the data from the backend is not displayed.</p>
+<p>So I have a service:</p>
+<pre><code>export const fetchSubCategoryData = async () =&gt; {
+    try {
+        const response = await fetch(&quot;http://192.168.1.68:8000/api/categories/2&quot;, {
+            method: &quot;GET&quot;,...(truncated, removed 242 chars)</code></pre>
+<p>and a context:</p>
+<pre><code>export const CategoryContext = createContext();
+
+export const CategoryContextProvider = ({ children }) =&gt; {
+    const [categoryList, setCategoryList] = useState([]);
+    const [subCategoryList, set...(truncated, removed 245 chars)</code></pre>
+<p>and a main component where the user can navigate to a subcategory:</p>
+<pre><code>export const CategoryScreen = ({ navigation }) =&gt; {
+    const { loading, error, categoryList } = useContext(CategoryContext);
+    return (
+        &lt;SafeArea&gt;
+            {loading &amp;&amp; (...(truncated, removed 235 chars)</code></pre>
+<p>And this is the component where the name and a image must be shown:</p>
+<pre><code>export const SubCategoryScreen = () =&gt; {
+    const { subCategoryList } = useContext(CategoryContext);
+
+    return (
+        &lt;SafeArea&gt;
+            &lt;CategoryList
+                data={subCa...(truncated, removed 245 chars)</code></pre>
+<p>and the component SubCategoryInfoCard is just a default placeholder for the data:</p>
+<pre><code>const CategoryCard = styled(Card)`
+    background-color: ${(props) =&gt; props.theme.colors.bg.primary};
+`;
+
+const CategoryGroupCardCover = styled(Card.Cover)`
+    padding: ${(props) =&gt; props.theme...(truncated, removed 245 chars)</code></pre>
+<p>But so the console.log: <code>console.log(&quot;SUBCATEGORES&quot;, item.subcategories);</code></p>
+<p>returns this api call. What correct is:</p>
+<pre><code>SUBCATEGORES Array [
+  Object {
+    &quot;description&quot;: &quot;roofvogels&quot;,
+    &quot;id&quot;: 3,
+    &quot;images&quot;: &quot;http://192.168.1.68:8000/media/photos/categories/predator_ETI4...(truncated, removed 245 chars)</code></pre>
+<p>But the output: <code>&lt;SubCategoryInfoCard subcategories={item.subcategories} /&gt;</code></p>
+<p>doesn't generate the api output but just the default values:</p>
+<pre><code>name =  ...[TRUNCATED, removed 201 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-02-28 16:52:08) [OTHER] As you state: `item.subcategories` is a **array**. The `SubCategoryInfoCard` is expecting a **object**.
+- (2023-02-28 17:05:01) [OTHER] Why does the `item` of the `subCategoryList` have a `subcategories` prop? Are those not already the subcategories?
+- (2023-03-01 07:16:06) [OTHER] Yeah thats fine! Maybe even better if you have some kind of git repo you can share so its also accessible for other peeps who want to help
+- (2023-03-01 08:22:08) [ASKER] Let us [continue this discussion in chat](https://chat.stackoverflow.com/rooms/252216/discussion-between-mightycode-newton-and-rubensmn).
+
+[ACCEPTED ANSWER]
+<p>The <code>item</code> on the flatlist has a prop that contains the subcategory items. Instead of <strong>it being a subcategory</strong>. To solve this we can set the state directly with the <code>subcategories</code> when getting the data from the api.</p>
+<pre class="lang-js prettyprint-override"><code>setSubCategoryList(results.subcategories);
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-03-01 16:17:29) [ASKER] In this case without curly brackets. Because it is already an array
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-02-27 22:06:59) [ASKER] target=question
+- (2023-03-01 16:18:07) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

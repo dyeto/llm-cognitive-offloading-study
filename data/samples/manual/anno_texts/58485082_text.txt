@@ -1,0 +1,108 @@
+Thread metadata:
+- QuestionId: 58485082
+- Tags: <javascript><angular><typescript><ionic-framework>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Property 'subscribe' does not exist on type 'OperatorFunction<Response, {}>'
+
+<p>Im aware that this has been asked multiple times before, however, I could not figure out how to change my own code using following posts.</p>
+
+<p><a href="https://stackoverflow.com/questions/50398107/property-subscribe-does-not-exist-on-type-operatorfunctionresponse-recipe">Property &#39;subscribe&#39; does not exist on type &#39;OperatorFunction&lt;Response, Recipe[]&gt;&#39;</a></p>
+
+<p><a href="https://stackoverflow.com/questions/58143477/property-subscribe-does-not-exist-on-type-operatorfunctionproduct-paramma">Property &#39;subscribe&#39; does not exist on type &#39;OperatorFunction&lt;Product[], ParamMap&gt;&#39;</a></p>
+
+<p><a href="https://stackoverflow.com/questions/56813626/property-subscribe-does-not-exist-on-type-operatorfunctionunknown-any">Property &#39;subscribe&#39; does not exist on type &#39;OperatorFunction&lt;unknown, any&gt;&#39;</a></p>
+
+<hr>
+
+<p><strong>rest-api.service.ts</strong></p>
+
+<pre><code>specificObjectRequest(ids: string[]): Observable&lt;any&gt; {
+  var idString = ids.join(); 
+  const url = `${ApiServerUrl}/media_objects?ID=${idString}`;
+  console.log("requesting from url: " + url);...(truncated, removed 245 chars)</code></pre>
+
+<p>I created this request using the official documentation <a href="https://ionicframework.com/docs/native/http" rel="nofollow noreferrer">https://ionicframework.com/docs/native/http</a> and this tutorial </p>
+
+<p><strong>filter.page.ts</strong></p>
+
+<pre><code>async requestMapTags(topic: string){
+    await this.api.tagRequest(topic).subscribe(res =&gt; {  //Property 'subscribe' does not exist on type 'OperatorFunction&lt;Response, {}&gt;'
+      console.log(...(truncated, removed 96 chars)</code></pre>
+
+<p><strong>Error Message:</strong></p>
+
+<pre><code>[ng] ERROR in src/app/filter/filter.page.ts(89,35): error TS2339: Property 'subscribe' does not exist on type 'OperatorFunction&lt;Response, {}&gt;'.
+</code></pre>
+
+<p>From what I have read, it's a conflict between Promises and rxjs.</p>
+
+<p><strong>Question:</strong>
+What do I need to change to get this working? Is there a way to add the required 'pipe' function in my code in order for it to work?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-10-21 11:13:57) [OTHER] Where is tagRequest function ? Also why you only use only return in specificObjectRequest ?
+- (2019-10-21 11:16:17) [ASKER] I added the tagRequest
+
+[ACCEPTED ANSWER]
+<p>using promises here seems unnecessary, you can do it without more easily </p>
+
+<pre><code>import { of } from 'rxjs';
+
+tagRequest(topic: string){
+    var url = `${ApiServerUrl}/tags?topic=${topic}`;
+    url = encodeURI(url);
+    return of(this.http.get(url, {}, {})).pipe(map(res =&gt; res.d...(truncated, removed 244 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-10-21 11:23:47) [ASKER] Is there no need to add the async in front of the requestMapTags?
+- (2019-10-21 11:26:34) [OTHER] no there is no need as you don't use Promises here, because async/await is only for Promises
+- (2019-10-21 11:54:35) [ASKER] Your code worked, the only problem is that Im getting is that res is a string, but I want it to be in a json format, is there any way I can parse it in the code? (Thanks anyways :))
+- (2019-10-21 12:06:36) [OTHER] what you mean saying string, is there object inside string ? or is it just string value ?, and what `res` do you mean?, `res` inside `tagRequest` or `requestMapTags` ?, actually backend should send it in correct format
+- (2019-10-21 12:10:42) [ASKER] the backend sends it in the correct "json" format, for some reason, res is in a string format when it arrives a the needed function, I solved the problem for now by adding JSON.parse(res)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-10-21 11:19:32)
+<p>Your <code>tagRequest()</code> need to have a return value as an <code>Observable</code>  not <code>OperatorFunction&lt;Response, {}&gt;</code> ;</p>
+
+<p>So try something like this :</p>
+
+<pre><code>import { from } from 'rxjs';
+
+tagRequest(topic: string){
+    var url = `${ApiServerUrl}/tags?topic=${topic}`;
+    url = encodeURI(url);
+    console.log("requesting from url: " + url);
+    return from(...(truncated, removed 33 chars)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2019-10-21 11:56:18) [ASKER] I used a combination of your code and Artyom Amiryans code and it worked, thank you! Same question here, is there any way I can parse the response into a json? Since im getting a res in a string format
+  - (2019-10-22 10:00:06) [OTHER] Sure you can use `res.json()` to get JSON version
+
+[EDIT EVENTS] (limited)
+- (2019-10-21 11:16:07) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

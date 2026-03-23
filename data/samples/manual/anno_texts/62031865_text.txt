@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 62031865
+- Tags: <python><selenium>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Selenium: Message: invalid argument: invalid 'sameSite'
+
+<p>When I'm trying to import cookies from json to selenium, I got the error 
+<code>selenium.common.exceptions.InvalidArgumentException: Message: invalid argument: invalid 'sameSite'</code></p>
+
+<p>Why is this problem happens and how should I fix it?
+Edit: This is my code</p>
+
+<pre><code>from selenium import webdriver
+
+cookies = [
+{
+    "domain": ".facebook.com",
+    "hostOnly": False,
+    "httpOnly": False,
+    "name": "act",
+    "path": "/",
+    "sameSite": "lax",
+    "secure": True...(truncated, removed 244 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-05-26 21:54:58) [OTHER] Code trials please....
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-07-23 03:12:55)
+<p>The problem is cause by the argument 'sameSite' in your cookie.</p>
+<p>There are several rules on this parameter, and it's format and rules will update by new chrome version.
+Basically, it's a value recording same-site / cross-site for some security reason - more details see the websites below:</p>
+<ol>
+<li><a href="https://adzerk.com/blog/chrome-samesite/" rel="nofollow noreferrer">SameSite Cookie Attribute: What It Is And Why It Matters</a></li>
+<li><a href="https://www.chromium.org/updates/same-site" rel="nofollow noreferrer">Chrome same-site update</a></li>
+</ol>
+<p>After all, the simple way to solve this problem is to pop this 'sameSite'</p>
+<p>Which be adding</p>
+<pre><code>cookies[0] = cookies[0].pop('sameSite')
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-05-27 01:57:55) [ASKER] target=question
+- (2020-07-23 03:19:28) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

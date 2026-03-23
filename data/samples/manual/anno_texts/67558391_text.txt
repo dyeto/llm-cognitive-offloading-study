@@ -1,0 +1,69 @@
+Thread metadata:
+- QuestionId: 67558391
+- Tags: <c++><macos><curl><apple-m1>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Linking to curl from C++ on M1 Mac - undefined symbols for arm64
+
+<p>I have an existing project that was on Windows and Linux. I recently got a mac for the first time and I am trying to set it up for C++ development but I'm having an issue linking to curl I believe.</p>
+<p>From what I've seen, curl supports the M1 arm based chip via homebrew which I installed using <code>homebrew install curl</code>.</p>
+<p>Below is my make file</p>
+<pre><code>SOURCES = DataDogStatsD.cpp DDEvent.cpp Helpers.cpp
+
+lib_name = libDataDogStatsD.so.1.1.0.5
+
+curl_include = /usr/local/include/curl
+rapidjson_inc_path = /usr/local/include/rapidjson
+
+OBJECTS = $(SOURC...(truncated, removed 243 chars)</code></pre>
+<p>When I run make, I get the following:</p>
+<pre><code>g++ -fpic -c DataDogStatsD.cpp DDEvent.cpp Helpers.cpp -Wall -g -Iinclude -std=c++11 -I/usr/include -I/usr/local/include/curl -I/usr/local/include/rapidjson &gt; depend
+g++ -shared -Wl,-install_name,l...(truncated, removed 246 chars)</code></pre>
+<p>I've tried setting the -arch to x86_64 as a test on on the LDFLAGS and it then successfully compiles and creates the library, but I don't really see that I should need to build x86_64 when it should be built for M1, and therefore be quicker as it won't have to go through Rosetta.</p>
+<p>If I run <code>lipo -info /opt/homebrew/opt/curl/bin/curl</code> to check the architecture of the library I get the following:</p>
+<p><code>Non-fat file: /opt/homebrew/opt/curl/bin/curl is architecture: arm64</code></p>
+<p>So curl looks to be correct so not sure why I'm getting error undefined symbols for arm64</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I don't see any reference to the <code>curl</code> library in your makefile.  To rectify this, you (probably) need to add <code>-lcurl</code> to your <code>LDFLAGS</code>.</p>
+<p>Also, <code>/opt/homebrew/opt/curl/bin/curl</code> is the curl executable, not the library.  That is (probably) <code>/opt/homebrew/opt/curl/lib/libcurl.dylib</code></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-05-16 19:54:39) [ASKER] Thanks I'll double check but this is from a working project so be a bit confused if it is because I am missing something in the make file. Also as well, if that was the reason (not saying it isn't) why does doing -arch x86_64 in the LDFLAGS ...[TRUNCATED, removed 114 chars]
+- (2021-05-16 19:58:45) [OTHER] I can't really answer any of that.  I'm just going by what I see in your post.  Disclaimer: I'm not a MAKE expert.
+- (2021-05-16 20:51:18) [ASKER] You were right, it was because I was missing -lcurl.  Think I found why it worked previously, I had -L/usr/lib64 and that was in the search path so I think it always found it even though I didn't explicitly tell it. Odd why it says undefine ...[TRUNCATED, removed 72 chars]
+- (2023-08-24 03:38:02) [OTHER] OP has link flag `-L/opt/homebrew/opt/curl/lib`, and -lcurl may point to the system curl, rather than the curl they built...
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2022-10-08 06:16:22) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

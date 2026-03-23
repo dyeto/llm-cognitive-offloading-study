@@ -1,0 +1,74 @@
+Thread metadata:
+- QuestionId: 65379740
+- Tags: <c++>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+string_view to const reference string gets invalidated
+
+<p>I came across this simple code today.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+#include &lt;unordered_map&gt;
+#include &lt;vector&gt;
+
+int main(int argc, char* argv[]) {
+  std::unordered_map&lt;std::s...(truncated, removed 245 chars)</code></pre>
+<p>Basically, vector is created with the element of the map. The thing is that it instead converts the string to string_view when inserting to the vector. I thought this would be okay as we are using const string reference to construct string_view, and the string will be available throughout the lifespan of the vector.</p>
+<p>But when I checked the output, it showed seemingly corrupted data.</p>
+<pre><code>�/�U.�Usfdasdfdfjlkdasjfaslkfjaskdljflaskdfjdaslkfjasdlkfjasdlj
+�/�U.�Usfjalskdfjlkdasjfaslkfjaskdljflaskdfjdaslkfjasdlkfjasdlj
+@/�U.�Ukdfjlkdasjfaslkfjaskdljflaskdfjdaslkfjasdlkfjasdlj
+�/�U.�Usfjalsk...(truncated, removed 155 chars)</code></pre>
+<p>I guess string_view in the vector no longer points to the proper element. But why this has happend? I assumed that the unordered_map would be immutable while iterating so the address of the key element would not have changed.</p>
+<p>Godbolt link : <a href="https://godbolt.org/z/dePdv5" rel="nofollow noreferrer">https://godbolt.org/z/dePdv5</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-12-20 12:22:22) [ASKER] https://godbolt.org/z/dePdv5
+- (2020-12-20 12:22:45) [OTHER] Wouldn't `std::make_pair` make a copy of the string, and then vec store a reference to the copy?
+- (2020-12-20 12:24:45) [ASKER] ahhh. So when I fixed it to `vec.push_back(std::make_pair(std::string_view(s), i));`, it fixed it.
+
+But I wonder how would this not be a default behavior?
+- (2020-12-20 12:25:20) [OTHER] It works much better with `emplace_back` and without `make_pair`: [**Live Demo on coliru**](https://coliru.stacked-crooked.com/a/d9baf994a1369ddf) ;-)
+
+[ACCEPTED ANSWER]
+<p>Using <code>make_pair</code> you generate a temporary object of type <code>std::pair&lt;std::string, int&gt;</code>. I would expect the conversion to <code>std::pair&lt;std::string_view, int&gt;</code> to throw an error, but apparently it works.</p>
+<p>Anyhow,  <code>std::string_view</code> is non-owning, so as soon as the temporary object is destroyed (at the end of the line <code>;</code>) it becomes dangling.</p>
+<p>You shouldn't make a new pair. Try <code>emplace_back</code> with the key and value.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-12-20 12:28:41) [ASKER] cool. I have been told to avoid emplace_back as it might call the unexpected ctor. But I guess this is the only case I find it useful :P
+- (2020-12-20 12:35:00) [OTHER] The conversion exists because `std::string` to `std::string_view` is an implicit conversion. You kinda see why people were "upset" about that decision.
+- (2020-12-20 13:06:11) [OTHER] @passerby seriously? I think I'm joining the "upset club" now.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-12-20 12:18:18) [OTHER] target=question
+- (2020-12-20 12:26:27) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

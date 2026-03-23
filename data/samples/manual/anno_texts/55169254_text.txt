@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 55169254
+- Tags: <python><tornado>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Can't uninstall Tornado with pip
+
+<p>I installed Tornado
+sudo easy_install tornado</p>
+
+<p>then it got a lot of syntax errors.</p>
+
+<p>I want to uninstall Tornado
+pip uninstall tornado</p>
+
+<p>Then it asks: 
+Uninstalling tornado-6.0.1:
+  Would remove:
+    /Library/Python/2.7/site-packages/tornado-6.0.1-py2.7-macosx-10.13-intel.egg
+Proceed (y/n)? </p>
+
+<p>I typed y,</p>
+
+<p>then it says</p>
+
+<p>Exception:
+Traceback (most recent call last):
+  File "/Library/Python/2.7/site-packages/pip-18.0-py2.7.egg/pip/_internal/basecommand.py", line 141, in main
+    status = self.run(options, args)
+...</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-03-14 18:07:13) [OTHER] follow the solution form [here](https://stackoverflow.com/questions/1231688/how-do-i-remove-packages-installed-with-pythons-easy-install)
+- (2019-03-16 17:25:49) [ASKER] Thank you so much, @prashantrana
+- (2019-03-16 21:29:51) [OTHER] Possible duplicate of [How do I remove packages installed with Python's easy\_install?](https://stackoverflow.com/questions/1231688/how-do-i-remove-packages-installed-with-pythons-easy-install)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-03-14 18:07:43)
+<p>Try to uninstall it with "easy_install -m tornado"</p>
+
+[Other Answer 1 Comments]
+  - (2019-03-14 18:09:40) [ASKER] error: can't create or remove files in install directory
+
+The following error occurred while trying to add or remove files in the
+installation directory:
+
+    [Errno 13] Permission denied: '/Library/Python/2.7/site-packages/test-easy-instal ...[TRUNCATED, removed 17 chars]
+  - (2019-03-14 18:13:23) [OTHER] try it with sudo
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

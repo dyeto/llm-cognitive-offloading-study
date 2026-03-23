@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 63177681
+- Tags: <python><docker><fastapi><uvicorn>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+is there a difference between running fastapi from uvicorn command in dockerfile and from pythonfile?
+
+<p>I am running a fast api and when i was developing i had the following piece of code in my app.py file</p>
+<p>code in app.py:</p>
+<pre><code>import uvicorn
+
+
+if __name__==&quot;__main__&quot;:
+    uvicorn.run(&quot;app.app:app&quot;,host='0.0.0.0', port=4557, reload=True, debug=True, workers=3)
+</code></pre>
+<p>so i was about to run <code>CMD [&quot;python3&quot;,&quot;app.py&quot;]</code> in my Dockerfile.</p>
+<p>on the fastapi example they did something like this :</p>
+<pre><code>CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;80&quot;]
+</code></pre>
+<p>I want to know what is the difference between these two methods as i think both of them will work.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<h3>Update (on 2022-12-31)</h3>
+<p>As an update from <em>@Marcelo Trylesinski</em>, from <a href="https://github.com/encode/uvicorn/releases/tag/0.19.0" rel="noreferrer">uvicorn <code>v 0.19.0</code></a>, the <code>--debug</code> flag was removed (Ref <a href="https://github.com/encode/uvicorn/pull/1640" rel="noreferrer">#1640</a>).</p>
+<hr />
+<p><strong>No, there is no difference.</strong></p>
+<p>The commadline run method (<code>uvicorn app.main:app</code>) and executing the app.py using python command (<code>python app.py</code>) are the same. Both methods are calling the <a href="https://github.com/encode/uvicorn/blob/918722aef95de009fa20de7701286696455f0440/uvicorn/main.py#L342" rel="noreferrer"><strong><code>uvicorn.main.run(...)</code></strong></a> function under the hood.</p>
+<p>In other words, the <strong><code>uvicorn</code></strong> command is a <em>shortcut</em> to the <strong><code>uvicorn.run(...)</code></strong> function.</p>
+<p>So, in your case the function call</p>
+<pre><code>uvicorn.run(&quot;app.app:app&quot;,host='0.0.0.0', port=4557, reload=True, debug=True, workers=3)
+</code></pre>
+<p>can be done by uvicorn commandline as,</p>
+<pre><code>uvicorn app.app:app --host 0.0.0.0 --port 4557 --reload --debug --workers 3
+</code></pre>
+<hr />
+<h2>Side Notes</h2>
+<p>The <em><strong>--debug</strong></em> option is hidden from the <a href="https://www.uvicorn.org/#command-line-options" rel="noreferrer">command line options help page</a>, but it can be found in the <a  ...[TRUNCATED, removed 278 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2022-12-31 14:54:18) [OTHER] The `--debug` option no longer exists, the answer can be updated. ~ maintainer of uvicorn here.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=7, created_at=2020-07-30 18:50:08)
+<p>The answer is <strong>no</strong>. There will be no difference in app, deploying with <strong>Docker</strong> just making it <strong>easier</strong>, without Docker you need to run it with <strong>ASGI</strong> compatible server like Uvicorn, also you might want to set up some tooling to make sure it is restarted automatically if it stops or crashes. Instead of trying to handle it manually, a Docker image can handle all these jobs automatically.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-07-30 20:22:39) [OTHER] target=answer
+- (2020-07-31 12:50:42) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

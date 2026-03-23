@@ -1,0 +1,100 @@
+Thread metadata:
+- QuestionId: 76202581
+- Tags: <reactjs><react-hooks><solana><metaplex><alchemy>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to get Solana Nfts for owner with Metaplex in React? (Error: 410)
+
+<p>I try to get Solana Nfts for owner with Metaplex Javascript SDK but the request gives me the following response:</p>
+<pre><code>Error: 410 Gone: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;error&quot;:{&quot;code&quot;: 410, &quot;message&quot;:&quot;The RPC call or parameters have been disabled.&quot;}
+</code></pre>
+<p>I use React-js framework with hooks.
+I can't migrate to Next-js and I don't use typescript.</p>
+<p>This is the function that i call. It's a standard function and I copied it from Web:</p>
+<pre><code>const getNftsForOwnerByAddressAndChainNameSolana = async (address, chainName) =&gt; {
+  const connection = new Connection(clusterApiUrl(chainName), &quot;confirmed&quot;);
+  const keypair = Keypair.ge...(truncated, removed 243 chars)</code></pre>
+<p>Where
+chainName = &quot;mainnet-beta&quot;;
+and address is a real Solana address, that I can explore on official Solana website.</p>
+<p>This is the response:</p>
+<pre><code>Error: 410 Gone: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;error&quot;:{&quot;code&quot;: 410, &quot;message&quot;:&quot;The RPC call or parameters have been disabled.&quot;}
+</code></pre>
+<p>I tried to connect to the cluster &quot;devnet&quot;. so, chainName = &quot;devnet&quot;;
+The request has a success response (empty array, no nfts) and the program works, but i need to connect to the cluster &quot;mainnet-beta&quot;, because nfts are there.</p>
+<p>I also tried this function, that uses Alchemy Api Key:</p>
+<pre><code>const getNftsForOwnerByAddressAndChainNameSolana = async (address) =&gt; {
+  const rpc = &quot;https://solana-mainnet.g.alchemy.com/v2/&lt;ALCHEMY_API_KEY&gt;&quot;;
+  const connection = new Connectio...(truncated, removed 241 chars)</code></pre>
+<p>And it returns an empty array.</p>
+<p>You can see that there are nfts on mainnet-beta cluster:
+<a href="https://explorer.solana.com/address/5VRrCiaczvcHUoRUFz7ZXzR1zpGSCBbU7rndFRYdAFYC/tokens" rel="nofollow noreferrer">https://explorer.solana.com/address/5VRrCiaczvcHUoRUFz7ZXzR1zpGSCBbU7rndFRYdAFYC/tokens</a></p>
+<p>I searched a lot on web but i didn't find a solution.</p>
+<p>How to solve this? Is it possible?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2023-05-09 05:26:48)
+<p>Your code is most likely not even wrong.</p>
+<p><code>410 Gone</code> means that the RPC that you are using is not offering the function call that findAllByOwner is using.</p>
+<p>Please try using a different RPC to solve this. E.g. Quicknode and <a href="https://extrnode.com/" rel="nofollow noreferrer">extrnode</a> are working fine for me.</p>
+
+[Other Answer 1 Comments]
+  - (2023-05-13 09:24:52) [ASKER] Thanks for reply.
+I tried this:
+
+`const rpc = "https://solana-mainnet.rpc.extrnode.com";`
+
+but the result is an empty array.
+I also tried this:
+
+`const rpc = "https://solana-mainnet.rpc.extrnode.com/5VRrCiaczvcHUoRUFz7ZXzR1zpGSCBbU7rndFRYdA ...[TRUNCATED, removed 129 chars]
+
+[Other Answer 2] (score=0, created_at=2023-05-10 12:56:52)
+<p>It has changed. Here is how I do it. It gets the json file info you need to use the metadata.</p>
+<pre><code>import { useConnection, useWallet } from &quot;@solana/wallet-adapter-react&quot;;
+import { Metaplex, walletAdapterIdentity, FindNftsByOwnerOutput, Metadata, JsonMetadata } from &quot;@metaplex-founda...(truncated, removed 246 chars)</code></pre>
+
+[Other Answer 2 Comments]
+  - (2023-05-13 09:36:39) [ASKER] Thanks for reply.
+I tried but it doesn't work.
+Where can i insert the address? How to setup the owner?
+I don't use wallets plugins like Metamask or others and i don't use typescript.
+  - (2023-05-16 04:41:30) [OTHER] It looks like you don’t have an RPC provider connected. You can get a free one from Alchemy that provides more than enough service for your project. Have you created an account with them?
+  - (2023-05-22 12:44:28) [ASKER] Yes, I have. I have Alchemy Api Key too in Solana network.
+  - (2023-09-18 18:31:47) [OTHER] findAllByOwner pulls 50 NFTs, is there a way to pull more?
+
+[EDIT EVENTS] (limited)
+- (2023-05-13 09:37:54) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

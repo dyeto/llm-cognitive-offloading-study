@@ -1,0 +1,75 @@
+Thread metadata:
+- QuestionId: 78404154
+- Tags: <javascript><reactjs><react-hooks><eslint>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Enforce naming convention of useState destructured variables [foo, setFoo]?
+
+<p>When using the <code>useState</code> hook, typically the two destructured array variables take the form: <code>foo</code> and <code>setFoo</code>.</p>
+<p>Some examples that deviate from this template are:</p>
+<pre class="lang-js prettyprint-override"><code>const [foo, setfoo] = useState();    
+const [foo, updateFoo] = useState();    
+const [foo, fooSetter] = useState();    
+</code></pre>
+<p>During code review, I would recommend the above examples be changed to:</p>
+<pre class="lang-js prettyprint-override"><code>const [foo, setFoo] = useState();    
+</code></pre>
+<p>Is there a way of statically checking (ESLint) for this situation?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Yes, via <a href="https://github.com/jsx-eslint/eslint-plugin-react" rel="nofollow noreferrer">eslint-plugin-react</a></p>
+<p>The rule you want is this one: <a href="https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/hook-use-state.md" rel="nofollow noreferrer">https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/hook-use-state.md</a></p>
+<p>From the docs:</p>
+<blockquote>
+<p>This rule checks whether the value and setter variables destructured from a React.useState() call are named symmetrically.</p>
+</blockquote>
+<p>Correct example:</p>
+<pre><code>import React from 'react';
+export default function useColor() {
+  // useState call is destructured into value + setter pair whose identifiers
+  // follow the [thing, setThing] naming convention
+  cons...(truncated, removed 70 chars)</code></pre>
+<p>In your config:</p>
+<pre><code>...
+&quot;react/hook-use-state&quot;: [&lt;enabled&gt;, { &quot;allowDestructuredState&quot;: &lt;boolean&gt; }]
+...
+</code></pre>
+<p>If for some reason you didn't want to use a third-party plugin, the code is available to inspect, and you could write your own rule.</p>
+<p>Definitely better than having to police it during code review :)</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-04-29 17:20:58) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

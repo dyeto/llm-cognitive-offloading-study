@@ -1,0 +1,82 @@
+Thread metadata:
+- QuestionId: 78797187
+- Tags: <python><huggingface-transformers><huggingface><huggingface-tokenizers>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+BertTokenizer vocab_size remains unchanged after adding tokens
+
+<p>I am using HuggingFace <code>BertTokenizer</code> and adding some tokens to it. Here are the codes:</p>
+<pre><code>from transformers import BertTokenizer
+
+tokenizer = BertTokenizer.from_pretrained('fnlp/bart-base-chinese')
+print(tokenizer)
+</code></pre>
+<p>which outputs:</p>
+<pre><code>BertTokenizer(name_or_path='fnlp/bart-base-chinese', vocab_size=51271, model_max_length=1000000000000000019884624838656, is_fast=False, padding_side='right', truncation_side='right', special_tokens={'...(truncated, removed 245 chars)</code></pre>
+<p>The vocabulary size is 51271. I add a token using <code>.add_tokens()</code> function:</p>
+<pre><code>tokenizer.add_tokens([&quot;new_token&quot;])
+</code></pre>
+<p>and it returns the number of added tokens, which is <code>1</code>. If I execute the above line one more time, it will return <code>0</code>, proving the token is indeed added to the tokenizer.</p>
+<p>But I print the <code>tokenizer.vocab_size</code>, which is still 51271, the same as before. However, the <code>len(tokenizer)</code> is 51272, added 1.</p>
+<p>How do I update the number of <code>vocab_size</code> after adding the new tokens (and save as a new tokenizer)?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2024-07-26 21:01:10)
+<p><a href="https://huggingface.co/docs/transformers/en/main_classes/tokenizer#transformers.PreTrainedTokenizer.add_tokens" rel="nofollow noreferrer">Here's the documentation for <code>add_tokens</code> function.</a></p>
+<blockquote>
+<p>If the new tokens are not in the vocabulary, they are added to it with indices starting from length of the current vocabulary and and will be isolated before the tokenization algorithm is applied. Added tokens and tokens from the vocabulary of the tokenization algorithm are therefore not treated in the same way.</p>
+</blockquote>
+<p>Hence, what you are seeing is the expected behaviour. Added tokens and tokens from the original vocabulary are deliberately isolated. From the documentation, to add a new token and use it with the model you will need to:</p>
+<ol>
+<li>Call <code>add_tokens([&quot;new_token&quot;])</code> to add the new tokens.</li>
+<li>For the tokens to actually be usable with its model, you will need to resize the model's token embedding matrix, as it will now be a different size.</li>
+</ol>
+<pre><code>from transformers import (
+    BertTokenizer,
+    BartForConditionalGeneration,
+    Text2TextGenerationPipeline,
+)
+
+tokenizer = BertTokenizer.from_pretrained(&quot;fnlp/bart-base-chinese&quot;)
+model...(truncated, removed 245 chars)</code></pre>
+<p>and to save tokenizer (you may want to save the model too)</p>
+<pre><code># to load back in, call from_pretrained with the paths to the folders.
+tokenizer.save_pretrained(&quot;./tokenizer ...[TRUNCATED, removed 866 chars]
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 62115641
+- Tags: <javascript><windows><visual-studio-code><configuration><eslint>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+ES lint init setup not shown VS Code Windows OS
+
+<p>I trying to set up the Eslint in VS Code IDE, however after installing the eslint dependency,
+by <code>$ npm install eslint --save-dev</code> command then 
+executing the below command for configuration</p>
+
+<pre><code>$ ./node_modules/.bin/eslint --init
+</code></pre>
+
+<p>getting the following error, what is the problem?</p>
+
+<blockquote>
+  <p>eslint : File \AppData\Roaming\npm\eslint.ps1 cannot be
+  loaded because running scripts is disabled on this system. For more
+  information, see  about_Execution_Policies at
+  https:/go.microsoft.com/fwlink/?LinkID=135170. At line:1 char:1
+  + eslint --init
+  + ~~~~~~
+      + CategoryInfo          : SecurityError: (:) [], PSSecurityException<br>
+      + FullyQualifiedErrorId : UnauthorizedAccess</p>
+</blockquote>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>In your powershell you might need to execute </p>
+
+<pre><code>Set-ExecutionPolicy RemoteSigned
+</code></pre>
+
+<p>Try</p>
+
+<pre><code>npx eslint --init
+</code></pre>
+
+<p>Also what is the output with </p>
+
+<pre><code>npm run eslint --init
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-05-31 11:52:20) [OTHER] Also this link might be helpful https://stackoverflow.com/questions/4037939/powershell-says-execution-of-scripts-is-disabled-on-this-system
+- (2020-05-31 12:04:38) [ASKER] Thanks you so much.Now I can able to configure.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

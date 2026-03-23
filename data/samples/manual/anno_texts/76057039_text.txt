@@ -1,0 +1,91 @@
+Thread metadata:
+- QuestionId: 76057039
+- Tags: <javascript><node.js><express>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Changes to process module in one file don't show up in another
+
+<p>The <code>process</code> module in <code>NodeJS</code> doesn't seem to be global. In other words, the changes I make to it in one module don't show up in other modules.</p>
+<p>I wrote a small piece of code to confirm demo my findings. Here is the code:</p>
+<p><em>server.js</em></p>
+<pre><code>import app from &quot;./app.js&quot;;
+ 
+process.on(&quot;uncaughtException&quot;, (err) =&gt; {
+  console.log(&quot;UNCAUGHT EXCEPTION: shutting down ...&quot;);
+  console.log(err.name, err.message);...(truncated, removed 170 chars)</code></pre>
+<p><em>app.js</em></p>
+<pre><code>import express from 'express'
+ 
+const app = express();
+ 
+console.log(y)    
+ 
+export default app;
+</code></pre>
+<p>When I run the code with <code>node server.js</code>, I get a following error:</p>
+<pre><code>file:///tmp/node-test/app.js:5
+console.log(y);
+            ^
+ 
+ReferenceError: y is not defined
+    at file:///tmp/node-test/app.js:5:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:193:...(truncated, removed 4 chars)</code></pre>
+<p>However when I move a line <code>console.log(y)</code> into <code>server.js</code> I get an error that looks like this:</p>
+<pre><code>UNCAUGHT EXCEPTION: shutting down ...
+ReferenceError y is not defined
+</code></pre>
+<p>Which is what I expected to see when <code>console.log(y)</code> was in <code>app.js</code>.</p>
+<p>It looks like changes I made in <code>server.js</code> with respect to process don't show up in <code>app.js</code>. I tried to find an answer online, but came up empty. My search foo wasn't good enough.</p>
+<p>Does anyone know what's going on and how do I fix it? Because of coding standards I cannot use <code>require</code>, I must use <code>import</code></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>When you start your program with this command:</p>
+<pre><code>node server.js
+</code></pre>
+<p>Then what happens is that <code>server.js</code> got compiled (so if it had a syntax error even at the end of the program by adding something obviously impossible to parse, like closing parens without opening ones like <code>))))</code> then it would end at this point with error <code>Uncaught SyntaxError: Unexpected token ')'</code> or something like this. But syntax is fine. Who knows, a global variable <code>y</code> could be defined at the time it is actually executed.</p>
+<p>Then, there is an import:</p>
+<pre class="lang-js prettyprint-override"><code>import app from &quot;./app.js&quot;;
+</code></pre>
+<p>So now the <code>app.js</code> gets compiled. It is syntactically ok so it is executed. Only <strong>after</strong> it is executed then the rest of <code>server.js</code> could continue being executed. But <code>app.js</code> references a reference to <code>y</code> that is not defined, so the exception is thrown and the entire process exits.</p>
+<p>This is the end of executing anything. So nothing below the import in file <code>server.js</code> gets executed (you can confirm it by adding console logs below the import), <strong>including the <code>process.on()</code> command</strong>.</p>
+<p><strong>Note:</strong></p>
+<p>For using ES modules (with <code>import</code>) the order of execution is:</p>
+<ol>
+<li>you run <code>node foo</code></li>
+<li><code>foo.js</code> has `impo ...[TRUNCATED, removed 1786 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-04-19 19:57:41) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

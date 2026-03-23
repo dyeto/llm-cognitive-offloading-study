@@ -1,0 +1,91 @@
+Thread metadata:
+- QuestionId: 61130148
+- Tags: <python><enums>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Add Enum attributes dynamically
+
+<p>First of, I know Enum in Python are immutable.</p>
+
+<p>I'm trying to get an enum that has each month as an attribute and also other enum values, for example:</p>
+
+<pre class="lang-py prettyprint-override"><code>class SalesFilter(str, enum.Enum):
+    this_month = 'this_month'
+    last_month = 'last_month'
+
+    this_year = 'this_year'
+    last_year = 'last_year'
+
+    jan = 'jan'
+    feb = 'feb'
+    mar = 'mar'...(truncated, removed 145 chars)</code></pre>
+
+<p>I wonder if there's a way to generate those months dynamically, I'd like to do something like:</p>
+
+<pre class="lang-py prettyprint-override"><code>import calendar
+
+months = [m.lower() for m in list(calendar.month_abbr)[1:]]
+
+class SalesFilter(str, enum.Enum):
+    this_month = 'this_month'
+    last_month = 'last_month'
+
+    this_year = 'this_year...(truncated, removed 92 chars)</code></pre>
+
+<p>Is there a way to do that? Maybe with metaclasses, but I'm not sure where to start.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-04-09 21:31:01) [OTHER] You can add those month attributes to the `SalesFilter` class _after_ defining the basic class — i.e. after and outside the `class` definition.
+- (2020-04-09 22:32:19) [OTHER] Which of those should be enum members and which should be plain attributes?
+- (2020-04-09 22:53:12) [ASKER] @martineau That didn't work, cause the attributes are not Enum values so you cannot compare say:
+
+`
+x = SalesFilter.jan
+
+x == SalesFilter.jan  # False cause now x is a string
+`
+
+[ACCEPTED ANSWER]
+<p>The most Pythonic way is using <a href="https://docs.python.org/3/library/enum.html#functional-api" rel="nofollow noreferrer">Functional API</a>.</p>
+<pre class="lang-py prettyprint-override"><code>import calendar
+from enum import Enum
+
+# Any iterator of (name, value) pairs. Dictionary is one possible example.
+months = {}
+
+for m in list(calendar.month_abbr)[1:]:
+    months[m.lower()] = m.lower()...(truncated, removed 843 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-04-10 03:16:16) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

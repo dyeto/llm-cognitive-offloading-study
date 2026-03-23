@@ -1,0 +1,121 @@
+Thread metadata:
+- QuestionId: 57201812
+- Tags: <python><pandas><dataframe><random>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Pandas: select value from random column on each row
+
+<p>Suppose I have the following Pandas DataFrame:</p>
+
+<pre class="lang-py prettyprint-override"><code>df = pd.DataFrame({
+    'a': [1, 2, 3],
+    'b': [4, 5, 6],
+    'c': [7, 8, 9]
+})
+</code></pre>
+
+<pre><code>    a   b   c
+0   1   4   7
+1   2   5   8
+2   3   6   9
+
+</code></pre>
+
+<p>I want to generate a new <code>pandas.Series</code> so that the values of this series are selected, row by row, from a random column in the DataFrame. So, a possible output for that would be the series:</p>
+
+<pre><code>0    7
+1    2
+2    9
+dtype: int64
+</code></pre>
+
+<p>(where in row 0 it randomly chose 'c', in row 1 it randomly chose 'a' and in row 2 it randomly chose 'c' again).</p>
+
+<p>I know this can be done by iterating over the rows and using <code>random.choice</code> to choose each row, but iterating over the rows not only has bad performance but also is "unpandonic", so to speak. Also, df.sample(axis=1) would choose whole columns, so all of them would be chosen from the same column, which is not what I want. Is there a better way to do this with vectorized pandas methods?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>May be something like:</p>
+
+<pre><code>pd.Series([np.random.choice(i,1)[0] for i in df.values])
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-09-26 16:18:44) [OTHER] If you need to make many columns like this, I found this to be much more efficient: `newdf = df.apply(lambda row : row.sample(n=10000, replace=True).values, axis=1, result_type="expand")`
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=5, created_at=2019-07-25 12:30:47)
+<p>Here is a fully vectorized solution. Note however that it does not use Pandas methods, but rather involves operations on the underlying numpy array.</p>
+
+<pre><code>import numpy as np
+
+indices = np.random.choice(np.arange(len(df.columns)), len(df), replace=True)
+</code></pre>
+
+<p>Example output is <code>[1, 2, 1]</code> which corresponds to <code>['b', 'c', 'b']</code>.</p>
+
+<p>Then use this to slice the numpy array:</p>
+
+<pre><code>df['random'] = df.to_numpy()[np.arange(len(df)), indices]
+</code></pre>
+
+<p>Results:</p>
+
+<pre><code>   a  b  c  random
+0  1  4  7       7
+1  2  5  8       5
+2  3  6  9       9
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-09-26 15:38:12) [OTHER] Could you explain what this part of the syntax is doing `[np.arange(len(df)), indices]` ? I'm having trouble googling it.
+  - (2020-09-26 15:42:27) [OTHER] Also your answer gives very different distributions on my data than the answer from @jfaccioni, in ways that make me think something is wrong with this answer (I get drastically smaller means with your answer). It does run much faster thoug ...[TRUNCATED, removed 2 chars]
+  - (2020-09-29 14:39:58) [OTHER] @JosephGarvin - that syntax is slicing the 2D array, using two sequences of the same length representing row indices and column indices. Here, `np.arange(len(df))` is the row indices - in the example above it is just `[0, 1, 2]`. The random ...[TRUNCATED, removed 176 chars]
+  - (2020-09-29 14:57:36) [OTHER] @JosephGarvin - I've looped over my solution a few million times and am not seeing anything unusual in the results, at least using the small example data set in this question. If you can share a dataset (or let me know how I can generate on ...[TRUNCATED, removed 103 chars]
+
+[Other Answer 2] (score=2, created_at=2019-07-25 12:31:41)
+<p>This does the job (using the built-in module <code>random</code>):</p>
+
+<pre><code>ddf = df.apply(lambda row : random.choice(row.tolist()), axis=1)
+</code></pre>
+
+<p>or using <code>pandas sample</code>:</p>
+
+<pre><code>ddf = df.apply(lambda row : row.sample(), axis=1)
+</code></pre>
+
+<p>Both have the same behaviour. <code>ddf</code> is your Series.</p>
+
+[Other Answer 2 Comments]
+  - (2021-08-18 02:51:00) [OTHER] note that #1 can be simplified to `df.apply(random.choice, axis=1)`
+
+[EDIT EVENTS] (limited)
+- (2019-07-25 12:35:57) [OTHER] target=answer
+- (2019-07-25 13:35:45) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

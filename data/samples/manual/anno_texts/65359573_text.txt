@@ -1,0 +1,102 @@
+Thread metadata:
+- QuestionId: 65359573
+- Tags: <python><pandas><dataframe><vector><transformation>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to turn a Pandas DataFrame into a table of vectors
+
+<p>I have a two columns Pandas data frame containing a list of user_ids and some URLs they have visited. It looks like this:</p>
+<pre><code>    users   urls
+0   user1   url1
+1   user1   url3
+2   user1   url5
+3   user2   url2
+4   user2   url4
+5   user2   url5
+6   user3   url1
+7   user3   url4
+8   user3   url5
+</code></pre>
+<p>I want to create a vector representation of itself, like this:</p>
+<pre><code>        url1    url2    url3    url4    url5
+user1   1.0     NaN     1.0     NaN     1.0
+user2   NaN     1.0     NaN     1.0     1.0
+user3   1.0     NaN     NaN     1.0     1.0
+</code></pre>
+<p>I've tried different things, but keep hitting a wall. Any ideas?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-12-18 15:23:28) [OTHER] check out `pd.get_dummies(df)`. Also, don't post questions with images as inputs, it makes it harder for people to help you
+- (2020-12-18 15:24:51) [OTHER] And please do not post images. SO now allows to have nice tables in the question, formatted as text so that we can easily copy their content.
+
+[ACCEPTED ANSWER]
+<p>What you're describing is a pivot of the url column</p>
+<pre><code># Make data
+df = pd.DataFrame([
+               ['user1', 'url1'], 
+               ['user1', 'url3'], 
+               ['user1', 'url5'],
+               ['user2', 'url2'],
+               ['user2', 'url4...(truncated, removed 244 chars)</code></pre>
+<p>This puts the users column in the index, but you can use reset_index to make it a regular column again.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-12-18 15:55:44)
+<p>Recreating your problem with:</p>
+<pre><code>df = pd.DataFrame([
+               ['user1', 'url1'], 
+               ['user1', 'url3'], 
+               ['user1', 'url5'],
+               ['user2', 'url2'],
+               ['user2', 'url4'],...(truncated, removed 172 chars)</code></pre>
+<p>I applied a for loop for my solution. I am sure someone more competent than me can find a more elegant solution.</p>
+<pre><code>new_df = pd.DataFrame()
+for user in np.unique(df['users']):
+   s = pd.get_dummies(df[df['users']==user]['urls']).sum()
+   s.name = user
+   new_df = new_df.append(s)
+new_df
+        url1    url3    url5...(truncated, removed 149 chars)</code></pre>
+<p>If your want your columns to be ordered you can simply apply this:</p>
+<pre><code>new_df = pd.DataFrame(columns=np.unique(df['urls']))
+</code></pre>
+<p>Which initializes the new dataframe to have your unique urls as columns.</p>
+<pre><code>        url1    url2    url3    url4    url5
+user1   1.0     NaN     1.0     NaN     1.0
+user2   NaN     1.0     NaN     1.0     1.0
+user3   1.0     NaN     NaN     1.0     1.0
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-12-18 18:38:18) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

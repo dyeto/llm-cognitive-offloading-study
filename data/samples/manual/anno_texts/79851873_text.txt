@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 79851873
+- Tags: <python><list><csv><dictionary><file>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Using csv how to write into file, list of dictionaries that sometimes have list inside them?
+
+<p>I need to create list from CSV file (it data is movies information like title, director, and actors. Directors and actors are list while other data is just string) it look like this:</p>
+<pre><code>with open('filmy.csv', mode='r',encoding='UTF-8') as file:
+    csv_reader = csv.DictReader(file)  
+
+    data_list = []  # Main list
+    for row in csv_reader:
+        data_list.append(row)
+    for d i...(truncated, removed 244 chars)</code></pre>
+<p>Now when I close my file I need to update my 'filmy.csv' but no matter what I do I can't find solution how to save those lists of actors as it was when I open file, here is my current code for doing it:</p>
+<pre><code>    keys = data_list[0].keys()
+
+    with open('filmy.csv', 'w', newline='', encoding='UTF-8') as output_file:
+        dict_writer = csv.DictWriter(output_file, keys)
+        dict_writer.writeheader()...(truncated, removed 56 chars)</code></pre>
+<p>Here is how my csv change after opening and closing my program:</p>
+<p>How it is at first (and how it should be):</p>
+<p><a href="https://i.sstatic.net/YTdTRHx7.png" rel="nofollow noreferrer">First picture</a></p>
+<p>How it is after closing once:</p>
+<p><a href="https://i.sstatic.net/ogJW9oA4.png" rel="nofollow noreferrer">Second picture</a></p>
+<p>How it is later:</p>
+<p><a href="https://i.sstatic.net/v8QnJKVo.png" rel="nofollow noreferrer">enter image description here</a></p>
+<p>I <em>need</em> to use <code>import csv</code>, so if it's impossible to do without pandas please tell me.</p>
+<p>I don't know how to add photo here, so here is link to Google Photos: <a href="https://drive.google.com/file/d/1eeD3mtdZp58ZrD0hlRFn0mGKx_C60vcn/view?usp=sharing" rel="nofollow noreferrer">https://drive.google.com/file/d/1eeD3mtdZp58ZrD0hlRFn0mGKx_C60vcn/view?usp=sharing</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-12-20 17:22:20) [OTHER] You split Actors and Directors into subarrays. Join back these subarrays before saving.
+- (2025-12-20 18:18:50) [OTHER] Please convert images to text using a code block so it can be copy/pasted.
+- (2025-12-20 20:23:37) [OTHER] [Please do not upload images of code/data/errors.](//meta.stackoverflow.com/q/285551)
+
+[ACCEPTED ANSWER]
+<p>you need to convert the lists back to semicolon-separated strings</p>
+<pre><code>import csv
+
+with open('filmy.csv', mode='r', encoding='UTF-8') as file:
+    csv_reader = csv.DictReader(file)  
+    
+    data_list = []  # Main list
+    for row in csv_reader:
+        data_list.append...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-12-20 16:57:05) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

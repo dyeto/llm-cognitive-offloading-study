@@ -1,0 +1,73 @@
+Thread metadata:
+- QuestionId: 79731941
+- Tags: <css><r><shiny><pickerinput>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+pickerInput changes css when using different multiple argument shinyWidget
+
+<p>I'm using multiple <code>pickerInput</code> from the <code>shinyWidgets</code> packages. Some have the argument <code>multiple=FALSE</code> and some <code>multiple=TRUE</code>. Apparently this returns in different css to the dropdown menu items. I would like to have al the pickerInputs with multiple=FALSE, to have the same css and check-mark icon as the the pickerInputs with multiple=FALSE argument. Here is some simple reproducible code:</p>
+<pre><code>library(shinyWidgets)
+library(shiny)
+
+shinyApp(
+  ui = fluidPage(
+    pickerInput(
+      inputId = &quot;FALSE&quot;,
+      label = &quot;multiple = FALSE&quot;,
+      choices = c(&quot;a&quot;, &quot...(truncated, removed 245 chars)</code></pre>
+<p>Output of pickerInputs with multiple=FALSE:</p>
+<p><a href="https://i.sstatic.net/9nih7czK.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/9nih7czK.png" alt="enter image description here" /></a></p>
+<p>Output of pickerInputs with multiple=TRUE:</p>
+<p><a href="https://i.sstatic.net/4cSuOsLj.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/4cSuOsLj.png" alt="enter image description here" /></a></p>
+<p>As you can see the pickerInputs with multiple=FALSE have a blue background when the item is selected. I don't want that and would like to have the same css as the other pickerInputs with multiple=TRUE. Does anyone know how we can use the same css to these pickerInputs?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>We could use <code>choicesOpt</code> to change color and <code>pickerOptions</code> to get the tick.</p>
+<pre><code>library(shinyWidgets)
+library(shiny)
+
+choice = c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;)
+
+shinyApp(
+  
+  ui = fluidPage(
+    pickerInput(
+      inputId = &quot;FALSE&quot;,
+      l...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

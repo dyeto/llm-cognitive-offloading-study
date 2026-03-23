@@ -1,0 +1,74 @@
+Thread metadata:
+- QuestionId: 65877895
+- Tags: <node.js><google-cloud-functions><firebase-tools>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+can I make a Cloud Function that only for local Firebase Emulators?
+
+<p>I need to make a function that will be used only for Firebase emulator. I need to perform some actions to my Firestore emulators, to populate Firestore emulators using dummy data.</p>
+<p>I write this code in my <code>index.ts</code></p>
+<pre><code>exports.onlyForFirebaseSimulator = functions.https.onRequest(async (req, res) =&gt; {
+  
+  
+});
+</code></pre>
+<p>I want to make this function available when I run <code>firebase emulators:start</code> , but it will not be deployed to production when I run <code>firebase deploy</code>.</p>
+<p>I have to comment it out manually before deployment. I don't want to manually set it, because it is error prone.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I think I find the answer.</p>
+<p>I am using <a href="https://firebase.google.com/docs/functions/organize-functions#group_functions" rel="nofollow noreferrer">group functions</a> to organize multiple functions in my <code>index.ts</code> , I suggest you to read it first, otherwise you will be confused to read my <code>index.ts</code> . I am using Typescript/ES6, but the concept will be the same</p>
+<p>for 'normal' deployment, in <code>index.ts</code> will be like this</p>
+<pre><code>// Firestore triggers
+export * as users from &quot;./firestore/triggers/users/users_triggers&quot;;
+export * as users_attendedEvents from &quot;./firestore/triggers/users/attendedEvents/attended_event...(truncated, removed 244 chars)</code></pre>
+<p>and now I want to add functions that will not be deployed on production (when I run <code>firebase deploy</code> ) but will be available when emulators is running (when I run firebase emulators:start)</p>
+<p>to detect whether the emulators is running or not, we can check its  environment variable, <code>process.env.FUNCTIONS_EMULATOR</code> will be true. <a href="https://stackoverflow.com/a/63127747/9605341">check this answer</a> for more info</p>
+<p>so my full <code>index.ts</code> will be like this</p>
+<pre><code>// Firestore triggers
+export * as users from &quot;./firestore/triggers/users/users_triggers&quot;;
+export * as users_attendedEvents from &quot;./firestore/triggers/users/attendedEvents/attended_event...(truncated, removed 245 chars)</cod ...[TRUNCATED, removed 9 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-04-26 02:51:11) [ASKER] basically I combine the answer from https://stackoverflow.com/questions/67250699/how-to-make-some-lines-in-index-ts-not-executed/67250832#67250832 and also https://stackoverflow.com/questions/53185426/how-to-detect-if-environment-is-develop ...[TRUNCATED, removed 59 chars]
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-01-25 15:16:44)
+<p>If you are deploying with the <a href="https://firebase.google.com/docs/cli/targets#deploy-target-commands" rel="nofollow noreferrer">Firebase CLI deploy command</a> you could select only the functions to deploy to production by specifying the --only flag as explained on the relevant sections of the <a href="https://firebase.google.com/docs/functions/manage-functions#deploy_functions" rel="nofollow noreferrer">docs</a>: e.g. if you have three functions named addMessage, makeUppercase, and onlyForFirebaseSimulator running the following command:</p>
+<pre><code>firebase deploy --only functions:addMessage,functions:makeUppercase
+</code></pre>
+<p>will not deploy your onlyForFirebaseSimulator to production.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-01-25 01:49:47) [ASKER] target=question
+- (2021-04-26 02:57:29) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

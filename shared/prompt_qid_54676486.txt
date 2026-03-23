@@ -1,0 +1,113 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking (e.g., “I tried A/B/C”).
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 54676486
+- CreatedAt: 2019-02-13 17:51:29
+- Tags: <python><django><django-orm>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Django query chaining multiple filters
+
+<p>This is my schedule object:</p>
+<pre><code>class Schedule(Base):
+    tournament = models.ForeignKey(Tournament, on_delete=models.CASCADE, null=True)
+    first_team = models.ForeignKey(Team, related_name=&quot;first_team&quot;, on_delete=models...(truncated, removed 242 chars)</code></pre>
+<p>I want to fetch the schedules for a specific sport, for the past 30 days for tournaments which have anything other than a 0.0 bias.</p>
+<p>This is my query:</p>
+<pre><code>schedules = Schedule.objects.filter(sport=sport).filter(date__gte=date.today()).filter(
+                        date__lte=(date.today() + timedelta(days=30))).order_by(&quot;date&quot;).exclude(tourna...(truncated, removed 16 chars)</code></pre>
+<p>This doesn't work. What can I try next?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-02-13 17:53:56) [OTHER] "It doesn't work" isn't telling us what the problem is. What do you get? An error?
+- (2019-02-13 17:54:17) [ASKER] @dirkgroten it fetched an empty set
+- (2019-02-13 17:54:46) [OTHER] You're now fetching dates between today and today + 30 (15 March), so dates in the future. Is that what you want? You said you wanted dates in the past.
+- (2019-02-13 17:59:40) [OTHER] To debug this query, remove one of your criteria at a time and then check your queryset. That'll help you figure out which of the criteria is filtering out everything and leaving you with your empty set. Agree with @dirkgroten that your pro ...[TRUNCATED, removed 51 chars]
+
+[ACCEPTED ANSWER]
+<p>Your chaining filter looks like almost correct but i guess you messing with past 30 days section filtering. </p>
+
+<pre><code>schedules = Schedule.objects.filter(sport=sport).filter(date__lt=date.today()).filter(
+                        date__gte=(date.today() - timedelta(days=30))).order_by("date").exclude(tournament__bias=...(truncated, removed 5 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2019-02-13 17:58:57)
+<p>Your code is correct way of filtering (although you could merge the two <code>filter()</code> methods by comma-separating the lookups).</p>
+
+<p>The problem might be that you're now filtering for:</p>
+
+<pre><code>today() &lt;= date &lt;= today() + 30 days 
+</code></pre>
+
+<p>So if you don't have any instances with a date in the future 30 days (or today), you'll get an empty set.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=1, created_at=2019-02-13 17:59:20)
+<p>Just to be sure, you should be using <code>tz.now()</code> instead of <code>date.today()</code>, because you probably have <code>USE_TZ = True</code> (the default value).
+See the <a href="https://docs.djangoproject.com/en/2.1/topics/i18n/timezones/#naive-and-aware-datetime-objects" rel="nofollow noreferrer">django docs</a>.</p>
+
+<p>Also, you have to invert your date filters, because you are searching for 30 days into the future, not the past.</p>
+
+<pre><code>import datetime
+from django.utils import timezone as tz
+
+today = tz.localtime(tz.now()).date()
+start_date = today - datetime.timedelta(days=30)
+end_date = today
+
+schedules = Schedule.objects.exclude(t...(truncated, removed 114 chars)</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-02-13 17:53:57) [ASKER] target=question
+- (2019-02-13 18:21:27) [OTHER] target=answer
+
+Now produce the JSON only.

@@ -1,0 +1,136 @@
+Thread metadata:
+- QuestionId: 58023415
+- Tags: <php><laravel><laravel-6>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Laravel relationship is not loading in Resource?
+
+<p>I want to load the relation of order with customer but it is returning <code>null</code> in the postman<br><br>
+<a href="https://i.sstatic.net/YFUb6.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/YFUb6.png" alt="enter image description here"></a></p>
+
+<p><br>
+<strong><em>Customer Model</em></strong></p>
+
+<pre><code>&lt;?php
+
+namespace App;
+use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Ill...(truncated, removed 245 chars)</code></pre>
+
+<p><strong><em>Order Model</em></strong></p>
+
+<pre><code>&lt;?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Order extends Model
+{
+    protected $fillable = [
+            'first_name',
+            'last_name',
+            'email',...(truncated, removed 243 chars)</code></pre>
+
+<p><strong><em>Order Resource</em></strong></p>
+
+<pre><code>&lt;?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class OrderResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     *...(truncated, removed 245 chars)</code></pre>
+
+<p><strong><em>Customer Resource</em></strong></p>
+
+<pre><code>&lt;?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CustomerResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *...(truncated, removed 245 chars)</code></pre>
+
+<p>Here is the function in <code>OrderController</code> which is responsible for sending the JSON response</p>
+
+<pre><code>public function store(Request $request)
+    {
+        $validator = Validator::make($request-&gt;all(), [
+            'first_name' =&gt; ['required', 'string', 'max:10'],
+            'last_name' =&gt;...(truncated, removed 244 chars)</code></pre>
+
+<p>I want the customer details to be loaded along with the order.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-09-20 07:13:45) [OTHER] I think you have forgotten to import CustomerResource resource in your OrderResource  file.
+- (2019-09-20 07:15:37) [ASKER] You are right. I didn't up the relationship of CustomerResource in OrderResource. Even after adding it, I still get `null`.
+- (2019-09-20 07:20:15) [ASKER] I got the relationship finally. Thankyou so much for your response
+- (2019-09-30 13:10:58) [OTHER] how about this `'customer' => CustomerResource::find($this->customr_id),` ?
+- (2019-10-01 04:48:40) [ASKER] @Vipertecpro It was relationship issue as I have updated my answer
+
+[ACCEPTED ANSWER]
+<p>Somehow I managed to fix that problem. Actually the <code>ManyToOne</code> relationship function was not recognizing the <code>customers</code>. The <code>customers</code> function targets the <code>many-to-one</code> so it should be singular instead of plural according to the standards of laravel. </p>
+
+<pre><code>public function customer()
+{
+   return $this-&gt;belongsTo('App\Customer');
+}
+</code></pre>
+
+<p>Similarly in the <code>OrderController</code></p>
+
+<pre><code>$order-&gt;load(array('customer')); // &lt;- make it singular as well
+</code></pre>
+
+<p>In the <code>OrderResource</code></p>
+
+<pre><code>'customer' =&gt; new CustomerResource($this-&gt;whenLoaded('customer')), // &lt;- make it singular
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-10-01 05:30:02) [OTHER] Do yourself a favour and don't fix it _quickly_ but _sustainably_ by renaming the relation. Bad naming of methods and variables is very high on the list of problematic mistakes when it comes to maintainability. Think about reading this code ...[TRUNCATED, removed 289 chars]
+- (2019-10-01 05:42:36) [ASKER] @Namoshek I have already updated it on my side but for the future reference and to help others I have updated my answer as well.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-10-01 04:44:05) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

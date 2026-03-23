@@ -1,0 +1,56 @@
+Thread metadata:
+- QuestionId: 65379026
+- Tags: <java><project-reactor>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Reactor - handle FAIL_NON_SERIALIZED error from a Many sink
+
+<p>I have created a <code>Many</code> sink into which I produce items from multiple threads:</p>
+<pre class="lang-java prettyprint-override"><code>Sinks.Many&lt;String&gt; sink = Sinks.many().unicast().onBackpressureBuffer();
+
+// below just dummy code to simulate parallel producer
+Flux.range(1, 1000)
+        .parallel()
+        .runOn(Schedulers...(truncated, removed 366 chars)</code></pre>
+<p>By default the sink does not allow emitting items to it parallelly from many threads and throws a <code>Sinks$EmissionException</code> and states that <code>Spec. Rule 1.3 - onSubscribe, onNext, onError and onComplete signaled to a Subscriber MUST be signaled serially.</code>. Fortunately, the Reactor library offers a way to handle this so I can pass an <code>EmitFailureHandler</code> to the <code>emitNext</code> method which is basically a <code>BiPredicate</code> in which I can define whether I would like Reactor to retry emission. In the above example the code retries emission every time it encounters this failure.</p>
+<p>Is this correct way of handling this error? Is there any drawback like retries exhausting CPU or potential deadlock? Is there a more efficient way to implement this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-12-20 11:00:23) [OTHER] Have a look at [this](https://stackoverflow.com/questions/65186439/how-to-correctly-emit-values-to-sink-from-multiple-fluxes-websocketsessionrec) and [this](https://stackoverflow.com/questions/65029619/how-to-call-sinks-manyt-tryemitnext-fr ...[TRUNCATED, removed 39 chars]
+- (2020-12-20 11:09:28) [ASKER] Thanks! Those kind of answer my question.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

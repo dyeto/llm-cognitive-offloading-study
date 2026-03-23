@@ -1,0 +1,148 @@
+Thread metadata:
+- QuestionId: 57742442
+- Tags: <python><tkinter>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to get the height of a tkinter window title bar
+
+<p>I'm trying to figure out how to get the height of a tkInter window title bar but can't seem to find any info on how it's done.  </p>
+
+<p>I have tried using <code>root.geometry()</code> and it seems that <code>root.geometry()</code> only returns the size of the window content and not the total size of the window with title bar and border sizes. I have seen other people say that you need to ask the OS for those things. I was hoping to avoid this because it will make it harder to make the code platform independent. There must be a way to do this without going to the OS for this. Anyone know what it is I must do to get this info? </p>
+
+<p><strong>My system:</strong></p>
+
+<p><em>OS</em>: Linux</p>
+
+<p><em>KDE Plasma:</em> 5.16.4</p>
+
+<p><em>KDE Frameworks:</em> 5.61.0</p>
+
+<pre><code>
+import tkinter
+
+root = tkinter.Tk()
+root.geometry("250x250+100+100")
+root.update_idletasks()
+
+print('root.winfo_x() = ', root.winfo_x())
+print('root.winfo_y() = ', root.winfo_y())
+print('root.geometr...(truncated, removed 43 chars)</code></pre>
+
+<p>Test code results:</p>
+
+<pre><code>    root.winfo_x() =  100
+    root.winfo_y() =  100
+    root.geometry() =  250x250+100+100
+</code></pre>
+
+<p>The height of the window when measured with a screen ruler app is:</p>
+
+<pre><code>x=102, y=286
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-09-01 14:43:55) [ASKER] I can't find anything in that post that gets me the true width and height of a window. I need the width and height of window decorations ie (title bar, border widths) and it's content. Once I have the outer size of the window I can calculat ...[TRUNCATED, removed 11 chars]
+- (2019-09-01 15:29:30) [OTHER] Possible duplicate of [Python tk window get x, y, geometry/coordinates without top of window](https://stackoverflow.com/questions/13424598/python-tk-window-get-x-y-geometry-coordinates-without-top-of-window). Verfied, returns `(0, 22)` whic ...[TRUNCATED, removed 80 chars]
+- (2019-09-01 15:58:25) [OTHER] My results `(101, 122)`, so it may depend from the used `OS Window Manager`. I use Linux LXDE.
+- (2019-09-01 18:17:54) [ASKER] I have tested the code above on Linux KDE 5.61.0 and on Windows 10, both give the same results as noted above.
+- (2019-09-01 19:03:06) [OTHER] My bad, sould be 'frame.winfo_geometry()`, `frame.winfo_rootx()`, `frame.winfo_rooty()`
+- (2019-09-01 19:43:35) [ASKER] frame.winfo_geometry() gives me 250x250+0+0 the same thing!
+
+[ACCEPTED ANSWER]
+<p>I have figured this out finally. In order to get the height of the title bar I first added a frame to the window and set the window geometry('1x1'). I also had to use update_idletasks() to update tkinter internal data. After doing this I got the correct height. Seems strange to have to do it this way but it worked. Below is the code I used to get the height. Tested and works in Windows and Linux. If anyone knows of a more correct way to do this I would sure like to know. Also if anyone is using apple please let me know if the code below works.</p>
+
+<p><strong>UPDATE:</strong> I have updated the code and it's been tested in (Linux, Windows and MacOS) to give the correct title bar height. I think this is the best way to do this because you don't need to make OS dependent system calls.But I don't know whether it could work for any zoom level.</p>
+
+<hr>
+
+<p>Update:now could work for any zoom level.(Test passed in windows 10,windows 7)</p>
+
+<pre><code>import tkinter as tk
+from sys import platform
+
+
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        tk.Frame(self).update_idletasks()
+        self.geometry('350x200+100+100')...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-04-29 06:37:38) [OTHER] Are you sure it is the height of the title bar?It seems it is the distance between widget's upper edge and screen upper edge....If you use `self.geometry('1x1+100+1000')`, see the result,it will be `Height=1031` in my PC.
+- (2020-04-29 07:14:26) [OTHER] And I gotta to say,the method to get the height of title bar should be different in the different OS.In windows,you could use `winapi` to get it.
+- (2020-04-29 14:11:38) [ASKER] @jizhihaoSAMA, I have corrected the code above to include the window offset so now it works the way it should. This should also work no matter what zoom level you use or OS. I prefer not to use OS dependent system calls. Thank you for your  ...[TRUNCATED, removed 102 chars]
+- (2020-04-29 14:56:46) [OTHER] Yes, your idea is also correct if there is 100% zoom level,you could just set `DPI awareness` just for windows,you could use some code to judge the platform.That's also could work on both linux and windows.
+- (2020-04-30 08:18:47) [OTHER] I have tested the code on macOS and it gives the right titlebar height.
+- (2020-04-30 11:21:19) [ASKER] @ j_4321, Thank you for taking the time to test the code for me, much appreciated.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=8, created_at=2020-04-29 08:13:21)
+<p>Title bar(default) is a system setting.As far as I know,it depends on many factors.(System zoom ratio,different OS,DPI awareness and so on).</p>
+
+<p>In windows,change the zoom ratio will get different value of height.</p>
+
+<hr>
+
+<p>About the question:
+tkinter will be recognized a old software in windows,you need to set DPI awareness to make it have the system normal height(fit the system zoom ratio if your system zoom ratio is not 100%).</p>
+
+<p>Normally,the height of system title bar are same:but some exception(I am not really know about <code>winapi</code>),different DPI awareness will show you the different height of title bar:
+<a href="https://i.sstatic.net/rzEMZ.png" rel="noreferrer"><img src="https://i.sstatic.net/rzEMZ.png" alt="enter image description here"></a>
+The same:
+<a href="https://i.sstatic.net/b55vE.png" rel="noreferrer"><img src="https://i.sstatic.net/b55vE.png" alt="enter image description here"></a></p>
+
+<p>To make them same and get the normal height of title bar:</p>
+
+<pre><code>import tkinter
+import ctypes
+
+ctypes.windll.shcore.SetProcessDpiAwareness(2)
+print(ctypes.windll.user32.GetSystemMetrics(4))
+root = tkinter.Tk()
+
+root.mainloop()
+</code></pre>
+
+<p>Result:
+<a href="https://i.sstatic.net/tBwD3.png" rel="noreferrer"><img src="https://i.sstatic.net/tBwD3.png" alt="enter image description here"></a>
+<a href="https://i.sstatic.net/QUCFn.png" rel="noreferrer"><img src="https://i.sstatic.net/QUCFn.png" alt="enter image description here"></a></p>
+
+<p>Re ...[TRUNCATED, removed 474 chars]
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2021-03-27 14:14:01)
+<p>Simpler way is just testing how self.winfo_y() changes after setting geometry first time and then correct for this change.</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-09-01 15:48:53) [ASKER] target=question
+- (2020-04-29 02:05:03) [ASKER] target=answer
+- (2020-04-29 08:19:44) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

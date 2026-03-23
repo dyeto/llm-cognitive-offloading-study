@@ -1,0 +1,63 @@
+Thread metadata:
+- QuestionId: 78836513
+- Tags: <sql><loops><azure-sql-database>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Why does this take longer in a loop?
+
+<p>I have the following code.  If I run it for a single date it takes about a minute to run, however when I set up the loop to run through just a few days, it runs for ages then fails - 1104 tempDB error.</p>
+<p>Can anyone see what I am missing or why the loop doesn't just take a minute for for each iteration?</p>
+<p>Azure SQL Server</p>
+<pre><code>Declare @pStartDate Varchar(10) = '2017-07-01'
+Declare @pEndDate Varchar(10) 
+
+While Convert(Date, @pStartDate) &lt; '2017-07-04'
+Begin
+    
+    set @pEndDate = @pStartDate
+    
+    Print @pStartDate...(truncated, removed 239 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-08-05 21:35:50) [OTHER] Which dbms are you using? (The above code is product specific. Perhaps MS SQL Server?)
+- (2024-08-06 00:47:49) [OTHER] fails with what message? times-out? runs out of some space?
+- (2024-08-06 21:05:07) [ASKER] Azure SQL Server, error is 1104 tempdb.  However I would have thought if it runs for one day, then it should run the loop for a day at a time.  It must be saving something to tempdb for each iteration?
+- (2024-08-06 21:08:14) [OTHER] What's inside `fnQuery`?
+- (2024-08-06 21:18:10) [OTHER] please provide the **complete** error message
+- (2024-08-06 21:23:33) [OTHER] 1104 is temp DB out of space. So, the contents of that function are important. With a simple function I can't replicate your error. Also, have you checked user permissions to see if you have adequate temp space?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-08-05 21:34:39) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

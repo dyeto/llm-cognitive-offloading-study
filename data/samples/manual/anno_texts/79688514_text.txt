@@ -1,0 +1,76 @@
+Thread metadata:
+- QuestionId: 79688514
+- Tags: <python><generics><python-typing><covariance>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Why are type-checkers fine with covariant method parameters when they are in a union?
+
+<p>Method parameters should be contravariant, hence defining a <em>co</em>variant generic should raise a type error. However when using a covariant generic in a union <a href="https://pyright-play.net/?code=GYJw9gtgBALgngBwJYDsDmUkQWEMoAqiApgGoCGIANFAOLErEhIDGNRCxAggDZLkBnGlxRwAsAChJBAPoswUALyESFEAAoARLPmaa8gG6V%2BKGIoIgArsQCUkySx6CBUAGJgw6%2Bo2YsA2jpgALo2AFz2ElBRUAAmxMBQ5OoCxDzANJRooYRyYDZRALQAfFAicNlQAMRQAKIg4NRQfADWxFDEAB6cLDDEMYkugZguhsbkpgB0ktEzUBPzETNxCQBGyanpiSBZmKZQAD458vlQxaWiFdUAcgpMDTSd3b39YIzTs1HzE0A" rel="nofollow noreferrer">pyright</a>, <a href="https://mypy-play.net/?mypy=latest&amp;python=3.12&amp;gist=f9a8e6b612f2e9b7208807ee3de54e93" rel="nofollow noreferrer">mypy</a> and pyre-check all do <em>not</em> report an error on the following code:</p>
+<pre class="lang-py prettyprint-override"><code>from typing import TypeVar, Generic, Any
+
+T_co = TypeVar(&quot;T_co&quot;, covariant=True)
+
+class Foo(Generic[T_co]):
+
+    def a(self, arg: T_co)  -&gt; Any:  # Error, like expected as T_co is covaria...(truncated, removed 100 chars)</code></pre>
+<p>As all these type-checkers do not raise an error I wonder is this actually fine, shouldn't this also break type-safety? If it is fine can you explain to why, what differs from a pure covariant implementation that is definitely not safe, shouldn't I be able to break it as well? Or if its not safe, is there an explanation why all type-checkers have the same gap here?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>It appears to be a missing feature.</p>
+<hr />
+<p>In Mypy's case, there's <a href="https://github.com/python/mypy/blob/1bf186cbf752401e8e85153f72c24514797d1be4/mypy/checker.py#L1413" rel="nofollow noreferrer">a comment</a> about this:</p>
+<pre class="lang-py prettyprint-override"><code>elif isinstance(arg_type, TypeVarType):
+    # Refuse covariant parameter type variables
+    # TODO: check recursively for inner type variables
+    if (
+        arg_type.variance == COVARIANT
+        a...(truncated, removed 265 chars)</code></pre>
+<p>It <a href="https://github.com/python/mypy/pull/2193/files#diff-f96a2d6138bc6cdf2a07c4d37f6071cc25c1631afc107e277a28d5b59fc0ef04R608" rel="nofollow noreferrer">was added in 2016</a> and has been there ever since.</p>
+<hr />
+<p>Pyright has a similar check, which <a href="https://github.com/microsoft/pyright/commit/6ca396e183d887bfdacaba6659b0317744f3d0fb" rel="nofollow noreferrer">originally</a> prevented invalid nested types as well:</p>
+<pre class="lang-js prettyprint-override"><code>if (this._containsCovariantTypeVar(paramType, node.id, diag)) {
+    this._evaluator.addDiagnostic(
+        this._fileInfo.diagnosticRuleSet.reportGeneralTypeIssues,
+        // ...
+    );
+}
+</code></pre>
+<p>This check was then changed <a href="https://github.com/microsoft/pyright/commit/51ad4c20df30bae7acbdd23fdb04ab88cda7b3f5" rel="nofollow noreferrer">a month later</a>, to:</p>
+<pre class="lang-js prettyprint-override"><code>if (isTypeVar(paramType) &amp;&amp; para ...[TRUNCATED, removed 529 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-07-03 10:27:15) [OTHER] target=question
+- (2025-07-03 12:06:13) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

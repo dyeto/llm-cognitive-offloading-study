@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 79553097
+- Tags: <c#><json><facebook><whatsapp><whatsapp-cloud-api>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Send Whatsapp Cloud API template with Parameters using C#
+
+<p>I'm trying to send a template message in C# using the WhatsApp Cloud API, I succeeded to send message when I used a template without any parameter:</p>
+<pre><code>{
+    &quot;messaging_product&quot;: &quot;whatsapp&quot;,
+    &quot;to&quot;: &quot;{{Recipient-Phone-Number}}&quot;,
+    &quot;type&quot;: &quot;template&quot;,
+    &quot;template&quot;: {
+        &...(truncated, removed 140 chars)</code></pre>
+<p>To C# (Working)</p>
+<pre><code>var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Post,
+    RequestUri = new Uri(&quot;https://graph.facebook.com/v22.0/596008323xxxxxx/messages&quot;),
+    Headers =
+    {
+        { &quo...(truncated, removed 245 chars)</code></pre>
+<p>But in another <code>Whatsapp</code> template I used two parameters, So I failed to apply the parameters in C# code</p>
+<p>This is working API</p>
+<pre><code>{
+    &quot;messaging_product&quot;: &quot;whatsapp&quot;,
+    &quot;to&quot;: &quot;{{Recipient-Phone-Number}}&quot;,
+    &quot;type&quot;: &quot;template&quot;,
+    &quot;template&quot;: {
+        &...(truncated, removed 245 chars)</code></pre>
+<p>Not <code>Wotrking</code> C#</p>
+<pre><code>var request = new HttpRequestMessage
+{
+    Method = HttpMethod.Post,
+    RequestUri = new Uri(&quot;https://graph.facebook.com/v22.0/596008323xxxxxx/messages&quot;),
+    Headers =
+    {
+        { &quo...(truncated, removed 245 chars)</code></pre>
+<p>I have an error in appling parameters in C#, Any help with this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -174,7 +174,7 @@ Do NOT add extra keys beyond those requested.
 Definitions (binary indicators):
 - TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
 - PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
-- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking.
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking (e.g., “I tried A/B/C”).
 - MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
 - EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
 - SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).

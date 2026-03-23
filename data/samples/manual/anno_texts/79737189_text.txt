@@ -1,0 +1,59 @@
+Thread metadata:
+- QuestionId: 79737189
+- Tags: <python><python-3.x><windows>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 7
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How Do I Create A Python Installation Exactly Like The Installation From Python's Official Installer By Building From Source in Windows?
+
+<p>When I build from source in Windows:</p>
+<ol>
+<li>The installation folder is missing its DLL folder</li>
+<li>Some modules like <code>pyinstaller</code> can be installed with pip, but my python installation cannot see them. However a module like <code>setuptools</code> can be installed with pip, and viewed in my python installation.</li>
+<li>I don't know how to get <code>PCbuild/build.bat</code> to write to a custom installation location on Windows. I have heard that it is a possibility in Linux, but no matter how I search, I cannot find an answer for this in Windows.</li>
+</ol>
+<p>I need the DLL folder because I'm currently interfacing with some firmware that has really specific requirements. Me modifying that firmware is not an option.</p>
+<p>Is there a way for me to create an installation that exactly resembles the installation created by the installer from <a href="https://www.python.org/downloads" rel="nofollow noreferrer">https://www.python.org/downloads</a> by building from source in Windows? The reason I'm compiling from source is that the python installer will not allow me to perform a second installation of an identical python version (I need to do this to keep the requirements for the various programs separate. I cannot use VENVs because the programs I'm testing out just don't work with them, I've tried and they only work if it's a full python installation like the one from <a href="https://www.python.org/downloads" rel="nofollow noreferrer">https://www.python.org/downloads</a>).</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-08-16 12:54:44) [OTHER] better show problem which you have with VENV - maybe it will be simpler to resolve it,.
+- (2025-08-16 13:23:39) [ASKER] @furas, the problem is that the application I'm trying to interface with the venv  refuses to work, and I cannot modify that application. All I need is a way to create a build that is identical to the installation created by the official py ...[TRUNCATED, removed 15 chars]
+- (2025-08-16 13:30:07) [OTHER] show how it refuses to work. If it display error message when you run it in console then show this error in question. Maybe there is mistake in venv which can be simpler to solve.
+- (2025-08-16 13:30:10) [OTHER] you can literally copy and paste the installation elsewhere and you'd have a second copy of python available, you don't need to rebuild python from source, python is relocatable.
+- (2025-08-16 13:33:02) [ASKER] @AhmedAEK, I have tried that already, and when that happens, pip actually installs/uninstalls the packages in the second environment when I install/uninstall package from the original.
+- (2025-08-16 13:34:48) [ASKER] @furas, I cannot send screenshots, that is proprietary company information. Is there any reason we cannot just take the direct route of answering my question and making it so that the output of building from source is the same as the offici ...[TRUNCATED, removed 20 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-08-16 12:46:50) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

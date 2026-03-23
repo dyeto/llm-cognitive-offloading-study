@@ -1,0 +1,61 @@
+Thread metadata:
+- QuestionId: 60291665
+- Tags: <javascript><electron><electron-builder>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How can I make the Electron welcome screen to stop showing on session start?
+
+<p>I have an Electron app configured to open at login using Electron api, like this:</p>
+
+<pre><code>app.setLoginItemSettings({
+    openAtLogin: true,
+    path: app.getPath('exe')
+});
+</code></pre>
+
+<p>But every time the user logs in, the Electron "welcome screen" is displayed both with the window of my app. How can I stop this from happening?</p>
+
+<p>I used electron-builder for creating the nsis installer (Windows).</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-02-19 01:21:49) [OTHER] (The industry term is "[splash screen](https://en.wikipedia.org/wiki/Splash_screen)" btw). Electron doesn't show a splash screen by default - what other code do you have in your project?
+- (2020-02-20 09:59:56) [OTHER] It sounds like the electron framework is installed on the users computer? Have you tried installing on a computer which has no previous installation of Electron or anything?
+- (2020-08-23 15:55:50) [OTHER] @Garmien why would it open when electron is installed? This makes it super hard for developers to test the actual user experience
+- (2020-08-24 17:18:24) [OTHER] @Tom If you install the Electron development framework on a computer, it starts with computer as default. You can disable it from Startup processes in task manager.
+
+[ACCEPTED ANSWER]
+<p>Turns out the window was appearing because the framework was also installed in the computer; as @Garmien commented.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-08-23 15:56:11) [OTHER] This doesn't seem like a solution to me. How to stop this from happening?
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

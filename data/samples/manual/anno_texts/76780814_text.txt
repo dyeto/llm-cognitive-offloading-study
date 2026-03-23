@@ -1,0 +1,77 @@
+Thread metadata:
+- QuestionId: 76780814
+- Tags: <javascript><alpine.js>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Why Alpine.js magic inside x-data isn't reactive?
+
+<p>I wrote my first magic in Alpine.js. It returns the page scroll ratio, a number between 0-1, eventually with a <code>scale</code> (i.e. 100 to get the percenteage) and a <code>round</code>:</p>
+<pre><code>/**
+ * @param {import(&quot;alpinejs&quot;).Alpine} Alpine
+ */
+export default (Alpine) =&gt; {
+  const data = Alpine.reactive({ ratio: 0 });
+
+  const calculate = () =&gt;
+    (document.documentElement...(truncated, removed 245 chars)</code></pre>
+<p><strong>Works just fine</strong> using <code>x-bind</code> (see <a href="https://codepen.io/gremo/pen/ZEmqmoL" rel="nofollow noreferrer">this pen</a> and scroll the page):</p>
+<pre><code>&lt;div class=&quot;fixed top-0 left-0 w-4 bg-red-500 duration-100&quot;
+     x-data x-bind:style=&quot;{ height: $pageScroll(100) + '%' }&quot;&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>The problem</strong> is when I try to assign the <code>$pageScroll(100)</code> to a <code>ratio</code> property of the component (in order to reuse it), the magic isn't reactive anymore:</p>
+<pre><code>&lt;div class=&quot;fixed top-0 right-0 w-4 bg-green-500 duration-100&quot;
+     x-data=&quot;{ scroll: $pageScroll(100) }&quot;
+     x-bind:style=&quot;{ height: scroll + '%' }&quot;
+     x-text=&quo...(truncated, removed 32 chars)</code></pre>
+<p>Does anyone know if this is the normal behaviour and how can I solve the problem?</p>
+<p>Since the magic register an event listener, attaching to both <code>x-bind</code> and <code>x-text</code> would create more listeners, degrading performances.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2023-07-27 15:56:52)
+<p>The magic properties are not available when defining x-data <em>&quot;since x-data is run before the component context (this) exists&quot;</em><br />
+<a href="https://codewithhugo.com/alpinejs-magic-property-access/" rel="nofollow noreferrer">Here</a> a good article on the subject from which I extracted the quoted phrase</p>
+<p>You can try to work around the problem using the <em>init()</em> function, I think that a solution like this can work (I can't test it now):</p>
+<pre class="lang-html prettyprint-override"><code>&lt;div class=&quot;fixed top-0 right-0 w-4 bg-green-500 duration-100&quot;
+     x-data=&quot;{ scroll: 0, scale: 100 }&quot;
+     x-init=&quot;scroll = $pageScroll(scale)&quot;
+     x-bind:style=&quo...(truncated, removed 82 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

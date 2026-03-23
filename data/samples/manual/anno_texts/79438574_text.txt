@@ -1,0 +1,54 @@
+Thread metadata:
+- QuestionId: 79438574
+- Tags: <javascript><reactjs><carousel><react-material-ui-carousel>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to make carousel vertical with three cards?
+
+<p>I am using react-material-ui-carousel and showing listing vertically like</p>
+<p><a href="https://i.sstatic.net/2Ce21jM6.jpg" rel="nofollow noreferrer"><img src="https://i.sstatic.net/2Ce21jM6.jpg" alt="enter image description here" /></a>.</p>
+<p>Following is the code:</p>
+<pre><code>import Carousel from &quot;react-material-ui-carousel&quot;;
+const chunk = (arr, size) =&gt;
+  Array.from({ length: Math.ceil(arr.length / size) }, (v, i) =&gt;
+    arr.slice(i * size, i * size + size...(truncated, removed 246 chars)</code></pre>
+<p>On touch screen, it is moving from top to bottom but not able to scroll from down to up. I tried to solve this using CSS as well like moving prev and next at the top and bottom, but it is not working. Please help me here to find what I am doing wrong.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-02-14 08:00:15) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

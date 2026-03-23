@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 77992967
+- Tags: <python><python-3.x><kivy><kivymd>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How can i add white border after background color in Kivy via Pure Python?
+
+<p>Below code works and i can clearly see the blue Color(0, 0.525, 0.953, 1) background of takim_isimleri_box BoxLayout
+Base code:</p>
+<pre><code>from kivy.graphics import Color, RoundedRectangle, Line
+from kivy.uix.boxlayout import BoxLayout
+
+takim_isimleri_box = BoxLayout()
+with takim_isimleri_box.canvas.before:
+    Color(0, 0.525, 0.953, 1)...(truncated, removed 245 chars)</code></pre>
+<p>I want to add a white white border after background color in Kivy via Pure Python?
+Howe can i do this?</p>
+<p>What i tried, i asked it to Chatgpt it recommended me below code but did not worked.
+ChatgPt:</p>
+<pre><code>from kivy.graphics import Color, RoundedRectangle, Line
+from kivy.uix.boxlayout import BoxLayout
+
+takim_isimleri_box = BoxLayout()
+
+with takim_isimleri_box.canvas.before:
+    Color(0, 0.525, 0.953, 1)...(truncated, removed 245 chars)</code></pre>
+<p>Above code did not work. There is no white border. I only see blue background without white border.</p>
+<p>Thanks very much</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Is this what you are looking for?</p>
+<pre class="lang-py prettyprint-override"><code>import kivy
+from kivy.graphics import Color, Line, RoundedRectangle
+from kivy.app import App
+from kivy.uix.button import Button
+from kivy.uix.boxlayout import BoxLayout
+
+
+class MyApp(App):
+
+    def bu...(truncated, removed 315 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

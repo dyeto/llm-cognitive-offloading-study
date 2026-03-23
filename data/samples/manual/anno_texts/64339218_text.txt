@@ -1,0 +1,69 @@
+Thread metadata:
+- QuestionId: 64339218
+- Tags: <c#><asp.net-web-api><asp.net-web-api2><x509certificate><client-certificates>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Client send cert but GetClientCertificate always receives as null
+
+<p>Web api always receive <code>GetClientCertificate</code> as null. Its using with IISExpress and no need to host certificate on IISExpress or IIS. Certificate exists on certificate Store on server. Just want to validate manually like, client send cert file and web api code validate cert manually by looking into cert store on server (no iis validation).</p>
+<p>went through couple of post on same issue but it needs to host cert on IIS/IISExpress.</p>
+<p>Tried:
+client send the certificate as below, And expected to receive on server side.
+client send certificate:</p>
+<pre><code>var handler = new HttpClientHandler();
+                X509Store store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
+                store.Open(OpenFlags.ReadOnly);
+                var ce...(truncated, removed 245 chars)</code></pre>
+<p>web api expecting to receive client cert on <code>GetClientCertificate</code> as below but, its always getting null.
+web api:</p>
+<pre><code>var cert = httpActionContext.Request.GetClientCertificate();
+                if (cert == null)
+            ...
+            else
+            ..
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-10-13 16:30:19) [OTHER] Try changing the URL from HTTP to HTTPS.  If still fail use sniffer to check version of TLS being used.  The default may be TLS 1.0/1.1 which will fail.  You may need to specify in code TLS 1.2/1.3.
+- (2020-10-13 16:45:03) [ASKER] have tried on `https` endpoint and by setting `var handler = new HttpClientHandler()
+{
+    SslProtocols = SslProtocols.Tls12 | SslProtocols.Tls11 | SslProtocols.Tls
+};` still GetClientCert is null.
+- (2020-10-13 16:49:44) [OTHER] check if you search for right store. Shouldn't it be CurrentUser store? If indeed LocalMachine is used, make sure if your app has permissions to access the key. And check if certificate has associated private key at all.
+- (2020-10-13 17:41:21) [ASKER] Its pointing to same SSL though its not receiving on web api.  (Verified by opening SSL URL on browser and see cert thumbprint match to client sent cert).  But, GetClientCert on api remains null.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

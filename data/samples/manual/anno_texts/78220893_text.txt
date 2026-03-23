@@ -1,0 +1,72 @@
+Thread metadata:
+- QuestionId: 78220893
+- Tags: <python><connexion>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How do I mock headers with connexion?
+
+<p>I am using connexion to read a few headers in my productive code, i.e.:</p>
+<pre class="lang-py prettyprint-override"><code>from connexion import request
+
+def get_my_header() -&gt; str:
+    return request.headers.get(&quot;my-header&quot;)
+
+</code></pre>
+<p>In the connexion docs I found the <a href="https://connexion.readthedocs.io/en/3.0.6/testing.html#testcontext" rel="nofollow noreferrer">TestContext</a>.
+This sounds quite promising, but I can't find any example on how I would mock headers, so that when testing <code>get_my_header()</code> the headers are set. I have tried many different ways on how to set this up. I found this promising, but it just won't work:</p>
+<pre class="lang-py prettyprint-override"><code>from connexion.testing import TestContext
+
+def test_get_my_header():
+  request = MagicMock()
+  request.headers = {&quot;my-header&quot;: &quot;header-value&quot;}
+  with TestContext(context={&quot;req...(truncated, removed 40 chars)</code></pre>
+<p>Any ideas are appreciated!</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I finally found it.
+The headers are set through the scope rather than the context.
+<code>TestContext</code> even has a static method to build those:</p>
+<pre><code>from connexion.testing import TestContext
+
+def test_get_my_header():
+  with TestContext(
+    scope=TestContext.build_scope(headers=[(b&quot;my-header&quot;, b&quot;header-value&quot;)])
+  ):
+    # tes...(truncated, removed 7 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-03-26 08:59:58) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

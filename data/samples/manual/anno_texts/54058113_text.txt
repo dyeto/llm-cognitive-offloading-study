@@ -1,0 +1,99 @@
+Thread metadata:
+- QuestionId: 54058113
+- Tags: <node.js><reactjs><express><heroku><npm>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Can't View Express/React App in Heroku (concurrently not found)
+
+<p>I'm having trouble viewing my Node/Express + React project in Heroku. After successfully pushing my project to Heroku, I get a 404 error page when I try to view my app in heroku.</p>
+
+<p>Heroku Logs shows that the <code>concurrently</code> package was not found</p>
+
+<p>I was wondering if anyone can help me figure out why?
+Everything works locally. No issues.
+I haven't been able to find any solutions. I've tried this:
+<a href="https://github.com/RickWong/react-isomorphic-starterkit/issues/12" rel="nofollow noreferrer">https://github.com/RickWong/react-isomorphic-starterkit/issues/12</a></p>
+
+<p>I tried setting an environment variable in heroku with the following suggestion:</p>
+
+<p><code>heroku config:set NPM_CONFIG_PRODUCTION=false</code></p>
+
+<p>However, it did not work.</p>
+
+<p>I also found this:</p>
+
+<p><a href="https://github.com/rickbergfalk/sqlpad/issues/359" rel="nofollow noreferrer">https://github.com/rickbergfalk/sqlpad/issues/359</a></p>
+
+<p>I've attempted re-installing <code>concurrently</code> twice, in the server folder, as well as in root. But with each instance, I got the same error telling me that <code>concurrently</code> was not found.</p>
+
+<p>Here is the Heroku log:</p>
+
+<pre><code>2019-01-05T04:44:42.843348+00:00 heroku[web.1]: Starting process with command `npm start`
+2019-01-05T04:44:45.795355+00:00 heroku[web.1]: Process exited with status 1
+2019-01-05T04:44:45.817371+00:00...(truncated, removed 246 chars)</code></pre>
+
+<p>Any suggestions?</p>
+
+<p>(Not sure this matters, but my dev environment is in ubuntu, which I'm running inside virtualbox; host os is Windows 8)</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-01-06 02:22:59) [OTHER] Do you have it listed as a dependency?
+- (2019-01-06 02:27:48) [ASKER] Hi Li357. Thank you so much for the lightning fast response. Yes, I do. I have it listed as a devDependency in root's package.json file.
+- (2019-01-06 03:00:24) [OTHER] dev (development) dependencies do not get installed in a production environment (in this case heroku...) In any case that would not be a proper way to deploy... All of your react has to be 'built 'and served as static assets...
+- (2019-01-06 03:21:42) [ASKER] @SakoBu yeah, I figured. After @Li357 asked me that question, it hit me that I installed concurrently under `devDependencies` and not `dependencies`. Now I feel silly. The "dev" part of devDependency seriously flew over my head there. I jus ...[TRUNCATED, removed 290 chars]
+- (2019-01-06 21:33:10) [ASKER] hey @Ammar, sorry for the late reply. nodemon is listed under "dependencies" in my root folder's package.json file, and so is concurrently. There are no longer any packages listed under "devDependencies" in that specific file
+- (2019-01-06 21:47:24) [ASKER] Forgot to say that after seeing the `nodemon not found` error, I ran npm install nodemon --save; afterwards, that error went away, but then I got a new one: `kill-others not found`
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=5, created_at=2019-01-10 23:34:06)
+<p>I found a solution to my problem.</p>
+
+<p>After struggling with it, I decided to just start over and build a sample react/express app, and see if I could deploy it to heroku. Upon successfully deploying, I compared the code from my sample app and my broken app. It then occurred to me that perhaps the issue was with the commands that I assigned to the <code>heroku-postbuild</code> script in the package.json file of my root folder.</p>
+
+<p>Previously, I had this junk:</p>
+
+<pre><code>"heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client &amp;&amp; npm run build --prefix client"
+</code></pre>
+
+<p>I changed that to this:</p>
+
+<pre><code>"heroku-postbuild": "cd client &amp;&amp; npm install &amp;&amp; npm run build"
+</code></pre>
+
+<p>And, like magic, it worked! I guess I wasn't "building" what I was supposed to build on the heroku side.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 1, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 1, "evidence": "" },
+  "MO": {"value": 1, "evidence": "" },
+  "EV": {"value": 1, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 1, "evidence": "" },
+  "RF": {"value": 1, "evidence": "" }
+}

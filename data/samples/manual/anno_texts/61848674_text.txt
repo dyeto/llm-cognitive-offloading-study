@@ -1,0 +1,48 @@
+Thread metadata:
+- QuestionId: 61848674
+- Tags: <javascript><npm>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to eliminate funding and ad noise from the npm build log?
+
+<p>I've recently noticed that whenever I run an npm build the build log is full of ads and funding links. How can I clean my <code>npm</code> build log so that I won't see these?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-05-17 08:33:40) [OTHER] Such packages violate [npm's Terms of Service](https://www.npmjs.com/policies/open-source-terms#commercial-content): "*These kinds of commercial content generally aren't acceptable: [...] Packages that display ads at runtime, on installatio ...[TRUNCATED, removed 87 chars]
+- (2020-05-17 08:37:53) [OTHER] Related: https://stackoverflow.com/questions/58972251/what-does-x-packages-are-looking-for-funding-mean-when-running-npm-install
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

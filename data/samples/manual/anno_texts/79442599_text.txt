@@ -1,0 +1,229 @@
+Thread metadata:
+- QuestionId: 79442599
+- Tags: <sql><sql-server><azure-sql-database><cumulative-sum><partition-by>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Calculate running (cumulative) sum up to a certain value on multiple columns
+
+<p>I've been trying to build a running (cumulative) calculation up to a certain value, on two columns.
+The problem I'm facing:</p>
+<ol>
+<li><p>Calculate overtime hours for employees ('EmpID') for a specific pay period ('Grouping'), spread over 5 weeks ('YearWeek'). The employees can claim a maximum of 20 hours of cumulative overtime.</p>
+</li>
+<li><p>Each column carries different premiums ('OT30': 30%, 'OT50': 50%), so I cannot combine them.</p>
+</li>
+<li><p>I need to obtain a total of maximum 20 hours in new columns 'OT30_NT' and 'OT50_NT'.</p>
+<p>Input data below:</p>
+</li>
+</ol>
+<div class="s-table-container"><table class="s-table">
+<thead>
+<tr>
+<th>EmpID</th>
+<th>Grouping</th>
+<th>YearWeek</th>
+<th>OT30</th>
+<th>OT50</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>202449</td>
+<td>3</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>202450</td>
+<td>8</td>
+<td><strong>10</strong></td>
+<td>max of 20 hours achieved here</td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>202451</td>
+<td>8</td>
+<td>24</td>
+<td></td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>202452</td>
+<td>8</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>202501</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Desired Output: - Max 20 hours condition achieved</p>
+<div class="s-table-container"><table class="s-table">
+<thead>
+<tr>
+<th>EmpID</th>
+<th>Grouping</th>
+<th>OT30_NT</th>
+<th>OT50_NT</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td><strong>3</strong></td>
+<td><strong>0</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td><strong>8</strong></td>
+<td><strong>9</strong></td>
+<td>3+0+8+9 =20 - max 20 hours condition achieved</td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>0</td>
+<td>0</td>
+<td>(all other values should be zero)</td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>248</td>
+<td>G15</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>My calculation attempt below:</p>
+<ol>
+<li>unpivot table to convert 'OT30' and 'OT50' columns to rows (ending up with the columns 'Metric' and 'Value')</li>
+<li>add a RowNumber column to get a proper cumulative sum (ending up with the 'RowNo' column, to be used in the Partition By / Order By clause)</li>
+<li>get a cumulative sum by using the 'Partition By' clause (ending up with the 'OTCum' col ...[TRUNCATED, removed 2373 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-02-16 19:01:31) [ASKER] Thank you, hkt, serg and valnik. Interesting solutions. I've tested all of them, and they worked perfectly. I will upload an entire dataset and do some performance testing to decide which one to use. Thank you very much for your help.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-02-16 05:44:22)
+<p>You are indeed on the right track.</p>
+<ol>
+<li><p>Unpivot OT</p>
+</li>
+<li><p>calculate cumulative sum of OT</p>
+</li>
+<li><p>case expression to determine the claimable OT value.</p>
+<p>The logic :-</p>
+<p><code>c.CumulativeOT &lt;= @max_hours</code> : max_hours is greater than Cumulative OT full OT amount is claimable</p>
+<p><code>c.CumulativeOT - c.OT &lt;= @max_hours</code> : when reach this condition, Cumulative is &gt; @max_hours, so it need to check for previous row Cumulative value is &lt;= @max_hours. (<code>c.CumulativeOT - c.OT</code> is previous row Cumulative value.) and calculate the balance of @max_hours available = <code>@max_hours - c.CumulativeOT + c.OT</code></p>
+<pre><code>declare @max_hours int = 20; -- Max 20 hours
+
+with cte as
+(
+   select EmpID, [Grouping], [YearWeek], Seq, OT30, OT50, OT,
+          -- Calculate cumulative sum of OT
+          CumulativeOT = sum(OT) o...(truncated, removed 244 chars)</code></pre>
+</li>
+</ol>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2025-02-16 08:42:32)
+<ol>
+<li>Calculate running total (OT30+OT50) -&gt; <code>tSum</code>.</li>
+<li>On row where tSum&gt;20 if (tSum-OT30-OT50)&lt;20 calculate new OT30_NT and OT50_NT.<br />
+Other rows where tSum&gt;20 - set OT30_NT and OT50_NT to 0.<br />
+First change OT50. If this is not enough, change OT30.</li>
+</ol>
+<p>For OT30</p>
+<pre><code> ,case when tSum&lt;@maxOverTimeHours then OT30  -- nothing to do
+       when tSum&gt;=@maxOverTimeHours and (tSum-OT30-OT50)&lt;@maxOverTimeHours then  
+      -- reduce OT50 and save OT30
+         ca...(truncated, removed 176 chars)</code></pre>
+<p>For OT50</p>
+<pre><code>    ,case when tSum&lt;@maxOverTimeHours then OT50
+       when tSum&gt;=@maxOverTimeHours and (tSum-OT30-OT50)&lt;@maxOverTimeHours then
+      --reduce OT50 and save OT30
+         case when (tSum-OT50...(truncated, removed 161 chars)</code></pre>
+<p>See example<br />
+Test data for several cases (<code>Grouping</code>):</p>
+<div class="s-table-container"><table class="s-table">
+<thead>
+<tr>
+<th style="text-align: right;">EmpID</th>
+<th style="text-align: left;">Grouping</th>
+<th style="text-align: right;">YearWeek</th>
+<th style="text-align: right;">OT30</th>
+<th style="text-align: right;">OT50</th>
+<th style="text-align: left;">Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">248</td>
+<td style="text-align: left;">G15</td>
+<td style="text-align: right;">202449</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align ...[TRUNCATED, removed 10544 chars]
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-02-16 05:57:10) [OTHER] target=answer
+- (2025-02-16 06:28:53) [OTHER] target=question
+- (2025-02-16 08:49:11) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

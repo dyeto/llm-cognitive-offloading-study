@@ -1,0 +1,95 @@
+Thread metadata:
+- QuestionId: 75984095
+- Tags: <html><css><html-table><css-tables><tablelayout>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Cell line break changes table layout
+
+<p>I have a table with a fixed width. Here the last two rows should always be without breaks. However, the table layout is changed if another cell has more content and therefore has to wrap.</p>
+<p>I've already played with word-break and nested spans, but without success. It's quite strange, but I hope the following code helps to clarify the situation:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-css lang-css prettyprint-override"><code>:root {
+  --color-background: whitesmoke;
+  --color-pageBox: #666;
+  --color-paper: white;
+  --color-marginBox: transparent;
+  --main-bg-color: #943126;
+  --main-accent-color: #1C2833;
+  --line-height...(truncated, removed 1187 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;table class="table-params"&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Description&lt;/th&gt;
+      &lt;th colspan="4"&gt;Value&lt;span&gt;AS2&lt;/span&gt;&lt;/th&gt;
+    &lt;/tr&gt;
+    &l...(truncated, removed 2772 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2023-04-11 09:19:39)
+<p>You can add the <a href="https://www.w3schools.com/cssref/pr_tab_table-layout.php" rel="nofollow noreferrer">table-layout</a> property via css so that it always renders the same widths etc. After that the first table also wraps the last &quot;Content-Type...&quot; column. I also added a <code>white-space: nowrap</code> via a dummy <code>ff</code> class. Your table is simply to small for that content, cause now it overflows to the right.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-css lang-css prettyprint-override"><code>:root {
+  --color-background: whitesmoke;
+  --color-pageBox: #666;
+  --color-paper: white;
+  --color-marginBox: transparent;
+  --main-bg-color: #943126;
+  --main-accent-color: #1C2833;
+  --line-height...(truncated, removed 1242 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;table class="table-params"&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Description&lt;/th&gt;
+      &lt;th colspan="4"&gt;Value&lt;span&gt;AS2&lt;/span&gt;&lt;/th&gt;
+    &lt;/tr&gt;
+    &l...(truncated, removed 2772 chars)</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 1 Comments]
+  - (2023-04-11 09:38:41) [ASKER] Thank you for that swift reply. I tend not to agree with your statement that the table is too small. It is, if using fixed table layout, because those last columns are rendered wider than needed.
+  - (2023-04-11 10:59:18) [OTHER] @ToastStudios it is due to the `.ff` class which I added on the last column "Content-Type (preferred)" (setting `nowrap`), not due to the fixed table layout. I updated the snippet and removed that class.
+  - (2023-04-11 11:15:45) [ASKER] Thank you @zangab for pointing on nowrap. The lines break at the whitespaces, so you can make use of the [white-space](https://www.w3schools.com/cssref/pr_text_white-space.php) property. The used class "oftp-feature" already existed, so I s ...[TRUNCATED, removed 188 chars]
+
+[EDIT EVENTS] (limited)
+- (2023-04-11 09:06:28) [ASKER] target=question
+- (2023-04-11 11:01:19) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

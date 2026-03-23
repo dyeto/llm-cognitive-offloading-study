@@ -1,0 +1,52 @@
+Thread metadata:
+- QuestionId: 75342333
+- Tags: <c++><static><thread-safety>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+When is a `static thread_local` global variable useful?
+
+<p>Some codebases like <a href="https://github.com/google/skia/blob/main/src/sksl/SkSLPool.cpp#L21" rel="nofollow noreferrer">skia</a> define a <code>static thread_local</code> global variable. What is the point of having this as opposed to just a <code>thread_local</code> variable at a <code>namespace</code> scope?</p>
+<pre class="lang-cpp prettyprint-override"><code>// From: https://github.com/google/skia/blob/main/src/sksl/SkSLPool.cpp
+namespace SkSL {
+  static thread_local MemoryPool* sMemPool = nullptr;
+  static MemoryPool* get_thread_local_memory_pool() {...(truncated, removed 124 chars)</code></pre>
+<p>What will happen if we remove <code>static</code>.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-02-04 01:13:49) [OTHER] `sMemPool` is a namespace scoped `thread_local` variable with internal linkage.  So it can only be directly used by code in this compilation unit.  Removing the `static` gives it external linkage.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-02-04 01:05:35) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

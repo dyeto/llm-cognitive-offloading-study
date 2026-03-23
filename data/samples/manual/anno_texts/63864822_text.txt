@@ -1,0 +1,85 @@
+Thread metadata:
+- QuestionId: 63864822
+- Tags: <javascript><google-maps>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Google Maps error with Circle when passed a valid lat/lng for center
+
+<p>I'm getting an error about the lat not being a valid value - when I pass the &quot;center&quot; to a <code>Marker</code> it works fine, it's the center of the map, the only thing it's not working with is the <code>Circle</code>...</p>
+<p>The error:</p>
+<p><code>InvalidValueError: at index 0: at index 0: not a LatLng or LatLngLiteral with finite coordinates: in property lat: NaN is not an accepted value</code></p>
+<p>The code:</p>
+<pre class="lang-js prettyprint-override"><code>    // eslint-disable-next-line no-undef
+    this.$data.myMap = new google.maps.Map(mapDiv as HTMLElement, {
+      center: { lat: this.$props.circle.lat, lng: this.$props.circle.lng },
+      zoom: 12,...(truncated, removed 607 chars)</code></pre>
+<p>The console.log message:</p>
+<pre><code>Center {lat: 37.7674915, lng: -122.4450328}
+
+js?key=...&amp;libraries=places&amp;v=weekly:78 InvalidValueError: at index 0: at index 0: not a LatLng or LatLngLiteral with finite coordinates: in proper...(truncated, removed 41 chars)</code></pre>
+<p>As you can see, the only error is when we create the circle - the map draws with the correct center and the marker is placed. What is the deal here?</p>
+<p>EDIT:</p>
+<p>Even if I hard-code center I get the same error - this does not work:</p>
+<pre><code>this.$data.myCircle = new google.maps.Circle({
+      strokeColor: '#FF0000',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#FF0000',
+      fillOpacity: 0.35,
+      map: this.$data...(truncated, removed 117 chars)</code></pre>
+<p>This does not work either:</p>
+<pre><code>this.$data.myCircle = new google.maps.Circle({
+      strokeColor: '#FF0000',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#FF0000',
+      fillOpacity: 0.35,
+      map: this.$data...(truncated, removed 170 chars)</code></pre>
+<p>Here you can see the map &amp; marker work properly:</p>
+<p><a href="https://i.sstatic.net/msBCd.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/msBCd.png" alt="Google Map" /></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-09-12 21:04:19) [OTHER] Can you provide a [mcve] that demonstrates the error?  There is an obvious syntax error in the first piece of code in your question (`center,` should be `center: center,`).
+- (2020-09-12 21:19:42) [ASKER] @geocodezip - that's not a typo - it's valid ES6 syntax... The code is all valid ES6 that's getting transpiled.
+- (2020-09-13 11:40:08) [ASKER] @geocodezip - It's a bad error message from Google, the real issue was the `radius`
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-09-13 11:39:05)
+<p>So, it turns out the error message is what is wrong.</p>
+<p>The error was with the radius, and not the <code>center</code> of the circle. Anyone that's getting this error make sure to check the radius as well as the circle lat/lng attributes.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

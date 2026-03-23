@@ -1,0 +1,102 @@
+Thread metadata:
+- QuestionId: 63266996
+- Tags: <python><pandas>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Pandas groupby one column and keep only groups where column has all values in a set
+
+<p>I have a df as follows:</p>
+<pre><code>foo bar baz
+aaa 0   Laos
+aaa 45  Nigeria
+aaa 123 Panama
+bbb 12  Panama
+bbb 826 Nigeria
+ccc 0   Laos
+ccc 15  Laos
+ccc 72  Panama
+ddd 4   Panama
+ddd 9   Laos
+ddd 987 Panama
+ddd 25  Nigeria
+</code></pre>
+<p>I also have a set: {&quot;laos&quot;, &quot;panama&quot;, &quot;nigeria&quot;}</p>
+<p>I would like to groupby(&quot;foo&quot;) and only retain the groups for which column &quot;baz&quot; contains <strong>all</strong> values in the set.</p>
+<p>So, the resulting df would contain only those lines (since bbb lacks Laos and ccc lacks Nigeria):</p>
+<pre><code>foo bar baz
+aaa 0   Laos
+aaa 45  Nigeria
+aaa 123 Panama
+ddd 4   Panama
+ddd 9   Laos
+ddd 987 Panama
+ddd 25  Nigeria
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Try with</p>
+<pre><code>s=df.groupby('foo').\
+      filter(lambda x : pd.Series([&quot;laos&quot;, &quot;panama&quot;, &quot;nigeria&quot;]).isin(x['baz'].str.lower()).all())
+Out[21]: 
+    foo  bar      baz
+0   aaa    0...(truncated, removed 137 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-08-05 14:11:17)
+<p>IIUC, <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.str.lower.html" rel="nofollow noreferrer"><code>Series.str.lower</code></a> with <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.isin.html" rel="nofollow noreferrer"><code>Series.isin</code></a> and <a href="https://pandas.pydata.org/pandas-docs/version/1.0.0/reference/api/pandas.core.groupby.GroupBy.transform.html" rel="nofollow noreferrer"><code> GroupBy.transform</code></a></p>
+<pre><code>l = [&quot;laos&quot;, &quot;panama&quot;, &quot;nigeria&quot;]
+s = df['baz'].str.lower()
+
+m = (s.isin(l)
+      .mask(df.duplicated(['baz', 'foo']), False)
+      .groupby(df['foo'])
+      .transform('...(truncated, removed 242 chars)</code></pre>
+<p>It is similar to:</p>
+<pre><code>m = ((s.isin(l) &amp; (~df.duplicated(['baz', 'foo'])))
+       .groupby(df['foo'])
+       .transform('sum').eq(len(l)))
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=1, created_at=2020-08-05 14:38:46)
+<pre><code>df1 = df[df.groupby('foo')['baz'].transform('nunique').eq(3)]
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-08-05 14:16:30) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,104 @@
+Thread metadata:
+- QuestionId: 58373389
+- Tags: <java><android><dependencies>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Android: Unable to resolve dependency
+
+<p>I'm new to using Android Studio and basically I'm having problem with my dependencies I've tried upgrading my gradle plugin version to 3.5.1 and my gradle version to 5.4.1 and still nothing happened. I basically have 2 projects in my workspace one is the nerarosbridgeclient which is my library and the robot utility which is my main application..</p>
+
+<p>here is my ERROR:</p>
+
+<pre><code>Unable to resolve dependency for ':robotutility@debug/compileClasspath': Could not resolve project :nerarosbridgeclient.
+Unable to find a matching configuration of project :nerarosbridgeclient:
+- None...(truncated, removed 244 chars)</code></pre>
+
+<p>- None of the consumable configurations have attributes.</p>
+
+<p>My build.gradle(Project):</p>
+
+<pre><code>// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+  buildscript {
+      repositories {
+       google()
+       jcenter()
+
+}
+dependencies {
+    classpa...(truncated, removed 241 chars)</code></pre>
+
+<p>My build.gradle(Module):</p>
+
+<pre><code>apply plugin: 'com.android.application'
+
+android {
+compileSdkVersion 28
+buildToolsVersion "29.0.1"
+defaultConfig {
+    applicationId 'com.nerarobotics.robotutility'
+    minSdkVersion 16
+    targetSdkV...(truncated, removed 245 chars)</code></pre>
+
+<p>And my settings.gradle</p>
+
+<pre><code>include ':robotutility', ':nerarosbridgeclient'
+</code></pre>
+
+<p>my LIBRARY build.gradle:</p>
+
+<pre><code>apply plugin: 'com.android.library'
+
+android {
+  compileSdkVersion 29
+  buildToolsVersion "29.0.2"
+
+
+defaultConfig {
+    minSdkVersion 16
+    targetSdkVersion 29
+    versionCode 1
+    versionName "1.0...(truncated, removed 245 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-10-14 09:11:37) [OTHER] Can you please add more build log to question. It will help.
+- (2019-10-14 09:13:47) [OTHER] have you tried with only implementation project(':nerarosbridgeclient')
+- (2019-10-14 09:19:13) [ASKER] @SebastienRieu just tried doing it. but still same error occurred
+- (2019-10-14 09:33:01) [OTHER] @YenBico can you please add `build.gradle` file for that library project as well.
+- (2019-10-15 00:19:53) [ASKER] @ShadowDroid sorry for the late reply. I have added the gradle for that library in the question. thanks!
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-10-14 09:21:54) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

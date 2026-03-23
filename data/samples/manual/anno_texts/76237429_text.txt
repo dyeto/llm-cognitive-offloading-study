@@ -1,0 +1,71 @@
+Thread metadata:
+- QuestionId: 76237429
+- Tags: <reactjs><typescript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+when use the useLocation show React Router caught the following error during render Error
+
+<p>I have a SubPaySuccess public component in react app like this:</p>
+<pre><code>const SubPaySuccess: React.FC = () =&gt; {
+
+    const location = useLocation();
+    if (location.search == null) {
+        return (&lt;div className=&quot;pay-success-body&quot;&gt;
+            &lt;h1...(truncated, removed 58 chars)</code></pre>
+<p>when run into this line <code>const location = useLocation();</code>,  show error:</p>
+<pre><code>ract-dom.production.min.js:189 Error
+    at router.js:270:11
+    at dp (index.js:141:79)
+    at Fp (SubPaySuccess.tsx:10:22)
+    at ki (react-dom.production.min.js:167:137)
+    at kl (react-dom.produc...(truncated, removed 246 chars)</code></pre>
+<p>this is the route <code>&quot;react-router-dom&quot;: &quot;^6.11.1&quot;</code> define:</p>
+<pre><code>import { createBrowserRouter } from 'react-router-dom';
+import App from '../page/index/Home';
+import Login from '../page/user/login/Login';
+import { SubPaySuccess } from 'rd-component';
+
+const routes...(truncated, removed 244 chars)</code></pre>
+<p>Am I missing something? what should I do to fixed this issue? the error was throw from <code>useLocation()</code>. BTW: the SubPaySuccess component was not define in current project, it defined in third party public lib.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-05-12 21:02:22) [OTHER] Can you link to the lib please? This looks like whats happens when you get 2 versions of react router at the same time. If the third party lib uses a different version, that would explain it. There are ways around it, but would need to see  ...[TRUNCATED, removed 12 chars]
+- (2023-05-13 03:21:11) [ASKER] I am tried this way to fix: https://stackoverflow.com/questions/76234908/why-i-get-this-error-cannot-read-properties-of-null-reading-usestate-on-my
+- (2023-05-13 14:02:44) [OTHER] If you can link to the third party lib i will be able to identify which package is causing the issue
+- (2023-05-13 14:19:07) [ASKER] this package named react-router-dom caused this issue.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

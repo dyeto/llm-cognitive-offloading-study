@@ -1,0 +1,72 @@
+Thread metadata:
+- QuestionId: 76166230
+- Tags: <python><multiprocessing><python-multiprocessing>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How can a Python program determine which core it is running on?
+
+<p>I need to debug a Python 3 program that uses the <code>multiprocessing</code> module.</p>
+<p>I want to keep track of which cores (of a multi-core machine) are getting used and how.</p>
+<p><strong>Q:</strong> I am looking for a way for the Python code to determine which core is running it.</p>
+<hr />
+<p>The closest I have found is to use the following:</p>
+<pre><code>multiprocessing.current_process()._identity[0] - 1
+</code></pre>
+<p>Putting aside the fact that such code appears to be &quot;going behind the API,&quot;<sup>1</sup> as far as I can tell, the code that initializes the <code>_identity</code> attribute makes no reference to the underlying hardware<sup>2</sup>, which I think is unsatisfactory.</p>
+<hr />
+<p><sup><sup>1</sup> For one thing, I can find no official documentation for the <code>_identity</code> attribute, as one would expect from the leading underscore in the name.</sup><br/><sup><sup>2</sup> More specifically, this code evaluates something like <code>next(_process_counter)</code>, where <code>_process_counter</code> is initially set to the value <code>itertools.count(1)</code>, and uses the the result as the basis for the <code>_identity</code> attribute's value.</sup></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-05-03 16:39:18) [OTHER] Processes don't necessarily stay on the same core, unless you take special provisions to lock it to a specific core.
+- (2023-05-03 19:57:48) [OTHER] `_identity` is used internally (to python-multiprocessing) for resource tracking, and should not be used or relied upon by users. Its usage or existence is not guaranteed to remain the same, nor would there be any warning of its changing (w ...[TRUNCATED, removed 201 chars]
+- (2023-05-03 19:59:38) [OTHER] I don't see how this could possibly ever be useful information (unless you do pinning, in which case you don't need to query because you already forced a specific association). Timeslices are _tiny_; sampling which core something is on at a ...[TRUNCATED, removed 86 chars]
+- (2023-05-04 01:16:47) [OTHER] @CharlesDuffy it would sound like from OP's question, they may be trying to do sampling statistics on which processor is being scheduled, which could definitely be a valid question in various scenarios (is the process being allocated to per ...[TRUNCATED, removed 56 chars]
+- (2023-05-05 16:29:01) [OTHER] They'd be better off using OS facilities to track that from _outside_ the process itself. (In Linux, that information is probably exposed via eBPF; certainly, one can get `switch` events to see when one is being moved onto or off of a CPU t ...[TRUNCATED, removed 179 chars]
+
+[ACCEPTED ANSWER]
+<p>This is absolutely going to be an OS-specific problem, but here's how to do it in Windows (<a href="https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocessornumberex" rel="nofollow noreferrer">source</a>). As mentioned in the comments, the processor number will likely be changing all the time unless you specifically pin the task to a given core (outside the scope of this answer).</p>
+<pre class="lang-py prettyprint-override"><code>from ctypes import *
+from ctypes import wintypes
+
+class PROCESSOR_NUMBER(Structure):
+    _fields_ = [(&quot;Group&quot;, wintypes.WORD),
+                (&quot;Number&quot;, wintypes.BYTE),...(truncated, removed 144 chars)</code></pre>
+<p><strong>Edit:</strong> for Ubuntu 20.04.5 (WSL)</p>
+<pre class="lang-py prettyprint-override"><code>from ctypes import *
+libc = CDLL("libc.so.6")
+print(libc.<a href="https://linux.die.net/man/3/sched_getcpu" rel="nofollow noreferrer">sched_getcpu()</a>)
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-05-04 00:56:23) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

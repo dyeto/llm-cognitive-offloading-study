@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 77332506
+- Tags: <python><multithreading><audio><video>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Running Python Code Simultaneously with Video Playback
+
+<p>I am working on a Python project where I need to play a video using Python, and I want the code below the video playback section to execute simultaneously. Currently, I am using a library like OpenCV to play the video. However, <strong>when the video starts playing, the subsequent codes in my script wait until the video playback is completed before executing.</strong></p>
+<p>I am looking for a way to make the Python code below the video playback section run concurrently with the video playback. This is essential for my project's real-time processing requirements.</p>
+<p>Can someone provide an example or guide me on how to play a video and execute the codes below it at the same time?</p>
+<p><em>Eg:</em> <strong>Video Playback Code (Using OpenCV, for example):</strong></p>
+<pre class="lang-py prettyprint-override"><code>import cv2
+
+# Video playback code here
+cap = cv2.VideoCapture('video.mp4')
+while cap.isOpened():
+    ret, frame = cap.read()
+    if not ret:
+        break
+    cv2.imshow('Video', frame)
+    if cv2.wai...(truncated, removed 191 chars)</code></pre>
+<p>its ok to use other libs instead of cv2,
+but when playing the video the codes below the video playing codes part also want to work</p>
+<p>I appreciate any help or suggestions on how to achieve concurrent execution of the video playback and the subsequent codes in my Python script. Thank you!</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-10-20 16:54:30) [OTHER] You could utilise [pygame](https://www.pygame.org/docs/) to play audio and video simultaneously in your case?
+- (2023-10-20 16:54:44) [OTHER] previous question: https://stackoverflow.com/questions/77325147/playing-separate-audio-and-video-files-simultaneously-in-python-seeking-assista (includes recommending pygame)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=-1, created_at=2023-10-20 20:21:47)
+<p>How about trying the <a href="https://docs.python.org/3/library/threading.html" rel="nofollow noreferrer">threading module</a>?</p>
+<pre><code>import cv2
+import threading
+    
+def playback():
+    cap = cv2.VideoCapture('video.mp4')
+    while cap.isOpened():
+        ret, frame = cap.read()
+        if not ret:
+            break
+        cv2.ims...(truncated, removed 189 chars)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2023-10-20 20:23:23) [OTHER] someone else already suggested that. it does not solve the synchronization problem. making a video player is not as trivial as you might think. also: your code doesn't actually solve anything. it just moves the entire main function into a s ...[TRUNCATED, removed 86 chars]
+  - (2023-10-20 20:39:10) [OTHER] @mrithul-e To start the thread I forgot to add play.start()
+  - (2023-10-20 20:42:40) [OTHER] please take the [tour]. you can [edit](https://stackoverflow.com/posts/77333595/edit) your answer
+
+[EDIT EVENTS] (limited)
+- (2023-10-20 20:47:03) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

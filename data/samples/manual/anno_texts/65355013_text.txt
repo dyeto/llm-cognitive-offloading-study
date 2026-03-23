@@ -1,0 +1,99 @@
+Thread metadata:
+- QuestionId: 65355013
+- Tags: <reactjs><checkbox><filter><react-hooks>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Filter an array of objects to render items according to checkboxes selected in React using hooks
+
+<p>What am I missing here?? I'm stuck trying to filter an array of objects conditionally in React. I have everything set up and working as I believe it should, but I think I'm just mixing a few things up in my inexperience.</p>
+<p>Ultimately I want to have all my objects rendered at start, but then filter according to checkboxes selected. For some reason the conditional statement for what to render is not working at all, and while I'm able to get my checkboxes state stored and changed with each click, I am not able to get it to filter.</p>
+<p>Here is my code for the component(StoneDisplay.js) This renders the list of checkboxes for filtering the list of stones to display, as well as the container that displays the list of stones. It contains instances of State for my checkboxes, along with the conditional rendering code for which stones to display. To state the obvious, without the conditional code, all items render fine.</p>
+<pre><code>import React, { /* useEffect, */ useState } from 'react'
+import StoneFilter from '../StoneFilter/StoneFilter'
+import Stone from '../Stone/Stone'
+
+import './StoneDisplay.css'
+
+const StoneDisplay = ({ s...(truncated, removed 246 chars)</code></pre>
+<p>Here is the component containing my checkboxes. I keep coming back here as I believe my problems could be from how I'm handling/saving the state. I am unable to determine how/why though..</p>
+<pre><code>import React from 'react'
+import StoneFilterListItem from '../StoneFilterListItem/StoneFilterListItem'
+import checkboxesType from './checkboxesType'
+import checkboxesColor from './checkboxesColor'
+
+im...(truncated, removed 246 chars)</code></pre>
+<p>Here is my component for each checkbox list item:</p>
+<pre><code>import React from 'react'
+
+
+const StoneFilterListItem = ({ type = &quot;checkbox&quot;, id, value, checked = false, onChange }) =&gt; {
+    console.log('StoneFilterListItem: ', id, value, checked)...(truncated, removed 155 chars)</code></pre>
+<p>Here is the checkboxesType.js used for filtering type, chcekboxesColor,js is similar so don't believe I need to post that too.</p>
+<pre><code>const checkboxesType = [
+    {
+      id: &quot;Marbre&quot;,
+      key: &quot;checkbox1&quot;,
+      label: &quot;marbre&quot;,
+      value: &quot;Marbre&quot;
+    },
+    {
+      id: &quot;Granit&quot...(truncated, removed 245 chars)</code></pre>
+<p>Adding App.js just incase too:</p>
+<pre><code ...[TRUNCATED, removed 1198 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-12-18 10:32:17) [OTHER] Could you provide a sample of stones array?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-12-18 11:22:59)
+<p>Without looking at your detailed implementation, I think you're missing the obvious here: Your <code>stonesToShow</code> array will never react to changes made after the initial render. That's because you defined it as a &quot;normal&quot; variable in the component <code>const stonesToShow = ...</code> and not as a &quot;React&quot; state <code>const [stonesToShow, setStonesToShow] = useState(...)</code></p>
+<p>Here is a very basic example that modifies values in an array, once with <code>useState</code> and once with a &quot;normal&quot; variable in the component:</p>
+<p><a href="https://codesandbox.io/s/floral-hooks-nsnvt?file=/src/App.tsx" rel="nofollow noreferrer">https://codesandbox.io/s/floral-hooks-nsnvt?file=/src/App.tsx</a></p>
+<p>When you click on the &quot;Modify array&quot; button, you can see that React does not rerender based on changes to the &quot;normal variable&quot;.
+You need <code>useState</code>/<code>useEffect</code> for that.</p>
+<p>So for your example:</p>
+<pre><code>const StoneDisplay = ({ stones }) =&gt; {
+  const [stoneType, setStoneType] = useState({})
+  const [stoneColor, setStoneColor] = useState({})
+  const [stonesToShow, setStonesToShow] = useState(stones)...(truncated, removed 245 chars)</code></pre>
+<p>Using the <code>useEffect</code> to set the state will actually trigger a rerender.</p>
+
+[Other Answer 1 Comments]
+  - (2020-12-18 12:44:24) [ASKER] Thank you for this info, however, when I try to implement this instance of state, stonesToShow is not getting initialized from props. i.e. when logging stones in the component, I receive the array of stones. However when I log stonesToShow  ...[TRUNCATED, removed 114 chars]
+  - (2020-12-18 12:50:54) [OTHER] I assume that `stonesToShow` is initialized correctly (based on your example above), but the filter does not use the right criteria, thus filterting everything in the array. Could you remove the filter (or just change the assignment (`item. ...[TRUNCATED, removed 205 chars]
+  - (2020-12-18 13:04:38) [ASKER] If I understood correctly, I changed the filter line to this: return currentStones.filter(item => item.type === true) with this change I am still logging an empty array for stonesToShow. I find it confusing as the stones props are being pas ...[TRUNCATED, removed 54 chars]
+  - (2020-12-18 13:09:25) [OTHER] No, I meant disabling the check completely: `return currentStones.filter(item => true)` - this won't filter any item, so you can check whether `StoneDisplay` is showing the data, which confirms that you passed the data correctly from the pa ...[TRUNCATED, removed 100 chars]
+  - (2020-12-18 13:19:46) [ASKER] Ok, when changed to: return currentStones.filter(item => true) I still am not getting stonesToShow to receive data. It appears I need to adjust how I'm passing the data. Do you have any suggestions as to any avenues to check? I am confused  ...[TRUNCATED, removed 64 chars]
+  - (2020-12-18 13:52:31) [ASKER] @BennetDams Ultimately, I have not changed anything, but now seems to be working. I did try to follow your suggestion of changing the way I was passing props. At one point I wrapped stones in brackets: const [stonesToShow, setStonesToShow]  ...[TRUNCATED, removed 345 chars]
+
+[EDIT EVENTS] (limited)
+- (2020-12-18 10:17:38) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

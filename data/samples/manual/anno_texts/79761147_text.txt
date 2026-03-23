@@ -1,0 +1,89 @@
+Thread metadata:
+- QuestionId: 79761147
+- Tags: <c#><.net><azure><azure-search-.net-sdk>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Upgrade Azure Search to Azure AI Search .NET SDK version 11 on .NET Core 3.1
+
+<p>I am trying to upgrade Azure Search to Azure AI Search .NET SDK version 11.</p>
+<p>I have been reading the online <a href="https://learn.microsoft.com/en-us/azure/search/search-dotnet-sdk-migration-version-11#UpgradeSteps" rel="nofollow noreferrer">MS documentation</a> with no luck</p>
+<p>I made some changes, but it's been hard to add the adaptation.</p>
+<p>Here is the original code:</p>
+<pre><code>public interface ICustomSearchIndexClient
+{
+    Task&lt;DocumentSearchResult&gt; SearchAsync(string searchTerm, SearchParameters parameters);
+}
+
+public class CustomSearchIndexClient : ICustomSearchInd...(truncated, removed 245 chars)</code></pre>
+<p>Here is my attempt. The returned code and the return type is an issue:</p>
+<pre><code>public interface ICustomSearchIndexClient
+{
+    Task&lt;SearchResult&gt; SearchAsync(string searchTerm, SearchOptions parameters);
+}
+
+public class CustomSearchIndexClient : ICustomSearchIndexClient
+{...(truncated, removed 245 chars)</code></pre>
+<p>I need an updated v11 document results type to be returned that I can sort or query.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-09-10 18:33:53) [OTHER] You did not share any error.
+- (2025-09-10 19:28:48) [OTHER] Core was developed so the same code would run on Windows, MAC, and Linux without any changes.  So Core rewrote the NET interfaces to the OS to make it the same on all OS. It was complex and was one in stages.  Core 3.1 was an intermediate c ...[TRUNCATED, removed 338 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-09-11 06:39:12)
+<p>The steps can be a bit confusing, the original <em>SearchIndexClient</em> has been renamed, and the new class with the old name has new meaning.</p>
+<ul>
+<li><code>SearchIndexClient</code> allows you to manage the Index itself, so create or drop an index.</li>
+<li><code>SearchClient</code> is used to execute queries against the content within an index and to manage the documents.</li>
+</ul>
+<p>If your implementation exposes methods for both managing and searching the index, then you may need both of these clients.</p>
+<p>As part of the upgrade you should also update the name of your fields/variables to match these new class definitions to prevent confusion when you compare with current documentation, as described in step 7, so start here:</p>
+<blockquote>
+<p><strong><a href="https://learn.microsoft.com/en-us/azure/search/search-dotnet-sdk-migration-version-11#steps-to-upgrade" rel="nofollow noreferrer">Step 7</a></strong><br />
+Update client references for queries and data import. Instances of SearchIndexClient should be changed to SearchClient. To avoid name confusion, make sure you catch all instances before proceeding to the next step.</p>
+</blockquote>
+<pre><code>private readonly SearchClient _searchClient;
+
+public CustomSearchIndexClient(string searchServiceName, string indexName, string apiCredential)
+{
+    _searchClient = new SearchClient(new System.Uri(sea...(truncated, removed 70 chars)</code></pre>
+<p>You should be seeing this error with your search method syntax ...[TRUNCATED, removed 2243 chars]
+[Other Answer 1 Comments]
+  - (2025-09-11 17:39:38) [ASKER] Hi Chris Schaller, thanks for your reply.  Instead of using public class MySimpleDocument, Can I use a dynamic type ?
+Or is there a way to use a collection of string type?
+OR Dictionary.
+this is because the DocumentSearchResult class has ...[TRUNCATED, removed 182 chars]
+  - (2025-09-12 02:21:12) [OTHER] @PiriformtestPiriformtes You misunderstand, `SearchResults<T>` is the generic implementation that use now instead of a dynamics type, where T is whatever the underlying model is that matches the index. We don't need to use the untyped/dicti ...[TRUNCATED, removed 162 chars]
+
+[EDIT EVENTS] (limited)
+- (2025-09-10 17:57:56) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

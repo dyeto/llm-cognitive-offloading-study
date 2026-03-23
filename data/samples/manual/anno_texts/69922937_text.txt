@@ -1,0 +1,95 @@
+Thread metadata:
+- QuestionId: 69922937
+- Tags: <python><sorting><merge><linked-list>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Merging two linked lists - how does the dummy node get updated?
+
+<p>Merge two sorted linked lists and return it as a sorted list. The list should be made by splicing together the nodes of the first two lists.</p>
+<p>we have l1:</p>
+<pre><code>ListNode{val: 1, next: ListNode{val: 2, next: ListNode{val: 4, next: None}}}
+</code></pre>
+<p>and l2:</p>
+<pre><code>ListNode{val: 1, next: ListNode{val: 3, next: ListNode{val: 4, next: None}}}
+</code></pre>
+<p>I merge them using the following code:</p>
+<pre><code># Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def mergeTwoLists(self, l1: L...(truncated, removed 245 chars)</code></pre>
+<p>This is what out is:</p>
+<pre><code>ListNode{val: -1, next: ListNode{val: 1, next: ListNode{val: 1, next: ListNode{val: 2, next: ListNode{val: 3, next: ListNode{val: 4, next: None}}}}}}
+</code></pre>
+<p>My question is how is <code>out</code> getting updated?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p><code>out</code> gets mutated in the first iteration of the <code>while</code> loop.</p>
+<p>It may help to visualise it.</p>
+<p>Just before the loop starts, we have created a dummy node (with value -1) and referred to it with <code>out</code> and <code>temp</code>:</p>
+<pre class="lang-none prettyprint-override"><code>                   l1
+                   ↓
+                 ┌────────────┐    ┌────────────┐    ┌────────────┐
+                 │ val:  1    │    │ val:  2    │    │ val:  4    │
+                 │ ne...(truncated, removed 510 chars)</code></pre>
+<p>In the first iteration we get into the <code>else</code> block, where <code>temp</code> is <em>mutated</em>. Since <code>temp</code> and <code>out</code> reference the same object, this mutates <code>out</code>.</p>
+<pre class="lang-none prettyprint-override"><code>                   l1
+                   ↓
+                 ┌────────────┐    ┌────────────┐    ┌────────────┐
+                 │ val:  1    │    │ val:  2    │    │ val:  4    │
+                 │ ne...(truncated, removed 527 chars)</code></pre>
+<p>After this update, both <code>l2</code> and <code>temp</code> are &quot;moved&quot; to refer to their successor. This ends the first iteration:</p>
+<pre class="lang-none prettyprint-override"><code>                   l1
+                   ↓
+                 ┌────────────┐    ┌────────────┐    ┌────────────┐
+                 │ val:  1    │    │ val:  2    │    │ val:  4    │
+                 │ ne...(truncated ...[TRUNCATED, removed 3036 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-11-12 04:08:30) [ASKER] Yes it does, thanks so much
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-11-11 07:30:07)
+<p>If it helps, you don't even need any temporary nodes. You can relink the existing nodes which makes it much simpler:</p>
+<pre><code>class Solution:
+    def mergeTwoLists(self, l1: ListNode, l2: ListNode) -&gt; ListNode:
+        if not (l1 and l2):
+            return l1 or l2
+        if l2.val &lt; l1.val:
+            l1, l2 = l2,...(truncated, removed 71 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-01-09 10:12:03) [OTHER] target=answer
+- (2023-01-09 10:14:07) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,113 @@
+Thread metadata:
+- QuestionId: 79432304
+- Tags: <c++><clang><virtual-functions>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Call to virtual method during construction bypasses virtual dispatch C++
+
+<p>I have the following code:</p>
+<pre class="lang-cpp prettyprint-override"><code>class IInterface {
+  public:
+    virtual ~IInterface() {}
+    virtual void doSomething() = 0;
+};
+
+class Concrete : public IInterface {
+  public:
+    Concrete() : data{0} {doSomething();}
+    void doSo...(truncated, removed 130 chars)</code></pre>
+<p>When I compile, Clang gives the following output:</p>
+<blockquote>
+<p>Call to virtual method doSomething during construction bypasses virtual dispatch</p>
+</blockquote>
+<ul>
+<li>What does the message mean? Is it warning me that static dispatch is done instead of virtual dispatch, or is it a warning of UB?</li>
+</ul>
+<p>Note that if in the Concrete's constructor I do <code>Concrete::doSomething()</code>, the message goes away.</p>
+<ul>
+<li>Is this UB?</li>
+</ul>
+<p>Say we do <code>Concrete c;</code>. This is what I think it happens:</p>
+<ol>
+<li>Memory for object <code>c</code> is allocated.</li>
+<li>The abstract class's constructor is called. The <code>__vptr</code> is pointing to a pure virtual function.</li>
+<li>The <code>Concrete</code> constructor is called. Initialization of any non-static members take place. Initialization complete, the <code>__vptr</code> now points to <code>Concrete</code>'s implementation of <code>doSomething()</code>. The constructor body is ran and it <em>should</em> call the overridden <code>doSomething()</code>.</li>
+</ol>
+<p>Is anything else than what I describe happening?</p>
+<hr />
+<p><strong>EDIT</strong></p>
+<p>It is clang-tidy that gives the message LLVM version 17.0.6</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-02-12 07:57:41) [OTHER] C++ is pretty clear about this : Don't call virtual methods in constructors and destructors.
+- (2025-02-12 08:06:45) [OTHER] If you know about constructor call order then you know that while a base object is constructing, the derived object is not yet constructed and its member functions can't be called safely. This knowledge should help you to answer your questi ...[TRUNCATED, removed 4 chars]
+- (2025-02-12 08:11:45) [ASKER] @3CxEZiVlQ I would understand this if the call to the virtual function happened in the base class constructor, in this case the IInterface. But in my example it happens in the Concrete constructor's body. This means that the Base/IIntefrace ...[TRUNCATED, removed 40 chars]
+- (2025-02-12 08:19:47) [OTHER] The warning is due to the possibility that something else derives from `Concrete` and overrides `doSomething`, this override won't be called, the one from `Concrete` will be instead. Marking `Concrete` as [`final`](https://en.cppreference.c ...[TRUNCATED, removed 50 chars]
+- (2025-02-12 08:26:47) [OTHER] Which version of clang are you using and what are the command line arguments? I could not reproduce this warning.
+- (2025-02-12 08:34:48) [OTHER] `Concrete::doSomething()` fixes the warning because it also bypasses virtual dispatch, but explicitly
+
+[ACCEPTED ANSWER]
+<p>There's nothing inherently wrong with calling virtual functions from constructors or destructors, and doing so does <strong>not</strong> bypass virtual dispatch. People who say that are oversimplifying what's really going on.</p>
+<pre><code>struct base {
+    virtual void f() { }
+    void g() { f(); }
+
+    base() {
+        f(); // always calls base::f
+        g(); // always calls base::f
+    }
+};
+
+struct intermediate : base {
+    void f()...(truncated, removed 143 chars)</code></pre>
+<p>The true rule is simply that virtual function calls in constructors (and destructors) are dispatched according to the rules for the class whose constructor is currently running.</p>
+<pre><code>intermediate i;
+    // base::base calls to f() and g() both call base::f
+    // intermediate::intermediate calls to f() and g() both call intermediate::f
+
+i.g();          // calls intermediate::f
+</code></pre>
+<p>People tend to get confused when there's another level of construction:</p>
+<pre><code>struct derived : intermediate {
+    derived() : intermediate() { }
+    void f() { }
+};
+
+derived d; // base::base() calls to f() and g() both call base::f
+           // intermediate::intermediate() cal...(truncated, removed 98 chars)</code></pre>
+<p>The key here is that during the construction of the <code>intermediate</code> subobject all virtual calls act as if they were being called on an object of type <code>intermediate</code>, even though the type of the actual object being constructed is <code>derived< ...[TRUNCATED, removed 594 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-02-12 19:36:15) [OTHER] All correct: From the standard: **11.9.5** Construction and destruction Paragraph 4: `Member functions, including virtual functions, can be called during construction or destruction. When a virtual function is called directly or indirectly  ...[TRUNCATED, removed 346 chars]
+- (2025-02-12 21:51:59) [ASKER] Then as I understand, the wording of the clang tidy message "bypassing virtual dispatch" is sort of misleading. Virtual dispatch still occurs but the calls will be dispatched depending on which object's constructor/destructor is executing.  ...[TRUNCATED, removed 101 chars]
+- (2025-02-12 23:10:44) [OTHER] @AngelosFr -- exactly right.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-02-12 08:58:15) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

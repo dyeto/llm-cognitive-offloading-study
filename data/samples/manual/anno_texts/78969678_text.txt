@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 78969678
+- Tags: <python><http><http-headers><sha256><linden-scripting-language>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Timed Hash Verification based web api call in Lindane Scripting Language
+
+<p>I am trying to call a web api which is secred by Timed Hash Verification system.</p>
+<p>I am able to call that API using python</p>
+<pre class="lang-py prettyprint-override"><code>import hmac
+import hashlib
+import time
+import requests
+import json
+
+def generate_timed_hash(secret_key, data):
+    timestamp = str(int(time.time()))  # Current Unix timestamp
+    message = data + time...(truncated, removed 555 chars)</code></pre>
+<p>I found <a href="https://wiki.secondlife.com/wiki/LlSHA256String" rel="nofollow noreferrer"><code>llSHA256String</code></a> for generating SHA256 string. But still not able to figure out way tranaslate that python code.</p>
+<p>Here is my attempt to make http call.</p>
+<pre><code>default
+{
+    state_entry()
+    {
+        llHTTPRequest(
+            &quot;https://some-host/api/secured-plan-detail/&quot;,
+            [
+                HTTP_METHOD, &quot;POST&quot;,...(truncated, removed 234 chars)</code></pre>
+<p>How can make such call in Lindane Scripting Language?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-09-11 04:49:52)
+<p>This is working for me.</p>
+<pre><code>default
+{
+    state_entry()
+    {
+        string time = llGetUnixTime();
+        string data = llList2Json(JSON_OBJECT, [&quot;userId&quot;, &quot;c088ab7f-dd04-4836-93cd-7ab2843db971&quot;]);...(truncated, removed 245 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

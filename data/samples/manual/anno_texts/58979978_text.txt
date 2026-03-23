@@ -1,0 +1,98 @@
+Thread metadata:
+- QuestionId: 58979978
+- Tags: <java><replace>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How t0 replace array or object element and remove unused duplicate ones
+
+<p>I have a arraylist with below values.</p>
+
+<pre><code>new Car[make:"omni",color:"red"]
+
+new Car[make:"swift",color:"blue"]
+
+new Car[make:"swift",color:"red"]
+
+new Car[make:"swift",color:"white"]
+
+new Car[make:"omni",color:"blue"]
+</code></pre>
+
+<p>I want to make a list out of this which should return Car 
+make as below.</p>
+
+<pre><code>new Car[make:"omni",color:"red","blue"]
+</code></pre>
+
+<p>Could you please let me know the code in java to do this?</p>
+
+<p>Thanks for the response in advance.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-11-21 16:58:40) [OTHER] Why is the Swift car model logically being removed here?  Note that a better design in this case would be to have the `color` field in your class modeled using a collection, rather than a string.
+- (2019-11-21 17:00:37) [OTHER] This is not Java, please use the right tags
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-11-21 18:52:32)
+<p>This is one way of doing it. But, please make sure to add minimal reproducible code next time to show what you have tried so far and where you struck.
+Car.java.</p>
+
+<pre><code>public class Car {
+private String make;
+private String color;
+
+public Car() {
+
+}
+
+public Car(String make, String color) {
+    this.make = make;
+    this.color = color;
+}
+
+public String getMake() {...(truncated, removed 245 chars)</code></pre>
+
+<p>}</p>
+
+<p>Main Method</p>
+
+<pre><code>`public static void main(String args[]) {
+    List&lt;Car&gt; cars = new ArrayList&lt;&gt;();
+    HashMap&lt;String, String&gt; resultMap = new HashMap&lt;&gt;();
+    cars.add(new Car("omni", "black")...(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-11-21 16:56:17) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

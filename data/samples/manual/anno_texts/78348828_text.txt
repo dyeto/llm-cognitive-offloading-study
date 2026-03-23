@@ -1,0 +1,68 @@
+Thread metadata:
+- QuestionId: 78348828
+- Tags: <c++><templates><constexpr>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+At compile time, determine smallest (unsigned) integer type fitting a value
+
+<p>I want a <code>smallest_unsigned_fitting_t</code> that can do this (or similar syntax):</p>
+<pre class="lang-cpp prettyprint-override"><code>constexpr std::size_t a = 42
+
+// Here, `smallest_unsigned_fitting&lt;a&gt;` should become `std::uint8_t`.
+// If, e.g., `a = 513`, then it should instead become `std::uint16_t`, etc.
+constexpr std::arr...(truncated, removed 61 chars)</code></pre>
+<p>Using C++20 is fine, so <code>std::in_range</code> is available. It seems like something using templates and maybe SFINAE should work.</p>
+<p>Any ideas how to approach this? Thanks in advance!</p>
+<h3>probably not useful, but here is my attempt which DOES NOT WORK:</h3>
+<pre class="lang-cpp prettyprint-override"><code>// THIS DOES NOT WORK!
+
+template &lt;std::size_t n,
+        typename = void&gt;
+struct smallest_fitting_unsigned {
+    using type = void;
+};
+
+template &lt;std::size_t n&gt;
+struct smallest_fitting_uns...(truncated, removed 547 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-04-18 16:16:04) [OTHER] Are C++20 concepts acceptable?
+- (2024-04-18 16:16:51) [OTHER] Related/dupe: [Find the smallest integer type that can count up to N](https://stackoverflow.com/questions/27559221/find-the-smallest-integer-type-that-can-count-up-to-n)
+- (2024-04-18 16:35:59) [OTHER] @user12002570 The linked question asks specifically about C++03, while this question seems to be about C++20.
+- (2024-04-18 17:10:17) [OTHER] I added another solution to the dupe
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

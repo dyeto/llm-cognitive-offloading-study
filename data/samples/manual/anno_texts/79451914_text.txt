@@ -1,0 +1,70 @@
+Thread metadata:
+- QuestionId: 79451914
+- Tags: <c#><.net>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+c# Environment.GetFolderPath for Environment.SpecialFolder.ApplicationData not respecting HOME
+
+<p>I have a CI/CD build environment that sandboxes the filesystem to /tmp. Binaries running in the sandbox do not have access to HOME or other directories. HOME is set to /tmp, which works for most apps but not for dotnet apps that rely on Environment.SpecialFolder.ApplicationData.</p>
+<p>As a test, I created a simple C# program that prints out the location of <code>Environment.SpecialFolder.ApplicationData</code> and <code>Environment.SpecialFolder.UserProfile</code>.</p>
+<pre><code>Console.WriteLine(&quot;UserProfile: &quot; + Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+Console.WriteLine(&quot;ApplicationData: &quot; + Environment.GetFolderPath(Environment...(truncated, removed 164 chars)</code></pre>
+<p>When I <code>dotnet run</code> this program, it correctly outputs the following:</p>
+<pre><code>UserProfile: /Users/mike
+ApplicationData: /Users/mike/Library/Application Support
+LocalApplicationData:/Users/mike/Library/Application Support
+</code></pre>
+<p>When I run this program in an environment where <code>$HOME</code> is set to <code>/tmp</code> (as is the case on my CI/CD build system), I get the following</p>
+<pre><code>mike@mac MyConsoleApp % bash
+bash-3.2$ export HOME=/tmp
+bash-3.2$ dotnet run
+UserProfile: /tmp
+ApplicationData: /Users/mike/Library/Application Support
+LocalApplicationData:/Users/mike/Library/Applica...(truncated, removed 13 chars)</code></pre>
+<p>The <code>UserProfile</code> correctly reflect <code>/tmp</code>, but the other special folders like <code>ApplicationData</code> and <code>LocalApplicationData</code> still reference <code>/Users/mike</code>. I would expect these folders to be relative to the user's home.</p>
+<p>I tried setting <code>DOTNET_CLI_HOME</code> to <code>/tmp</code>, but that didn't help.</p>
+<p>Without changing my C# code, what is the proper way to tell dotnet that ApplicationData should be relative to HOME?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-02-19 15:34:50) [OTHER] This question is similar to: [XDG Basedir directories for Windows](https://stackoverflow.com/questions/43853548/xdg-basedir-directories-for-windows). If you believe it’s different, please [edit] the question, make it clear how it’s differen ...[TRUNCATED, removed 75 chars]
+- (2025-02-19 15:35:54) [OTHER] There was a change in .NET 8 related to this, so it's probably by design: https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/8.0/getfolderpath-unix
+- (2025-02-19 16:10:11) [ASKER] The XDG basedir question seems to only be loosely related. The answer seems to be related to Etienne's link above, which documents that Mac OS is getting the path from NSDocumentDirectory. Is there a way to manually change this value to be  ...[TRUNCATED, removed 36 chars]
+- (2025-02-19 16:25:07) [OTHER] Try setting [$XDG_CONFIG_HOME](https://source.dot.net/#System.Private.CoreLib/src/libraries/System.Private.CoreLib/src/System/Environment.GetFolderPathCore.Unix.cs,08f316cae34e2553,references) to fix [ApplicationData](https://source.dot.net ...[TRUNCATED, removed 116 chars]
+- (2025-02-19 17:03:25) [ASKER] Doesn't work, I think it's hitting the [TARGET_OSX](https://source.dot.net/#System.Private.CoreLib/src/libraries/System.Private.CoreLib/src/System/Environment.GetFolderPathCore.Unix.cs,103) code above and using `NSSearchPathDirectory.NSAppl ...[TRUNCATED, removed 104 chars]
+- (2025-02-19 19:04:26) [OTHER] Not sure if this link may help: https://developers.redhat.com/blog/2018/11/07/dotnet-special-folder-api-linux  -- may have to set XDG_CONFIG_HOME and XDG_DATA_HOME environment variables.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-02-19 16:23:15) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

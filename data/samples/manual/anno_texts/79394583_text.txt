@@ -1,0 +1,69 @@
+Thread metadata:
+- QuestionId: 79394583
+- Tags: <python><fastapi>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to get the form-data from bytes objects
+
+<p>I have this API</p>
+<pre><code>from fastapi import FastAPI,UploadFile, File,Depends,status,Body,Request, Form
+@app.post('/myapi')
+async def getmyapi(body=Body(...)):
+    print(body)
+</code></pre>
+<p>this shows bytes code like this,</p>
+<pre><code>b'------WebKitFormBoundaryAVwbJDu8StWnEwnW\r\nContent-Disposition: form-data; name=&quot;metadata&quot;\r\n\r\n{&quot;sections&quot;:[{&quot;sec.....
+</code></pre>
+<p>I can see the <code>form-data</code> and structure,</p>
+<p>I would like to pick up the metadata from form-data.</p>
+<p>I tried this , but in vain</p>
+<pre><code>print(body.name)
+-&gt;AttributeError: 'bytes' object has no attribute 'name'
+</code></pre>
+<p>How can I make it?</p>
+<hr />
+<p>I changed like this and solved thanks to the @Chris's comment</p>
+<pre><code>#async def getmyapi(body=Body(...)):
+async def getmyapi(metadata: str = Form(...), file: List[UploadFile] = File(...)):
+    print(json.loads(metadata)) #it shows the dict!
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-01-28 17:04:56) [OTHER] Does [this](https://stackoverflow.com/a/76971147/17865804) answer your question?
+- (2025-01-28 18:40:47) [ASKER] Thank you it solves my problem . I updated my article
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-01-28 17:05:53) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

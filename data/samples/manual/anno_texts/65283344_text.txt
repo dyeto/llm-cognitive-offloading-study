@@ -1,0 +1,62 @@
+Thread metadata:
+- QuestionId: 65283344
+- Tags: <python><tkinter><tk-toolkit>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How can I bind the <"Return"> key and button widget to the same function on Tkinter?
+
+<p>I am currently trying to make a GUI that allows a user to either use a button or Enter key to run my program. I was trying to figure out if there was a way where either using the button or pressing Enter could execute the same function without having to rewrite the same function for both actions separately. The &lt;&quot;Return&quot;&gt;, Enter, key is currently bound with an entry field I created. Both the key bind and button are set to execute the same function, but no luck. Is this possible? Is there perhaps a better way to achieve this? Below is sample code of what I have so far. Please let me know what would be the best alternative in this scenario, I would very much appreciate it. Thanks.</p>
+<pre><code>def but_test(entry):
+print(entry)
+
+H = 700
+W = 925
+
+root = tk.Tk()
+
+canvas = tk.Canvas(root, bg=&quot;#8080ff&quot;, height = H, width = W)
+canvas.pack(fill = &quot;both&quot;, expand = True)
+
+frame =...(truncated, removed 245 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You can use <code>lambda</code> in <code>bind()</code> as well:</p>
+<pre class="lang-py prettyprint-override"><code>entry.bind(&quot;&lt;Return&gt;&quot;, lambda e: but_test(entry.get()))
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-12-14 04:39:40) [ASKER] Thank you so much! I tried adding this before, but I might of made a mistake.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

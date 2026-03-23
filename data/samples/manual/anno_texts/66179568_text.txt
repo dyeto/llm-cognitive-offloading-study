@@ -1,0 +1,88 @@
+Thread metadata:
+- QuestionId: 66179568
+- Tags: <javascript><jquery>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to get value from onkeyup?
+
+<p>How can I get input values that change with user data into javascript function? I couldn't do it with onchange. My example code block is as follows.</p>
+<p>Thanks..</p>
+<ul>
+<li>The value must initially be 0.</li>
+<li>Changing values need to be assigned to a variable within the demo () function.</li>
+</ul>
+<pre><code>&lt;input type=&quot;text&quot; name=&quot;from&quot; id=&quot;from&quot; value=&quot;0&quot;/&gt;
+&lt;input type=&quot;text&quot; name=&quot;to&quot; id=&quot;to&quot; value=&quot;0&quot;/&gt;
+</code></pre>
+<p><a href="https://jsfiddle.net/0onzLqu3/" rel="nofollow noreferrer">jsfiddle demo</a></p>
+<pre><code>function demo() {
+    
+    var x = document.getElementById(&quot;from&quot;).getAttribute('value');
+    var y = document.getElementById(&quot;to&quot;).getAttribute('value');
+
+    console.log(x, y);
+}...(truncated, removed 1 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Here is one way you can get the new value inside demo every time it changes:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>function demo() {
+  const from = document.getElementById("from");
+  console.log(from.value);
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;input type="text" name="from" id="from" value="0" onkeyup="demo()" /&gt;
+    
+    </code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-02-12 22:13:55)
+<p>That's how, for example, you can do it:</p>
+<pre><code>function demo() {
+    
+    var x = document.getElementById(&quot;from&quot;);
+    var y = document.getElementById(&quot;to&quot;);
+        
+    x.addEventListener('input', function(evt) {
+        cons...(truncated, removed 159 chars)</code></pre>
+<p><a href="https://jsfiddle.net/6nr2zk9h/" rel="nofollow noreferrer">https://jsfiddle.net/6nr2zk9h/</a></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-02-20 14:05:31) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

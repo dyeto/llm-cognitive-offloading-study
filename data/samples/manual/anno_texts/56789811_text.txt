@@ -1,0 +1,92 @@
+Thread metadata:
+- QuestionId: 56789811
+- Tags: <java><spring><generics>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to fix "No suitable method found" even after upper bounding of generic parameter
+
+<p>In my Spring boot project, I have several different methods that are each called with different parameters but they have a common list of elements, actions, which can be one of two types of objects (ActionCommon or ActionInstance) but <strong>both implement the same interface Action</strong>. However, despite using upper bound generics, I am getting no suitable method found error and I have no idea why.</p>
+
+<p>This is a spring boot project consisting of several modules, this is a new module providing new functionality using existing data model (which I cannot edit). Much of the functionality is the same, the only difference between functions is the amount of arguments.</p>
+
+<p>I've tried using directly the interface instead of generics, but my list returns as a list of specific objects using the interface and I cannot change that.</p>
+
+<p>PriceService.java</p>
+
+<pre class="lang-java prettyprint-override"><code>public interface PriceService {
+
+    List&lt;Price&gt; parseActionsToPrices(List&lt;? extends Action&gt; actions, Client client, Offer offer)
+
+    List&lt;Price&gt; parseActionsToPrices(List&lt;? exte...(truncated, removed 84 chars)</code></pre>
+
+<p>OfferService.java</p>
+
+<pre class="lang-java prettyprint-override"><code>public class OfferServiceImpl implements OfferService
+
+    @Autowired
+    PriceService priceService
+
+    @Override
+    public List&lt;Price&gt; getPrices(Client client, Offer offer) {
+        List&lt;...(truncated, removed 129 chars)</code></pre>
+
+<p>ContractService.java</p>
+
+<pre class="lang-java prettyprint-override"><code>public class ContractServiceImpl implements ContractService
+
+    @Autowired
+    PriceService priceService
+
+    @Override
+    public List&lt;Price&gt; getPrices(Client client, Contract contract) {...(truncated, removed 149 chars)</code></pre>
+
+<p>Usage in question is</p>
+
+<ol>
+<li><p>Get a list of either ActionCommon or ActionInstance from a function.</p></li>
+<li><p>Call interface method with said list and the appropriate arguments .</p></li>
+<li><p>Expect result of function back</p></li>
+</ol>
+
+<p>Instead, I get a (for example) <code>no suitable method found for parseActionToPrices(List&lt;ActionCommon&gt;, Client, Offer)</code> error.
+Same result for all the methods.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-06-27 11:18:34) [OTHER] Somewhat related: https://stackoverflow.com/questions/5495383/java-generics-wildcard-question-list-extends-a, also https://stackoverflow.com/questions/25619676/java-generic-type-for-wildcard-extends-allow-to-add-only-null
+- (2019-06-27 13:41:40) [ASKER] Those issues don't really apply to this case, I do not need to add to the list, I just need to read from it so in theory, this should work. But for some reason, it doesn't invoke the right function.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

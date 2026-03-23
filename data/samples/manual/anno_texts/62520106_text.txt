@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 62520106
+- Tags: <python><django><testing>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to test related models in Django v3
+
+<p>I am trying to test <code>Destination</code> and <code>Comment</code> models and check if they are related in the test.</p>
+<p>I have already tested the <code>Destinations</code> models and it pass the test with the approach:</p>
+<pre><code>def test_destinations_model(self):
+        destination = Destinations.objects.create(
+            tour_title = 'test1',
+            booking_start_date='2021-05-30',
+            booking_end_date= '2022...(truncated, removed 245 chars)</code></pre>
+<p>However, I don't know how to test the <code>Comment</code> model since it is related to the <code>Destinations</code> one. I have done the following approach but the test is failing with the following message:</p>
+<pre><code>#message of failing test for test_comment_model 
+
+self.assertEquals(destination, comment)
+AssertionError: &lt;Destinations: test1&gt; != &lt;Comment: Comment test1 by John&gt;
+</code></pre>
+<pre><code>
+#Failling test:
+def test_comment_model(self):
+        #post not needed to test as foreignKey
+        destination = Destinations(
+            tour_title = 'test1',
+            booking_start_date='2021...(truncated, removed 245 chars)</code></pre>
+<pre><code>class Destinations(models.Model):
+
+    author = models.CharField(max_length=200, unique=False)
+    tour_title = models.CharField(max_length=250)
+    description = RichTextUploadingField()
+    image =...(truncated, removed 245 chars)</code></pre>
+<pre><code>
+class Comment(models.Model):
+    post = models.ForeignKey(Destinations,on_delete=models.CASCADE,related_name='comments')
+    name = models.CharField(max_length=80)
+    email = models.EmailField()...(truncated, removed 244 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-06-22 17:32:18) [OTHER] what exactly are you trying to test here, Destination model instance is not equal to Comment model instance for sure.
+- (2020-06-22 17:34:51) [ASKER] Sorry for the approach and thank you for reply. I am new in testing and I am finding it difficult to test models that have ForeignKey() methods. I just tried to create an instance of Destinations model as same as Comment and tried to assert ...[TRUNCATED, removed 49 chars]
+
+[ACCEPTED ANSWER]
+<p>I am still not sure what exactly you want to test but if you want to check if Comment is related to destination you could check by following</p>
+<pre><code>    self.assertEquals(destination, comment.post)
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-06-22 17:46:37) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

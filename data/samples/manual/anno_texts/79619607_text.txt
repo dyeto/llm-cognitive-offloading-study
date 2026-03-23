@@ -1,0 +1,73 @@
+Thread metadata:
+- QuestionId: 79619607
+- Tags: <javascript><c++><qt>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Why QJSEngine seems to forget classes between "evaluate" calls?
+
+<p>Let suppose the following code in JS, executed with QJSEngine::evaluate :</p>
+<pre><code>class TemplateRenderer{}
+
+function TemplateRenderer2(){}
+
+var obj1 = new TemplateRenderer2();// OK
+var obj2 = new TemplateRenderer(); // OK
+</code></pre>
+<p>And in a second call to QJSEngine::evaluate :</p>
+<pre><code>var obj3 = new TemplateRenderer2();// OK
+var obj4 = new TemplateRenderer(); // &quot;ReferenceError: TemplateRenderer is not defined&quot;
+</code></pre>
+<p>Why the class definition is lost between <code>evaluate</code> calls?</p>
+<hr />
+<p>The C++ code to run this:</p>
+<pre><code>#include &lt;QCoreApplication&gt;
+#include &lt;QJSEngine&gt;
+
+
+auto main(int argn, char* argv[] ) -&gt; int
+{
+    QCoreApplication app(argn, argv);
+    QJSEngine engine;
+    engine.installExtensions(Q...(truncated, removed 245 chars)</code></pre>
+<p>I am using Qt 6.8.1.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-05-13 13:23:53) [OTHER] Part of the explanation might be this ([source](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class)) : *class declarations do not create properties on globalThis when declared at the top level of a script (un ...[TRUNCATED, removed 29 chars]
+- (2025-05-13 13:41:41) [ASKER] Interesting, indeed it explains half of the question. I still don't understand why multiple calls to evaluate react differently: probably the context is somehow reset each time, but I could not find references to it. Thank you.
+- (2025-05-13 14:48:06) [OTHER] I would imagine `globalThis` is the primary means of sharing variables between calls to `evaluate`, so if classes are not assigned to it, that would explain the problem. Copy your first bit of code in a node.js shell and inspect `this`, you ...[TRUNCATED, removed 49 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-05-13 12:39:18) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

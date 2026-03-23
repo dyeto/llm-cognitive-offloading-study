@@ -1,0 +1,64 @@
+Thread metadata:
+- QuestionId: 76781555
+- Tags: <javascript><math><bezier><spline><cubic>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Generating heights from a Bezier curve or bell / cubic/ quadratic function over a range of integers?
+
+<p>I want to generate a set of heights that fit a the onto a bell shaped curve for an array of points [0,1,2,3,4,5,6,7,8,9, 10].</p>
+<p>I don't have a formula for the curve, all though this question <a href="https://stackoverflow.com/questions/25582882/javascript-math-random-normal-distribution-gaussian-bell-curve">does have various implementations</a>.</p>
+<p>The 0 should be at the beginning of the curve and the 10 should be at the end and the max height should be 100.</p>
+<p>And the maximum point could be at the center but I'm also wondering if there is a way to skew it, so for example the max could be above 3?</p>
+<p>If there's a library that can do this that would be great too.</p>
+<p>Something like <a href="https://github.com/Pomax/bezierjs" rel="nofollow noreferrer">BezierJS</a> that would allow for dragging points over an image and then sampling heights from the curve over the range of integers would be really awesome.</p>
+<p>In Inkscape we can take the Bezier tool and fit a curve to a set of points.  I wonder if it's possible to recreate a &quot;Mini&quot; version of this on canvas so that we could fit a curve to a set of points and then sample the heights over the integer range?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-07-27 17:07:51) [OTHER] I'm a little confused here, because at 41k rep, you know that questions asking for libraries or approaches etc. is literally [one of the reasons](/help/on-topic) to close a question here, and you know that deleting your previously closed qu ...[TRUNCATED, removed 353 chars]
+
+[ACCEPTED ANSWER]
+<p>The function to calculate height of <code>x</code> given mean and standard deviation is called probability density function. See <a href="https://www.probabilitycourse.com/chapter4/4_2_3_normal.php" rel="nofollow noreferrer">here</a> for the formula and math behind. The stretching of the height can be done in a linear fashion. I've added also <a href="https://www.jsdelivr.com/package/npm/chartjs-plugin-dragdata" rel="nofollow noreferrer">drag plugin</a> for <a href="https://www.chartjs.org/" rel="nofollow noreferrer">chart js</a>.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>// calculate probability density function (chatGPT)
+function calculateNormalPDF(x, mean, stdDev) {
+  return 1 / (stdDev * Math.sqrt(2 * Math.PI)) * Math.exp(-Math.pow(x - mean, 2) / (2 * Math.pow(stdD...(truncated, removed 1767 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;
+&lt;script src="https://chrispahm.github.io/chartjs-plugin-dragdata/assets/chartjs-plugin-dragdata.min.js"&gt;&lt;/script&gt;...(truncated, removed 67 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

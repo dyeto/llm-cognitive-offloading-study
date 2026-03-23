@@ -1,0 +1,63 @@
+Thread metadata:
+- QuestionId: 75820432
+- Tags: <java><pdf><pdf-generation><pdfbox>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Unable to append data in PDF using PDFBox
+
+<p>I'm using PDFBox and trying to append data(Highlight,Draw Image, etc.) in a PDF. I've noticed that when I use <em>document.getPage(0)</em>, it doesn't append the data. But when I use <em>document.addPage()</em> it adds the data but in a new page. I want to add the data in an existing page. This is the code that I'm using.</p>
+<pre><code>File file = new File(&quot;FinalPDF 1.pdf&quot;);
+PDDocument document = PDDocument.load( new File(file) );
+PDPage page1 = document.getPage(0);
+PDPageContentStream stream1 = new PDPageContentStream(doc...(truncated, removed 244 chars)</code></pre>
+<p>I tried 'PDAnnotation' and 'PDAnnotationTextMarkup' for highlighting but it still doesn't work.</p>
+<p>Uploaded the two PDFs below.</p>
+<ol>
+<li>document.getPage(0) - PDF 1.pdf</li>
+<li>document.addPage - FinalPDF 1.pdf</li>
+</ol>
+<p><a href="https://wetransfer.com/downloads/a4e9659711a101403d25ba549a7ff78b20230327104217/19fa30" rel="nofollow noreferrer">https://wetransfer.com/downloads/a4e9659711a101403d25ba549a7ff78b20230327104217/19fa30</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-03-23 09:30:15) [OTHER] As you're drawing on an existing page, have you made sure that your coordinates 250, 200 are in the visible page area? Also you use the same file name for reading and writing; please try to save the result in a different file.
+- (2023-03-23 10:06:00) [ASKER] Yes. when I try the same coordinates using '.addPage' it adds the image in the visible page area. I tried saving in a different file as well. It's still the same.
+- (2023-03-23 10:17:38) [OTHER] *"when I try the same coordinates using '.addPage' it adds the image in the visible page area."* - a new page created by PDFBox usually has a matching coordinate system. But an arbitrary file you loaded may have a completely different one.  ...[TRUNCATED, removed 122 chars]
+- (2023-03-23 10:58:23) [ASKER] Yes. I tried different combinations of coordinates. Even fetched coordinates of a particular text on a page and tried adding the image/highlight there. The page remains unchanged.
+- (2023-03-23 13:01:46) [OTHER] Can you share your test pdf after adding the image to an existing page?
+- (2023-03-24 04:51:53) [ASKER] I've added the screenshots on the question.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-03-24 04:50:41) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

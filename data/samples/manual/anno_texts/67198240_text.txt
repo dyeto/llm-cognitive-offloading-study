@@ -1,0 +1,87 @@
+Thread metadata:
+- QuestionId: 67198240
+- Tags: <java><spring><transactions><spring-integration>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 11
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Transaction support with asyc channel( executor channel)
+
+<p>I read data from a Q and pass to executor channel to process. No the transaction scope with main thread will not work. How can i can create a  transaction  from executor channel which has multiple direct channels downstream.
+Here is the config</p>
+<pre><code>Read data from some Queue ( gateway)
+&lt;int:channel id=&quot;mainChannel&quot;&gt;
+        &lt;int:interceptors&gt;
+            &lt;int:wire-tap channel=&quot;channel1&quot;/&gt;
+            &lt;int:...(truncated, removed 246 chars)</code></pre>
+<p>So what Channel4-Channel9( all direct channel) does store the data in DB based on some business logic.
+requirement is wrap the flow from channel1 to Channel4-Channel9 in single transaction. I tried to find online but couldn't anything.</p>
+<p><strong>EDIT</strong>
+Here is what i am doing now</p>
+<pre><code>Read data from some Queue ( gateway)
+&lt;int:channel id=&quot;mainChannel&quot;&gt;
+        &lt;int:interceptors&gt;
+            &lt;int:wire-tap channel=&quot;channel1&quot;/&gt;
+            &lt;int:...(truncated, removed 246 chars)</code></pre>
+<p>Channel4,Channel5 ...Channel9 they all do insert in DB. what i want if any of insert fail transaction should be rolled back.
+Still its not rolling back transaction if one of the DB insert fail.</p>
+<p>EDIT 3</p>
+<pre><code>&lt;tx:advice id=&quot;txAdvice&quot; &gt;
+        &lt;tx:attributes&gt;
+            &lt;tx:method name=&quot;send&quot; propagation=&quot;REQUIRES_NEW&quot;/&gt;
+        &lt;/tx:attributes&gt;
+ &lt;/...(truncated, removed 150 chars)</code></pre>
+<p><em><strong>EDIT 4 [Solved Config]</strong></em></p>
+<pre><code>&lt;int:channel id=&quot;mainChannel&quot;&gt;
+        &lt;int:interceptors&gt;
+            &lt;int:wire-tap channel=&quot;channel1&quot;/&gt;
+            &lt;int:wire-tap channel=&quot;channel2&quot;...(truncated, removed 246 chars)</code></pre>
+<p><em><strong>ERROR</strong></em></p>
+<pre><code>org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.integration.config.ConsumerEndpointFactoryBean#10': Cannot resolve reference to bean 'org.sp...(truncated, removed 245 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>The transaction is just tied to a thread boundaries, so you can't start a transaction sending a message to that executor channel and expect it to be expanded to the subscriber of that channel on the other side, which is going to be indeed a different thread.</p>
+<p>However if you point is slightly different (not clear from your question), and you really expect a transaction be be started with your <code>chain</code> when it consumes a message and dispatches it to one or more of those channels in the router, then it is possible via <code>&lt;int:request-handler-advice-chain&gt;</code> and nested <code>&lt;bean&gt;</code> configuration for the <code>TransactionHandleMessageAdvice</code>.</p>
+<p>See more info about transactions in docs: <a href="https://docs.spring.io/spring-integration/reference/html/transactions.html#transactions" rel="nofollow noreferrer">https://docs.spring.io/spring-integration/reference/html/transactions.html#transactions</a></p>
+<p>See also this my old answer: <a href="https://stackoverflow.com/questions/18901510/keep-transaction-within-spring-integration-flow/18914424#18914424">Keep transaction within Spring Integration flow</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-04-22 17:39:59) [ASKER] 'However if you point is slightly different (not clear from your question), and you really expect a transaction be be started with your chain when it consumes a message and dispatches it to one or more of those channels in the router, then  ...[TRUNCATED, removed 207 chars]
+- (2021-04-22 17:46:48) [OTHER] But you can in the first member of the `chain`. The chain by itself does nothing: just calls the first member which will reply to the next and so on. Starting TX from the first will really make the whole chain transactional.
+- (2021-04-23 10:43:50) [ASKER] Thanks Artem for help, i  have edit my original post just showing what did, still its not working, am i missing anything?
+- (2021-04-23 13:45:23) [OTHER] Right. You didn't get me. You have to use that special `TransactionHandleMessageAdvice` instead of standard `<tx:advice>`: https://docs.spring.io/spring-integration/reference/html/messaging-endpoints.html#tx-handle-message-advice. The stand ...[TRUNCATED, removed 320 chars]
+- (2021-04-23 19:04:37) [ASKER] This says it supports from version 5.0 but i m using 4.3, will it work for lower version?
+- (2021-04-23 19:42:55) [OTHER] Well, for that case see my answer in other similar question. I posted a link in the answer.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-04-21 18:33:36) [OTHER] target=answer
+- (2021-04-23 10:42:33) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

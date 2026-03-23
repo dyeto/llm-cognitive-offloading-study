@@ -1,0 +1,117 @@
+Thread metadata:
+- QuestionId: 62703561
+- Tags: <reactjs><class><components>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+React. In class component Return doesnt work
+
+<p>I am new with react. Just started today. I am on the Class Component Subject when I write return it is supossed to return the htm but it doesn´t. Anyone know my errors?</p>
+<pre><code>import React, { Component } from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+class App extends Component {
+  render() {
+    return (
+      
+    )
+  }
+}
+
+export default App;
+</code></pre>
+<p>I´m going to send the picture</p>
+<p><a href="https://i.sstatic.net/Q7mjl.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/Q7mjl.png" alt="enter image description here" /></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-07-02 19:25:29) [OTHER] The code snippet and the right image are incomplete. You haven't yet written what you want it to return. Is that what you're asking about?
+- (2020-07-02 19:26:16) [OTHER] You need to add some code inside the `return` statement.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-07-02 19:44:48)
+<p>Just add <code>&lt;div&gt;Hello&lt;/div&gt;</code> (or whatever you want to be there) on line 8</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2020-07-02 19:45:38)
+<pre><code>import React, { Component } from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+class App extends Component {
+  render() {
+    return (
+      
+    )
+  }
+}
+
+export default App;
+</code></pre>
+<p>Is a great example of a class based component boilerplate. However, you're saying return... Well... nothing. Without going into the intricacies of JSX, Babel, etc, the basic answer is that your class isn't returning anything, so there's nothing to show.</p>
+<pre><code>class App extends Component {
+  render() {
+    return (
+      &lt;div&gt;
+        &lt;h1&gt;Oh, hi there!&lt;/h1&gt;
+      &lt;/div&gt;
+    )
+  }
+}
+</code></pre>
+<p>Will result in the DOM rendering a div and a h1 with the text &quot;Oh, hi there!&quot;.</p>
+<p>It's essentially the same as writing a standard function and returning a value, but you're returning JSX!
+An example if you were writing a standard JS function with these same problems would be:</p>
+<pre><code>const sumNumbers = (firstNumber, secondNumber) =&gt; { 
+  let answer = firstNumber + secondNumber
+  return;
+}
+
+console.log(sumNumbers(1, 2));
+// undefined
+</code></pre>
+<p>Versus</p>
+<pre><code>const sumNumbers = (firstNumber, secondNumber) =&gt; { 
+  return firstNumber + secondNumber;
+}
+
+console.log(sumNumbers(1, 2));
+// 3
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

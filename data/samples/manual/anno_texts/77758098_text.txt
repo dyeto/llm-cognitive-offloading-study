@@ -1,0 +1,75 @@
+Thread metadata:
+- QuestionId: 77758098
+- Tags: <python><sockets><server><ursina>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Python Socket Error : A request to send or receive data was disallowed because the socket is not connected and no address was supplied
+
+<p>I am currently creating a multiplayer game and files named <code>client.py</code> and <code>server.py</code>. The server is launching properly, multiple clients can connect, everything is working fine.</p>
+<p>What I want now is the <strong>server to restart once the game is finished</strong> instead of closing and restarting manually. I tried several methods with the modules <code>sys</code> and <code>os</code> but all of them thrown with an error.
+I suppose I need to close the server then launch it again. I use the module <a href="https://github.com/kstzl/UrsinaNetworking" rel="nofollow noreferrer">UrsinaNetworking</a> to make it easier.</p>
+<p>I wrote the following functions in <code>server.py</code> :</p>
+<pre class="lang-py prettyprint-override"><code>def GenerateServer():
+    print(&quot;Hello from the server !&quot;)
+    global Server
+    Server = UrsinaNetworkingServer(&quot;localhost&quot;, 25565)
+    global Easy
+    Easy = EasyUrsinaNetworking...(truncated, removed 15 chars)</code></pre>
+<pre class="lang-py prettyprint-override"><code>@Server.event
+def EndGame(Client, when):
+    Server.close()
+    GenerateServer()
+</code></pre>
+<p>I needed to add the <code>Server.close()</code> in the module file <code>ursinanetworking.py</code> in the <code>class UrsinaNetworkingServer():</code></p>
+<pre class="lang-py prettyprint-override"><code>    def close(self):
+        self.server.shutdown(socket.SHUT_RDWR)
+        self.server.close() # Built-in Socket API function
+        print (&quot;closed&quot;)
+</code></pre>
+<p>And that throws into the following an error.</p>
+<blockquote>
+<p>Python Socket Error : A request to send or receive data was disallowed because the socket is not connected and no address was supplied</p>
+</blockquote>
+<p>Am I missing the point or something? Let me know if you need some more details.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-01-04 15:24:51) [OTHER] Why? Why close and reopen it? What’s the point?
+- (2024-01-06 07:54:54) [ASKER] @user207421 to reset data in it
+- (2024-01-08 10:49:34) [OTHER] ‘To reset data in it’ why?
+- (2024-01-11 17:07:10) [ASKER] to start a new game!
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-01-04 11:54:55) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

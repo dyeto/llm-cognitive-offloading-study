@@ -1,0 +1,97 @@
+Thread metadata:
+- QuestionId: 79313164
+- Tags: <javascript><arrays><google-sheets><google-apps-script><google-sheets-api>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 7
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Bundling changes made by a script, so that it can be reverted by one undo (ctrl+z)
+
+<p>I've written an Apps Script function that sets values to non-contiguous cells in multiple sheets. This particular function is tied to a custom sheet operation that the user can call from a custom menu tab. I have posted a reproducible example of my apps script code below and here is the sheet that the code is bound to:</p>
+<p><a href="https://docs.google.com/spreadsheets/d/1cfeEH8wofk5pVPMEpxGAsV9eP2P4zmxiT-N7dU_RTbU/edit?usp=sharing" rel="nofollow noreferrer">https://docs.google.com/spreadsheets/d/1cfeEH8wofk5pVPMEpxGAsV9eP2P4zmxiT-N7dU_RTbU/edit?usp=sharing</a></p>
+<p>What the code is doing in essence is there is a table in sheet1 that the user can choose to load data from. Each row of the table corresponds to the appropriate section to the right of the grey columns in sheet2 and sheet3 to load on the left. Whatever was on the left will be pushed onto the stack on the right.</p>
+<p>The problem my sheet exposes is the <code>undo</code> capability of the sheet. What I want is for the sheet to be &quot;undoable&quot; atomically in one go with <code>ctrl+z</code> or <code>undo</code> if the function is run. However what I'm seeing is that the sheet requires more than one undo to fully revert the change. If I add another sheet, the number of <code>undos</code> required increases. I'm not sure why this is happening and I have not observed this behavior before in such similar functions (similar in complexity) that I've written for my sheet. A user below proposed that I utilized Google's Advanced Service <code>Sheets.Spreadsheet.batchUpdate()</code> however I've received confirmation from a Google developer that this does not allow for <code>undos</code> at all so it's not a tenable solution. I have verified this.</p>
+<p>How can I fix this issue so that when the function is run, it can be fully reverted with only one <code>undo</code>?</p>
+<pre><code>function load() {
+  let toLoad = &quot;Acc1&quot;; //Hardcoded. Can change here
+  
+  const sheet1              = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(&quot;sheet1&quot;);
+  const sheet...(truncated, removed 246 chars)</code></pre>
+<p>EDIT: I added a sheet bound to the code above to facilitate testing.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-12-28 05:30:52) [OTHER] `1)` There are roughly 15+ functions assigned to variables for which the code is not included in the question. `2)` Please re-read [How do I ask a good question?](https://stackoverflow.com/help/how-to-ask) and [How to create a Minimal, Repr ...[TRUNCATED, removed 177 chars]
+- (2024-12-28 05:31:27) [OTHER] `1)` The title does not describe the problem. Please edit the title. `2)` Please edit the question to describe the circumstances where a user would want/need to "undo" the function. `3)` Please describe how the function is triggered.
+- (2024-12-28 05:36:05) [OTHER] There are a number of existing questions, comments, discussions and answers regarding "undoing" a function. Have you looked at any of these and would you summarise why your scenario is not addressed by any of these?
+- (2024-12-28 07:39:29) [ASKER] You're misunderstanding what I mean by "Undo". The function in the question is a sheet operation that a user can invoke via a custom menu that is created via Apps Script's `ui.createMenu()` If the user performs this custom operation but for ...[TRUNCATED, removed 326 chars]
+- (2024-12-28 08:16:27) [ASKER] I can replace the ambiguous functions with their actual values if it helps to clarify things but I don’t think it’s really germane to the question.
+- (2024-12-28 09:47:12) [OTHER] `but for whatever reason wants to undo that operation using google sheet's Undo button (ctrl+z)` I'm asking - if you never write to a sheet, then 1) why would one want to "undo" a process, and/or 2) why not have a script that "undo's" the o ...[TRUNCATED, removed 161 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2025-01-23 09:48:23)
+<p>Do you need to be able to edit the data on the left side of the grey column? If not, then I might have a regular formula solution.</p>
+<p>First, I turned on iterative calculation with max iteration of one. This should only be applied to formulas that are using iterative calculations. It won't impact your other formulas.</p>
+<p>Next, I converted your script into the formula equivelant. All of your script's setValues arrays are compressed and stored as the dropdown storage cell, E4. There are three storage options. A reset option to revert back to the original sample data, an option to step forward an iteration, identified with the green dot. Finally, there's the option that was stored last round.</p>
+<p>After selecting the next toLoad value in T2, use the dropdown storage and select the option below the label with the green dot. Each table has a formula near the top left cell that spills the table/value.</p>
+<p>Most importantly, undo only requires one click in this setup to reverse the last round of changes.</p>
+<p>Here is the spreadsheet that includes the formulas. Let me know if you have any questions.</p>
+<p><a href="https://docs.google.com/spreadsheets/d/1jg0gr3ko7WL7bYPA90Qi5eBvpxL3I83BUzi6K6bkUNY/edit?usp=sharing" rel="nofollow noreferrer">Undo Update Test: Formula Version</a></p>
+<p><strong>Correction:</strong> This solution doesn't need to have iterative calculations turned on. It uses two nice properties of dropdowns: A) once an option is manually selected, it beco ...[TRUNCATED, removed 2096 chars]
+[Other Answer 1 Comments]
+  - (2025-01-23 10:25:21) [OTHER] Very creative, nice! It would be good if you could add the T/P pattern directly in the answer for reference, and perhaps explain it a little?
+  - (2025-01-23 14:50:09) [OTHER] Added. Thanks for the suggestion.
+
+[Other Answer 2] (score=2, created_at=2024-12-28 14:06:05)
+<p>For &quot;undo&quot; to work as one call for all changes made by a script invocation, You would need to batch all the requests into one <a href="https://developers.google.com/apps-script/reference/spreadsheet/range#setvaluesvalues" rel="nofollow noreferrer"><code>Range.setValues()</code></a> call instead of calling <code> Range.setValue()</code> multiple times.</p>
+<p>It is not possible to batch all the requests, if you need to <code>get</code> data in-between <code>set</code> calls. You have to make all changes in-place without depending on the sheet or spreadsheet functions at all for this to work. Also, it is best practice to <a href="https://developers.google.com/apps-script/guides/support/best-practices#use_batch_operations" rel="nofollow noreferrer">batch up operations</a>:</p>
+<blockquote>
+<p>Alternating read and write commands is slow.</p>
+</blockquote>
+<p>Testing a <a href="https://stackoverflow.com/help/minimal-reproducible-example">mcve</a> with three sheets and putting three random values in all three sheets,</p>
+<pre><code>//@OnlyCurrentDoc
+function t1(){
+  SpreadsheetApp.getActive().getSheets().forEach(
+   sh =&gt; sh.getRange(&quot;A1&quot;).setValue(Math.random())
+  )
+}
+</code></pre>
+<p>One undo(CTRL+Z) does remove all the random values from all the three sheets.</p>
+
+[Other Answer 2 Comments]
+  - (2024-12-29 03:06:30) [ASKER] And this is possible if you are setting values in non-contiguous cells in different sheets?
+  - (2024-12-29 04:45:04) [OTHER] @J_code It is possible to set values in non contiguous cells in different sheets using sheets api(or advanced Google services), but I haven't tested undo in particular. You may need to dummy test two set calls as a single batch request and  ...[TRUNCATED, removed 29 chars]
+  - (2025-01-16 21:35:42) [ASKER] Please see the edit above. There is an issue with your suggested solution.
+  - (2025-01-17 11:22:41) [OTHER] @J_code you cannot undo a Sheets API operation by pressing **Control+Z** because the request is handled outside of your user session. It's much like you cannot directly undo a change that was done by another user while you watched the sprea ...[TRUNCATED, removed 27 chars]
+
+[EDIT EVENTS] (limited)
+- (2024-12-28 13:50:34) [OTHER] target=question
+- (2024-12-29 01:11:08) [OTHER] target=answer
+- (2025-01-23 14:47:06) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

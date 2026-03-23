@@ -1,0 +1,62 @@
+Thread metadata:
+- QuestionId: 78533984
+- Tags: <python><pytorch><huggingface-transformers><huggingface-trainer>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Implementing a weighted loss function in SFTTrainer
+
+<p>Currently you can let SFTTrainer teach your models to learn to predict every token in your dataset, or you can let it train on &quot;completions only&quot;, using the <code>DataCollatorForCompletionOnlyLM</code> class.</p>
+<p>I would like something in between, where certain tokens have a higher weight than others.</p>
+<p>I thought it would be fairly trivial, but nope.</p>
+<p>Here's what I currently came up with (using Unsloth, so I can try this out on Google Collab):</p>
+<pre class="lang-py prettyprint-override"><code>import transformers
+import torch.nn as nn
+import torch
+from datetime import datetime
+from transformers import PreTrainedTokenizerBase
+from typing import List, Dict, Any
+from unsloth import is_bfloat16...(truncated, removed 5636 chars)</code></pre>
+<p>Each entry in my dataset is an object that has a single property <code>pieces</code>.
+<code>pieces</code> is an array, and it contains other objects. Each object inside it has a <code>text</code> and a <code>weight</code> property.</p>
+<p>As soon as it starts to calculate the loss, it seems to take a long while (a few seconds) until it eventually just OOMs: ran out of CUDA memory.</p>
+<p>So what exactly am I doing wrong, and how can I fix it?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-05-26 00:27:16) [OTHER] Reduce the sizes first?
+- (2024-11-06 20:43:25) [OTHER] were you able to sort it out? I'm also curious
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

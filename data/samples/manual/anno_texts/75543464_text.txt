@@ -1,0 +1,92 @@
+Thread metadata:
+- QuestionId: 75543464
+- Tags: <php><namespaces>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+PHP namespace: "fall back to global" WITHIN CODE?
+
+<p>If one uses namespaces AND as the namespace statement needs to be the first code statement, is there a way (in the very same file) to &quot;fall back&quot; into global space as you can go into other namespaces (and back to any) using the &quot;namespace&quot; keyword?</p>
+<p>I know that I could include another file at any point and in that file, which would fall back to global, but I explicitly want to know - I write some own parsing code - IF that is possible WITHIN the SAME file at all)</p>
+<p>I tried all namespace statements I could think of for the global space but with no success. So, what I would search for:</p>
+<p>[CODE START]</p>
+<pre><code>namespace SPACE1;
+
+class declarations;
+
+namespace SPACE2;
+
+class declarations;
+
+namespace [GLOBAL];
+</code></pre>
+<p>class declarations that will go into global namespace;</p>
+<pre><code>namespace SPACE3;
+
+class declarations;
+</code></pre>
+<p>[CODE END]</p>
+<p>Any way to do that?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2023-02-23 11:11:18)
+<p>You can use brackets to combine global non-namespaced code with namespaced code:</p>
+<pre class="lang-php prettyprint-override"><code>namespace SPACE1 {
+  // namespace declarations
+}
+
+namespace SPACE2 {
+  // namespace declarations
+}
+
+namespace {
+  // global declarations
+}
+</code></pre>
+<p>For more information:</p>
+<blockquote>
+<p>To combine global non-namespaced code with namespaced code, only bracketed syntax is supported. Global code should be encased in a namespace statement with no namespace name as in</p>
+</blockquote>
+<p><a href="https://www.php.net/manual/en/language.namespaces.definitionmultiple.php#example-297" rel="nofollow noreferrer">https://www.php.net/manual/en/language.namespaces.definitionmultiple.php#example-297</a></p>
+
+[Other Answer 1 Comments]
+  - (2023-02-24 10:09:07) [ASKER] Thanks for your answer & sorry I did not mention in my question, that I know abot the curly brackets use case and in my test I found that it's possible there.
+
+I explicitly wanted to know if it's also possible if the "normal" namespace stat ...[TRUNCATED, removed 164 chars]
+  - (2023-02-24 10:25:37) [OTHER] @jwka Ah, I understand. I have tried a few things and read the documentation, but didn't come across a solution without braces
+  - (2023-02-25 22:00:17) [ASKER] Thanks a lot for your time spent to help! Much appreciated! As of now I "believe" there's no possibility to fall back without the use of curly brackets. So, I will not spend more time to deal with that "exception". So, I guess this answer c ...[TRUNCATED, removed 22 chars]
+
+[EDIT EVENTS] (limited)
+- (2023-02-23 10:24:54) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

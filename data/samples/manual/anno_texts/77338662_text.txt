@@ -1,0 +1,72 @@
+Thread metadata:
+- QuestionId: 77338662
+- Tags: <html><http><web-scraping><url>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Programmatically get movie name from hulu url?
+
+<p>I am using JavaScript.</p>
+<p>Is there any programmatic way to fetch the movie name from a hulu url?</p>
+<p>For example for the url</p>
+<blockquote>
+<p><a href="https://www.hulu.com/watch/78974b54-1feb-43ce-9a99-1c1e9e5fce3f" rel="nofollow noreferrer">https://www.hulu.com/watch/78974b54-1feb-43ce-9a99-1c1e9e5fce3f</a></p>
+</blockquote>
+<p>The response should be</p>
+<pre><code>My Favorite Girlfriend
+</code></pre>
+<p>The URL itself is just a uuid. I tried to fetch the page and look at the http response headers, html meta tag, but there is nothing useful.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-10-22 05:01:02) [OTHER] add the code you had tried
+- (2023-10-22 05:08:01) [OTHER] Did you send this request based on an exposed API? If so please do share.
+
+[ACCEPTED ANSWER]
+<p>Looking at the document returned from that URL there is a script tag that contains the information you need:</p>
+<pre class="lang-html prettyprint-override"><code>&lt;script type=&quot;application/ld+json&quot;&gt; 
+   {&quot;@context&quot;:&quot;http://schema.org&quot;,&quot;@type&quot;:&quot;Movie&quot;,&quot;name&quot;:&quot;My Favorite Girlfriend&quot;,&quo...(truncated, removed 158 chars)</code></pre>
+<p>Using the npm package cheerio and some javascript to parse this:</p>
+<pre class="lang-js prettyprint-override"><code>const cheerio = require('cheerio');
+
+const getMovieName = async (url) =&gt; {
+
+    const htmlContent = await (await fetch(url)).text();
+
+    // Load the HTML content into cheerio
+    const $ = cheerio...(truncated, removed 813 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-10-22 05:18:13) [ASKER] wow, good catch. I am using JavaScript
+- (2023-10-22 05:40:06) [OTHER] I've updated this with a full nodejs example, if you found this helpful please mark it as complete :)
+- (2023-10-22 14:43:23) [ASKER] thank you so much @FuzzyLogic12 . it does work and i learned from it.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-10-22 05:15:11) [ASKER] target=question
+- (2023-10-22 05:39:12) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

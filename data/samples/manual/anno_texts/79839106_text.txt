@@ -1,0 +1,53 @@
+Thread metadata:
+- QuestionId: 79839106
+- Tags: <javascript><firefox><clipboard>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Prevent Firefox from repeatedly asking for permission to access the clipboard
+
+<p>I have a webpage that tries to check the contents of the user's clipboard using <code>navigator.clipboard.readText()</code>. There's a button the page that can import something from the user's clipboard, but only if the contents are in the right format. I want to enable the button if the contents are in that format, and disable it if not.</p>
+<p>Since there isn’t any easy way to know when the clipboard contents have updated, I'm checking it repeatedly. Chrome just asks for permission to access the clipboard once, but Firefox asks every time I try to check the clipboard contents, and pops up a rather unhelpful ephemeral context menu to do so.</p>
+<p>I'm aware that setting <code>dom.events.testing.asyncClipboard</code> in <code>about:config</code> solves the problem, but I can't ask all my site's users to do this.</p>
+<p>Is there a way to get Firefox to only check once and then silently allow reading the clipboard going forwards?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-12-05 22:06:28) [OTHER] you can only read clipboard contents on a user action, and only if permission is given.  It's a security thing.  (used to be a fairly common exploit to steal crypto...)
+- (2025-12-08 09:49:54) [ASKER] Thanks @browsermator, I had a feeling that might be the case. Why would Chrome allow ongoing access though? It seems like that could go wrong pretty quickly if a site was compromised.
+- (2025-12-08 11:08:48) [OTHER] _"Why would Chrome allow ongoing access though?"_ - are you leaving / reloading the page you are doing this on in between, or do you stay on it? If the latter, Chrome probably assumes the risk of it getting "compromised" in that state is ra ...[TRUNCATED, removed 13 chars]
+- (2025-12-08 18:27:49) [OTHER] not sure why Chrome wouldn't keep prompting you... you might check to see if an updated clipboard is actually updated on your end of things...  I would think a user-action would be needed each time access is needed.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-12-05 16:35:27) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

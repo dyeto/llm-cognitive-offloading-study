@@ -1,0 +1,58 @@
+Thread metadata:
+- QuestionId: 78822236
+- Tags: <javascript><node.js><typescript><prisma>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+In prisma, how to add a custom field on query result?
+
+<p>I have an implicit many-to-many relation: User and Post. A user could like many posts, and a post could be liked by many users.
+Here is the schema:</p>
+<pre class="lang-js prettyprint-override"><code>model User {
+  id         String    @id @default(dbgenerated(&quot;uuid_generate_v4()&quot;)) @db.Uuid
+  posts      Post[]    @relation(&quot;author&quot;)
+  likes      Post[]    @relation(&quot;like&...(truncated, removed 369 chars)</code></pre>
+<p>Now I want to get the post lists to render. For every post, there will be a heart showing if it's already liked by current user. How could I get a structure with type <code>Post &amp; { isLiked: boolean }</code> ? It would be perfect if it could be done in one query.</p>
+<p>Further more, since the type <code>Post &amp; { isLiked: boolean }</code> is not imported from prisma, where should I store the type? I want to follow the single source of truth rule.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-08-01 17:20:34)
+<p>You cannot have computed fields on prisma, but you can work around this by extending the prisma client. You can find an example <a href="https://www.prisma.io/docs/orm/prisma-client/queries/computed-fields#:%7E:text=Prisma%20Client%20does%20not%20yet,generic%20with%20additional%20computed%20fields." rel="nofollow noreferrer">here</a>.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

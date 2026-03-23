@@ -1,0 +1,86 @@
+Thread metadata:
+- QuestionId: 79845281
+- Tags: <c++><templates><static><initialization><language-lawyer>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Initialization order of static variables in class templates
+
+<p>What determines the order of initialization of static variables in class templates?</p>
+<p>Consider for example the program as follows:</p>
+<pre class="lang-cpp prettyprint-override"><code>#include &lt;iostream&gt;
+
+int f() { static int s = 0; return ++s; }
+
+template &lt;typename T&gt;
+struct A {
+    inline static int i = f(), j = f(), k = f();
+};
+
+int main() {
+    (void)A&lt;int&gt;::j...(truncated, removed 142 chars)</code></pre>
+<ul>
+<li>I would expect that <code>i</code>, <code>j</code>, <code>k</code> are initialized in the order of their declaration, as MSVC does, which prints <code>123</code> here.</li>
+<li>On the other hand, EDG prints <code>231</code>.</li>
+<li>And GCC/Clang both print <code>312</code>: <a href="https://gcc.godbolt.org/z/3975nc5or" rel="nofollow noreferrer">Online demo</a>.</li>
+</ul>
+<p>Is the initialization order implementation specific? Does it depend on inline/outline definition of static variable (seems to depend in EDG)?</p>
+<p>Thanks to @Yksisarvinen, who noticed</p>
+<blockquote>
+<p>that template is important, because in normal class <a href="https://gcc.godbolt.org/z/19rs8zjqz" rel="nofollow noreferrer">all 4 compilers initialise static members in order of declaration</a> (though I can't tell if this is mandated by standard or just a coincidence).</p>
+</blockquote>
+<p>I do not think that this is a duplicate of <a href="https://stackoverflow.com/questions/29822181/prevent-static-initialization-order-fiasco-c">another question</a>, since there it asks about initialization of unrelated static objects (probably from several translation units), and here I am interested in the initialization order of statics from one class, and especially the peculiarities which manifest themselves only in class templates and not in ordinary classes.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-12-12 22:29:57) [OTHER] You have *a* static object tucked behind a function, but the members of `A` are not, and their initialization order still has no guarantee. I don't see how `A` being a class template has any bearing on the SIOF. But I'm not a language lawye ...[TRUNCATED, removed 29 chars]
+- (2025-12-12 23:02:48) [OTHER] @sweenish SIOF occurs when you have a static object that for initialisation needs another static object defined in a different translation unit. There's no SIOF here - everything is in one TU and `s` is always initialised before `i`, `j` or ...[TRUNCATED, removed 308 chars]
+- (2025-12-12 23:08:17) [OTHER] If I am reading the standard correctly it looks like no order is guaranteed in this case: https://timsong-cpp.github.io/cppwp/basic.start.dynamic#1
+- (2025-12-13 03:22:31) [OTHER] Order of initialization of independent objects should not be guaranteed, and you should not rely on it.
+
+[ACCEPTED ANSWER]
+<p>The standard doesn't guarantee a single order for initialization of the given three static data members because their dynamic initialization(dynamic since the call <code>f()</code> is used as initializer) is unordered. This can be seen from <a href="https://eel.is/c++draft/basic.start.dynamic#1" rel="noreferrer">basic.start.dynamic</a>:</p>
+<blockquote>
+<p>Dynamic initialization of a non-block variable with static storage duration is <strong>unordered if the variable is an implicitly or explicitly instantiated specialization</strong>, is partially-ordered if the variable is an inline variable that is not an implicitly or explicitly instantiated specialization, and otherwise is ordered.</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>that template is important, because in normal class all 4 compilers initialise static members in order of declaration</p>
+</blockquote>
+<p>OTOH, for normal classes, the initialization will be partially-ordered because of the <code>inline</code> keyword i.e., in case of normal classes, the output is guaranteed to be <code>123</code>.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-12-16 15:15:28) [OTHER] please explain this part (i.e how it is unordered?) : "because their dynamic initialization(dynamic since the call f() is used as initializer) is unordered"
+- (2025-12-16 15:35:58) [OTHER] @HeartBleed @HeartBleed Here we have a side effect which is the call to a non-constexpr function like `f()` so we have dynamic initialization and thus unordered.
+- (2025-12-17 05:24:55) [OTHER] Thanks, but I'm still confused :  order is clear i.e `i` then `j` then `k` gets their initial value at runtime in the order written and programs execute sequentially (single threaded) then where exactly this unordering comes from?
+- (2025-12-17 05:55:38) [OTHER] @HeartBleed  See the [reference](https://eel.is/c++draft/basic.start.dynamic#1) I mentioned in my answer, that is where the standard says that the initialization will be **unordered** in this case. That means the standard doesn't guarantee  ...[TRUNCATED, removed 119 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-12-13 09:57:53) [ASKER] target=question
+- (2025-12-16 08:19:11) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

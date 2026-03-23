@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 67503896
+- Tags: <python><tkinter><encoding><sublimetext3>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+problem with Cyrillic chars in tkinter listbox
+
+<p>I am using Sublime Text 3, and printing Cyrillic chars is fine.
+But when the same string is inserted into the Tkinter listbox, the string remains
+unchanged.
+The string is:</p>
+<pre><code>st = '\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0414\u0440\u0435\u0432\u043d\u0435\u0438\u0306 \u0413\u0440\u0435\u0446\u0438\u0438 \u0421\u0435\u0440\u0433\u0435\u044f \u041a\u0430\u0440\u043f\u04...(truncated, removed 75 chars)</code></pre>
+<p>I have tried this build system:</p>
+<pre><code>{
+    &quot;shell_cmd&quot;: &quot;python \&quot;$file\&quot;&quot;,
+    &quot;file_regex&quot;: &quot;^[ ]*File \&quot;(...*?)\&quot;, line ([0-9]*)&quot;,
+    &quot;selector&quot;: &quot;source.pyth...(truncated, removed 82 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2021-05-12 12:57:55)
+<p>By running below code, I am able to insert the string into both a label and a listbox, without any issues.</p>
+<pre class="lang-py prettyprint-override"><code>import tkinter as tk
+
+st = '\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0414\u0440\u0435\u0432\u043d\u0435\u0438\u0306 \u0413\u0440\u0435\u0446\u0438\u0438 \u0421\u0435\u0440\u0433\u0435\u044f \u041a...(truncated, removed 218 chars)</code></pre>
+<p><a href="https://i.sstatic.net/SZ2bv.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/SZ2bv.png" alt="enter image description here" /></a></p>
+
+[Other Answer 1 Comments]
+  - (2021-05-12 13:10:08) [ASKER] yes that works for me too. The problem maybe that I use the log file, from which the strings are read. I have tried to use encoding as: with open(LOG, 'r', encoding="utf-8") as f: But that truncates the data, I don't get all the strings.
+  - (2021-05-12 14:13:19) [OTHER] try `open(LOG, 'rb')` and then decoding the output
+
+[Other Answer 2] (score=0, created_at=2021-05-12 17:35:24)
+<p>The solution that works for me is to use file reading in usual mode and not specifying the encoding in the open(file) command.
+Because the log contains filenames in several languages I have had to use 2 try except blocs.</p>
+<pre class="lang-py prettyprint-override"><code>with open(LOG, 'r') as f:
+    for line in f:
+        for part in line:
+            try:
+                # this fixes Cyrillic file names
+                part = part.encode('utf8').decode(&quot;unicode...(truncated, removed 316 chars)</code></pre>
+
+[Other Answer 2 Comments]
+  - (2021-05-12 18:25:47) [OTHER] The `pass` statements were redundant so I removed them.
+  - (2021-05-12 18:33:06) [ASKER] @tripleee, yes you are correct.  I will keep either pass or print statements once the code will be fully functional.
+
+[EDIT EVENTS] (limited)
+- (2021-05-12 12:49:26) [ASKER] target=question
+- (2021-05-12 17:44:25) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

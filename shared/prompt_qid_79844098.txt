@@ -1,0 +1,124 @@
+You are annotating learning/self-regulation traces in a Stack Overflow thread.
+
+Task:
+Given the thread content, output a SINGLE JSON object with 8 binary indicators (0/1) and short evidence.
+Be conservative: label 1 only when there is clear evidence in the provided text.
+Do NOT add extra keys beyond those requested.
+
+Definitions (binary indicators):
+- TA (Task Analysis & goal setting): clear problem statement + constraints/context (OS/version), expected vs actual, reproducible details.
+- PL (Planning / strategy selection): explicit plan or approach choice (e.g., "I will isolate...", "I searched docs...", "I'll bisect...").
+- EN (Enactment / trial actions): evidence of attempts (tried A/B, code variations, commands run) before asking (e.g., “I tried A/B/C”).
+- MO (Monitoring): diagnostic evidence while troubleshooting (logs, stack traces, intermediate outputs, incremental observations).
+- EV (Evaluation): checking solution quality / verifying ("works for X but not Y", tests, confirmation, edge cases).
+- SC (Strategy change / iteration): revisions after feedback (edits, updated code, changed approach, follow-up adjustments).
+- HR (Help-seeking regulation): effective help-seeking behaviors (responds to clarifications, provides new info, targeted question, quick follow-up).
+- RF (Reflection / knowledge consolidation): summarizes root cause / lesson learned / generalization for future use.
+
+Evidence: keep it under 20 words, directly from the text, ideally quoting the relevant snippet.
+
+Output JSON format:
+{
+  "TA": {"value": 0 or 1, "evidence": "..." },
+  "PL": {"value": 0 or 1, "evidence": "..." },
+  "EN": {"value": 0 or 1, "evidence": "..." },
+  "MO": {"value": 0 or 1, "evidence": "..." },
+  "EV": {"value": 0 or 1, "evidence": "..." },
+  "SC": {"value": 0 or 1, "evidence": "..." },
+  "HR": {"value": 0 or 1, "evidence": "..." },
+  "RF": {"value": 0 or 1, "evidence": "..." }
+}
+
+Thread metadata:
+- QuestionId: 79844098
+- CreatedAt: 2025-12-11 15:29:42
+- Tags: <python><algorithm><search><graph-theory><depth-first-search>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+When to mark visited in iterative DFS? at push or at pop
+
+<p>I'm working on implementing the iterative (non-recursive) version of dfs. I'm confused <strong>when to mark a node as visited</strong>: <strong>at push or at pop</strong>.</p>
+<p>In bfs, we mark visited when pushing it to queue, so it seems naturally that we should also do the same in dfs. In my understanding, marking at push (earlier stage than pop) also seem to reduce duplicated finding because the same point would have the same result and thus improve speed.</p>
+<p>However, I've learnt that a more common and preferred way is to mark at pop. I couldn't think of any advantages of this way. They should both be, however, able to find a solution and only differ in paths.</p>
+<p><strong>So are both ways accepted as correct dfs and why marking at pop is preferred?</strong></p>
+<p>sample code for mark at pop:</p>
+<pre><code>def dfs()
+    visited = set()
+    stack.push(start)
+    while not stack.isEmpty():
+        now = stack.pop()
+    
+        visited.add(now)  # Mark visited at pop
+    
+        if isGoal(now):...(truncated, removed 168 chars)</code></pre>
+<p>sample code for mark at push:</p>
+<pre><code>def dfs()
+    visited = set(start)
+    stack.push(start)
+    while not stack.isEmpty():
+        now = stack.pop()
+        if isGoal(now):
+            return &quot;Found&quot;
+        for nbr in find_n...(truncated, removed 182 chars)</code></pre>
+<hr />
+<p>Edit:</p>
+<p>Marking at pop can be indeed the preferred way for dfs if we choose to &quot;check visited&quot; at pop as well. Instead of checking neighbours by <code>if not nbr in visited:</code>, we can check the node to be expanded instead by <code>if not now in visited:</code>. Compared with my original code of checking visited at push, checking visited at pop seems safer and correct because we just don't expand it but before that we still add it to stack. The reason why we mark visited at pop is as @MattTimmermans said.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-12-11 15:49:17) [OTHER] You might want to compare the two algorithms based on the maximum size of `visited` and number of calls to `visited.add()`.
+
+[ACCEPTED ANSWER]
+<p>There's a trade-off involved here.</p>
+<p>As @trincot said in his answer, marking nodes when you push them onto the stack can be more efficient, since it ensures that each node will only be pushed, and therefore processed, once.</p>
+<p>However, if you do that, then your algorithm is no longer DFS.  Consider the graph:</p>
+<pre><code>     A
+   / | \
+  B  D  \
+ /      /
+C -----/
+</code></pre>
+<p>When you process <code>A</code>, you will push <code>B, D, C</code>.  Then you will process <code>B</code>.  <code>C</code> comes next, but you <em>can't push it onto the stack</em> if you already marked it when you processed <code>A</code>.</p>
+<p>To make DFS work in an implementation like this where you push all the children of a node at once, you need to do the marking AND checking when you pop nodes off the stack.  Then your algorithm will process all nodes in <em>preorder</em>, that is DFS where a node is processed before its children.</p>
+<p>The difference is really that the nodes on the stack are not nodes.  They are <em>edges</em>.  Each <em>edge</em> is pushed onto the stack exactly once, when its first <em>parent edge</em> is processed.  The parent, however, just doesn't have to be remembered, so you only use the stack to remember the its child node.</p>
+<p>The most useful way to think about it is that the representation of a node on the stack needs to capture the <em>remaining work</em> that's left to do after the node is processed.  Then in each iteration, you:</p>
+<ol>
+< ...[TRUNCATED, removed 696 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-12-13 02:46:25) [ASKER] Can you clarify what the goal is in your example graph? For example if our goal is C, then we can't and don't need to push it as a neighbour of B because we will get to it finally as a neighbour of A. So we can still find a route in the "ma ...[TRUNCATED, removed 132 chars]
+- (2025-12-13 02:52:02) [OTHER] @jeremy0519 DFS walks the whole graph in a specified order, there isn't really a "goal".  "Depth first" means that the children of a node are visited before the unvisited siblings or uncles.  If you don't care about the order, then you don' ...[TRUNCATED, removed 147 chars]
+- (2025-12-13 02:53:40) [OTHER] Although, if your goal is to "find a route", then you might as well use BFS instead, so you get a shortest path.
+- (2025-12-13 03:32:56) [ASKER] I understand now! So both can find a route, and the key is mark at push doesn't conform to the definition of depth-first as the order is wrong.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2025-12-11 19:12:53)
+<p>Marking at pop leads to a potentially inefficient algorithm: in case the graph is not a tree, you'll possibly push the same node multiple times on the stack, unnecessarily increasing the work.</p>
+<p>For instance, if your graph is a <em>complete</em> graph, where each node is connected with every other node, and it is extended with one isolated target node (so it is never found), then you'll see that the same node gets pushed on the stack multiple times, so that the number of iterations of the outer loop has a quadratic order of magnitude in terms of the number of nodes in the graph.</p>
+<p>Here is your code adapted (and fixed here and there) to count the number of iterations that are made, and with a graph of 301 nodes as described above:</p>
+<pre class="lang-py prettyprint-override"><code>start = 0
+size = 300  # the number of nodes that are all connected to each other
+
+def find_neighbours(node):  # return all other nodes (except target node)
+    return list(range(node)) + list(range(no...(truncated, removed 1331 chars)</code></pre>
+<p>Note how different the counter is for both algorithms.</p>
+<p>So contrary to what you have heard, it is a bad idea to mark nodes only when they are popped from the stack.</p>
+
+[Other Answer 1 Comments]
+  - (2025-12-12 13:18:41) [OTHER] If it's a graph (not a tree), and you mark at push, and you push all the children of a node at the same time... then it's not DFS
+
+[EDIT EVENTS] (limited)
+- (2025-12-12 01:01:25) [ASKER] target=question
+- (2025-12-12 13:52:24) [OTHER] target=answer
+
+Now produce the JSON only.

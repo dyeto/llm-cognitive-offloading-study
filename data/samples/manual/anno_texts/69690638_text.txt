@@ -1,0 +1,76 @@
+Thread metadata:
+- QuestionId: 69690638
+- Tags: <javascript><ajax><onedrive>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Onedrive list files in folder javascript
+
+<p>I am trying to list all files in a folder on my onedrive using ajax. Is there universal url for this or do I need to go through their picker?  Like google drive url for example:</p>
+<pre><code>var url = &quot;https://www.googleapis.com/drive/v3/files?q='&quot; + FOLDER_ID + &quot;'+in+parents&amp;pageSize=1000&amp;key=&quot; + API_KEY
+
+$.ajax({
+        url: url,
+        dataType: &quot;json...(truncated, removed 111 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I believe your goal is as follows.</p>
+<ul>
+<li>You want to retrieve the file list in the specific folder of OneDrive using ajax.</li>
+</ul>
+<p>In this case, how about the following modified script?</p>
+<h3>Modified script:</h3>
+<p>In this modified script, the file list is retrieved from the specific folder using Graph API. In this case, the access token is required to be used. When the access token is not used, an error like <code>InvalidAuthenticationToken</code> occurs even when the folder is publicly shared. Please be careful about this.</p>
+<pre class="lang-js prettyprint-override"><code>const folderName = &quot;### folder name ###&quot;;
+const driveId = &quot;### your drive ID ###&quot;;
+const url = `https://graph.microsoft.com/v1.0/drives/${driveId}/root:/${folderName}:/children`;
+c...(truncated, removed 255 chars)</code></pre>
+<ul>
+<li><p>Also, you can retrieve the file list from the other endpoint as follows. In this case, drive id is not used.</p>
+<pre><code>  const folderName = &quot;### folder name ###&quot;;
+  const url = `https://graph.microsoft.com/v1.0/drive/items/root:/${folderName}?expand=children`;
+</code></pre>
+</li>
+</ul>
+<h3>References:</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/auth/auth-concepts" rel="nofollow noreferrer">Authentication and authorization basics for Microsoft Graph</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0" rel="nofollow noreferrer">Working with files  ...[TRUNCATED, removed 34 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-10-24 11:21:42) [ASKER] Thanks this works. But currently I am getting access token like this:  https://login.live.com/oauth20_authorize.srf?client_id=CLIENT_ID&scope=files.read&response_type=token&redirect_uri=https://login.live.com/oauth20_desktop.srf   which ret ...[TRUNCATED, removed 190 chars]
+- (2021-10-24 11:58:54) [OTHER] @Toniq In my experience, I always retrieve the access token using the refresh token. When the refresh token is used, the access token can be retrieved. [Ref](https://learn.microsoft.com/en-us/azure/active-directory/develop/refresh-tokens) A ...[TRUNCATED, removed 315 chars]
+- (2021-10-24 12:07:28) [ASKER] I found this post https://stackoverflow.com/questions/54327034/how-to-get-microsoft-graph-api-access-token-using-ajax-call where they seem to retrieve access token but I cant get this to work, always get 401.
+- (2021-10-24 12:10:57) [OTHER] @Toniq Thank you for replying. I deeply apologize that my comment was not useful for your situation. About your replying, I cannot clearly answer your new issue. So, I would like to propose to post your new question as a new question. This  ...[TRUNCATED, removed 106 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

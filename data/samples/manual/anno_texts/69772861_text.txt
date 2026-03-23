@@ -1,0 +1,86 @@
+Thread metadata:
+- QuestionId: 69772861
+- Tags: <python><pandas><dataframe>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Drop rows where multi-index is some number
+
+<p>I have a df:</p>
+<pre><code>      pid  ts
+sid vid           
+1   A    page1  t1
+    A    page2  t2
+    A    page3  t3
+2   B    page1  t4
+3   C    page1  t5
+</code></pre>
+<p>I want to drop all rows for each <code>sid</code> the size is equal to some number, lets say = 1</p>
+<p>psuedo-code</p>
+<pre><code>for every sid in df:
+    if sid.size() == 1:
+       remove sid from df
+</code></pre>
+<p>The result would look like:</p>
+<pre><code>              pid   ts
+   sid vid           
+    1   A    page1  t1
+        A    page2  t2
+        A    page3  t3
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You could <code>groupby</code> the first index level and <code>filter</code> the groups whith length greater than 1:</p>
+<pre><code>df.groupby(level=0).filter(lambda g: len(g)&gt;1)
+</code></pre>
+<p>output:</p>
+<pre><code>           pid  ts
+sid vid           
+1   A    page1  t1
+    A    page2  t2
+    A    page3  t3
+</code></pre>
+<p><em>NB. you could also use the level name: <code>df.groupby(level='sid').filter(lambda g: len(g)&gt;1)</code></em></p>
+<p>used input:</p>
+<pre><code>df = (pd.DataFrame({'pid': {(1, 'A'): 'page3', (2, 'B'): 'page1', (3, 'C'): 'page1'},
+                    'ts': {(1, 'A'): 't3', (2, 'B'): 't4', (3, 'C'): 't5'}})
+        .rename_axis(['sid', 'vid'])...(truncated, removed 114 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-10-29 17:56:47) [ASKER] this returned an empty df
+- (2021-10-29 17:57:28) [OTHER] @Sebazz44 please provide your dataframe as dictionary or dataframe constructor, the format in your question is ambiguous
+- (2021-10-29 18:03:06) [ASKER] https://stackoverflow.com/questions/59952399/pandas-multiindex-remove-rows-based-on-number-of-sub-index the literal opposite of this, I want to remove sub-indexes (sid) where the size is equal to 1
+- (2021-10-29 18:05:24) [OTHER] @Sebazz44 how what I proposed is not working? It is with the provided example assuming you have a MultiIndex
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-10-29 18:07:41) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

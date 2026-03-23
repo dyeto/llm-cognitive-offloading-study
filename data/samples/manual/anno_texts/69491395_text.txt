@@ -1,0 +1,117 @@
+Thread metadata:
+- QuestionId: 69491395
+- Tags: <javascript><arrays><json>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to restructure the JSON Object with new key values?
+
+<p>Please help me to recreate the JSON object received from API, refer below JSON object from API
+<strong>below is Input JSON</strong></p>
+<pre><code>{
+  'Demo-1': [
+    {
+      sku: 'Brisk',
+      count: '2',
+    },
+    {
+      sku: 'Pepsi Cans',
+      count: '2',
+    },
+    {
+      sku: 'Pepsi Cans',
+      count: '4',
+    }
+    
+  ],
+  
+  'Demo-2...(truncated, removed 244 chars)</code></pre>
+<p>from this to convert below JSON object with additional keys, and restructure the array items inside the another key</p>
+<p><strong>Result should be like</strong></p>
+<pre><code>{
+    'Demo-1': {
+        items: [{
+                sku: 'Brisk',
+                count: '2',
+            },
+            {
+                sku: 'Pepsi',
+                count: '2',
+            },...(truncated, removed 245 chars)</code></pre>
+<p>I tried in angular but I cant achieve the result, please look out the code below</p>
+<pre><code> Object.entries(_data).map((items,idx)=&gt;{
+     
+      this._newPickLists = {
+        items[0] :{
+          items : items[1],
+          mode : 'Verification',
+          status : 'open'
+        }...(truncated, removed 18 chars)</code></pre>
+<p>Thanks in Advance</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-10-08 06:31:44) [OTHER] Can your provide a code snippet. There is stuff like `this` which do not make sense and we cannot reproduce the problem
+- (2021-10-08 06:34:11) [ASKER] it's just a declaration in angular _newPickLists: any;
+
+[ACCEPTED ANSWER]
+<p>Using <code>Object.entries</code> and <code>Object.fromEntries</code>, you can just change the value to the object with items as the key</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const obj = {"Demo-1":[{"sku":"Brisk","count":"2"},{"sku":"Pepsi Cans","count":"2"},{"sku":"Pepsi Cans","count":"4"}],"Demo-2":[{"sku":"Mountain","count":"4"},{"sku":"Pepsi Bottles","count":"4"},{"sku...(truncated, removed 251 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2021-10-08 06:38:44)
+<p>Just replace the <code>newObject</code> with the variable in your app.</p>
+<pre><code>const newObject = {};
+
+for (const [key, value] of Object.entries(obj)) {
+    newObject[key] = {};
+    newObject[key][&quot;items&quot;] = value;
+    newObject[key].mode = &quot;Clear&quot;;
+    newObj...(truncated, removed 68 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=1, created_at=2021-10-08 06:43:00)
+<p>Here is a solution that will update the original data object:</p>
+<pre><code>  Object.keys(data).forEach((key)=&gt; { 
+     data[key] = {items: data[key], mode: 'Veri', status: 'open' }}
+  )
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-10-08 06:49:38) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

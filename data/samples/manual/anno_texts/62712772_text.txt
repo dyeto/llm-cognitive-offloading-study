@@ -1,0 +1,105 @@
+Thread metadata:
+- QuestionId: 62712772
+- Tags: <c++><class><templates><c++builder><declspec>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 9
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to hide some class public properties from watch list?
+
+<p>I am still using BDS2006 (Turbo explorer C++) and upgrading is still not an option. I have a problem that while debugging some of more advanced template/classes containing properties like:</p>
+<pre class="lang-cpp prettyprint-override"><code>__declspec( property (get=???, put=???) ) ??? ???;
+</code></pre>
+<p>are handled as member variables making the <strong>watch list</strong> and debugger going nuts if there are too many of them. The result is <strong>big slow down</strong> during breakpoints and traces and occasional (very often) <strong>freezing</strong> of the IDE itself <strong>when such class is in the watch list</strong> (with the only remedy to use windows task manager to end <code>bds.exe</code> process tree).</p>
+<p>SO my question is:</p>
+<p><strong>Q1: How to hide these properties so they are not visible in watch list while they still remain <code>public</code>?</strong></p>
+<p>I think there might be some kind of macro or directive for this. Making those not <code>public</code> is not an option. The watch list handles this properties like member variables instead of functions.</p>
+<p>Here small example (extracted <code>vec2</code> class from my GLSL math):</p>
+<pre class="lang-cpp prettyprint-override"><code>//---------------------------------------------------------------------------
+template &lt;class T&gt; class _vec2
+    {
+public:
+    T dat[2];
+    _vec2(T _x,T _y) { x=_x; y=_y; }
+    _vec2() { for (i...(truncated, removed 7344 chars)</code></pre>
+<p>usage:</p>
+<pre class="lang-cpp prettyprint-override"><code>vec2 a;
+a=vec2(0.1,0.2);
+a+=a;         // &lt;&lt;- here breakpoint
+</code></pre>
+<p>Watch list:</p>
+<pre><code>[+]a    { { 0.1, 0.2 }, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ... }
+</code></pre>
+<p>if I open the <code>[+]</code> sub-menu of <code>a</code> watch it displays:</p>
+<pre><code>[-]a    { { 0.1, 0.2 }, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ????, ... }
+  [+]dat {0.1,0.2}
+</code></pre>
+<p>so no more properties... which might hint the watch list window might be somehow configurable to achieve this with some hidden option too.</p>
+<p>This small single class instance is not a big problem but when I change to something like this:</p>
+<pre><code>vec2 a[20];
+a[0]=vec2(0.1,0.2);
+a[1]=a[0]; // &lt;&lt;- here breakpoint
+</code></pre>
+<p>and watching <code>a</code> again the IDE froze instantl ...[TRUNCATED, removed 2410 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-07-03 12:38:07) [OTHER] Well, don't abuse of complex properties.It is quite suspicious to have also 20 properties of your own types.  **The code is even more suspicious since all properties uses the same 2 getters** (that is `get_xy` and `get_yx` and same thing fo ...[TRUNCATED, removed 86 chars]
+- (2020-07-03 12:52:31) [OTHER] If you have such an old compiler, do you have an even older computer? Also your code depends on non standard extension so it might be a good idea to stop using them as soon as possible so that you would be able to use a moder compiler. In 2 ...[TRUNCATED, removed 117 chars]
+- (2020-07-03 14:58:54) [ASKER] @Phil1970 1. the getters and setters mimic GLSL `vec` type properties nothing suspicious about that (it provides element swizzling with the same functionality as in GLSL) ... its just the simplest 2D example full code goes up to 4D ... 2. a ...[TRUNCATED, removed 356 chars]
+- (2020-07-03 15:00:25) [ASKER] @Phil1970 this is more C++Builder IDE specific question than a coding one ...
+- (2020-07-03 22:39:04) [OTHER] Given that it is a well known bug and it seems that C++ builder lack a way to customize watch display, I think the only work-around is to stop using them (or at least not in a recursive way). `property` is not part of standard C++ but at le ...[TRUNCATED, removed 144 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2020-07-07 12:03:48)
+<p>When you want to alter the way objects are visualised in a debugging environment, you might try to use <a href="https://learn.microsoft.com/en-us/visualstudio/debugger/create-custom-views-of-native-objects?view=vs-2019" rel="nofollow noreferrer">native visualisers</a>. I'm willing to give you some information but seen the size of this subject, maybe you first want to have a first look before you decide whether or not to use this technology.</p>
+
+[Other Answer 1 Comments]
+  - (2020-07-07 14:50:52) [ASKER] BDS2006 is not MSVC++ IDE, will it work in Borland/Embarcadero environments?
+  - (2020-07-07 15:38:52) [OTHER] I'm sorry, I don't know this. I've been working with Visual Studio where I have been working quite frequently with native visualisers. As far as your IDE is concerned, I have no idea, but you might use this as a starting point for your sear ...[TRUNCATED, removed 54 chars]
+  - (2020-07-10 08:40:45) [ASKER] I just found this topic [Debugger Visualizers](http://docwiki.embarcadero.com/RADStudio/Seattle/en/Debugger_Visualizers) its for much newer version of Borland/Embarcadero IDE than I am using so I need to inspect if it works for me too...
+  - (2020-07-10 08:46:58) [OTHER] @Spektre: glad to see you have found a starting point. Can you upgrade your IDE to the desired version and inform us of the results?
+  - (2020-07-10 08:59:09) [ASKER] Unfortunately no I can not upgrade yet ... that would be too expensive (not just the IDE itself but also the related stuff like drivers, licences etc ..) and needed a lot of work porting apps to new compiler/IDE ... last upgrade take around ...[TRUNCATED, removed 265 chars]
+  - (2020-07-10 09:55:41) [ASKER] I found painful workaround for arrays, but still no universal solution ... added edit2 ...
+
+[Other Answer 2] (score=0, created_at=2020-07-06 17:58:22)
+<p>You can disable a watch expression/variable by right mouse click in the Watch Window and uncheck the checkbox in front of any variables. This will disable them from the debugger but they will still stay in the watch window.</p>
+<p>You can also &quot;group&quot; watch expressions/variables and then enable/disable all of the watches in a group to turn on/off display of watch values - this can increase debugger speed.</p>
+<p><a href="http://docwiki.embarcadero.com/RADStudio/Sydney/en/Watch_List_Window" rel="nofollow noreferrer">http://docwiki.embarcadero.com/RADStudio/Sydney/en/Watch_List_Window</a></p>
+<p>Disable Watch</p>
+<p>Disables a watch expression and so that it is not monitored as you step through or run your program. The watch settings remain defined. Disabling watches improves debugger performance.</p>
+<p>You can also decide which symbol tables to include for debugging - check out</p>
+<p><a href="http://docwiki.embarcadero.com/RADStudio/Sydney/en/Debugger_Symbol_Tables" rel="nofollow noreferrer">http://docwiki.embarcadero.com/RADStudio/Sydney/en/Debugger_Symbol_Tables</a></p>
+
+[Other Answer 2 Comments]
+  - (2020-07-07 07:23:22) [ASKER] individual enabling disabling is not an option for structs and  classes as they are grouped together and first line contains everything so it will not solve anything as disabling its first entry of a class/struct will hide everything...  I  ...[TRUNCATED, removed 301 chars]
+  - (2020-07-07 07:35:00) [ASKER] Was hoping for a macro that would be typed into source code directly something similar how you can enable/disable specific warnings for parts of code like [#pragma warn ...](https://stackoverflow.com/a/56980191/2521214) statements
+
+[EDIT EVENTS] (limited)
+- (2020-07-07 07:05:52) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

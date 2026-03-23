@@ -1,0 +1,67 @@
+Thread metadata:
+- QuestionId: 79479396
+- Tags: <reactjs><material-ui><mui-x-charts>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Custom Aligning of Legends in MUI Pie Charts
+
+<p>I have a MUI Pie chart and i would like to align all the legends of the pie charts in a single line and want the space between each legends to reduce.</p>
+<p>When i try giving Padding in the slotprops property of the  it is not getting reflected.</p>
+<p><a href="https://codesandbox.io/p/sandbox/boring-raman-tdlgcr?file=%2Fsrc%2FDemo.js" rel="nofollow noreferrer">working example</a></p>
+<p>Any idea on how to remove the padding between the legends is much appreciated</p>
+<p>Thanks</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-03-03 06:22:43) [ASKER] @SteveG, Understood. Thanks for letting me know..
+
+[ACCEPTED ANSWER]
+<p>Your original code looks like it has the props needed to adjust the gap between legend items, you just have it in the wrong place. I believe the specific prop you're looking for is <code>slotProps.legend.itemGap</code> (Your legend props are directly under <code>slotProps</code> instead of <code>slotProps.legend</code>).  Moving the props and adjusting the settings should give you what you need:</p>
+<pre><code>slotProps={{
+  legend: {
+    direction: &quot;column&quot;,
+    position: {
+      vertical: &quot;middle&quot;,
+      horizontal: &quot;right&quot;,
+    },
+    itemMarkWidth: 10,
+    itemMarkHeight: 1...(truncated, removed 77 chars)</code></pre>
+<p>Results in:</p>
+<p><a href="https://i.sstatic.net/pBI4Cldf.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/pBI4Cldf.png" alt="enter image description here" /></a></p>
+<h3>Working CodeSandbox:</h3>
+<p><a href="https://codesandbox.io/p/sandbox/musing-dawn-zvzxhk" rel="nofollow noreferrer">https://codesandbox.io/p/sandbox/musing-dawn-zvzxhk</a></p>
+<h3>Reference:</h3>
+<p><a href="https://mui.com/x/react-charts/legend/#dimensions" rel="nofollow noreferrer">https://mui.com/x/react-charts/legend/#dimensions</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-03-03 18:31:54) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

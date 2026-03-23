@@ -1,0 +1,93 @@
+Thread metadata:
+- QuestionId: 78834102
+- Tags: <java><jboss><aop><aspectj><instrumentation>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to resolve the error "The specified aspect 'AspectLogger' cannot be found" in AspectJ LTW setup?
+
+<p>I am trying to set up AspectJ load-time weaving (LTW) for logging method execution time in my Java web application. It is a webapp written using Servlets, jsp (No Spring used) and deployed on jBoss EAP 7.2 written using Servlets and jsp (No Spring used).</p>
+<p>I have created an aspect and packaged it into a JAR file along with the aop.xml configuration file. However, when I run my application, I encounter the following error: <strong>The specified aspect 'com.sample.AspectLogger' cannot be found.</strong></p>
+<p>Here is the full log in jBoss console:</p>
+<pre><code>2024-08-05 09:45:05,159 ERROR [stderr] (MSC service thread 1-2) [ModuleClassLoader@17497425] info AspectJ Weaver Version 1.9.2 built on Wednesday Oct 24, 2018 at 15:43:33 GMT
+2024-08-05 09:45:05,160 E...(truncated, removed 245 chars)</code></pre>
+<p>Here is what I have done so far.</p>
+<p><strong>1. Project Structure:</strong></p>
+<p><a href="https://i.sstatic.net/7oi05DeK.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/7oi05DeK.png" alt="enter image description here" /></a></p>
+<p><strong>AspectLogger.java</strong></p>
+<pre><code>package com.sample;
+
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.Around;
+
+public class AspectLogger {
+    @Around(&quot;execution(* com.webservices..*(..))&quot;)...(truncated, removed 236 chars)</code></pre>
+<p><strong>aop.xml</strong></p>
+<pre><code>&lt;aspectj&gt;
+    &lt;weaver options=&quot;-verbose -showWeaveInfo&quot;&gt;
+        &lt;include within=&quot;com.webservices..*&quot;/&gt;
+    &lt;/weaver&gt;
+    &lt;aspects&gt;
+        &lt;aspect...(truncated, removed 85 chars)</code></pre>
+<p>To package the aspect as jar file I export the project as jar in Eclipse which created the jar with below structure.(Do I have to use ajc command to compile and package? If so, please provide me the suitable command. Tried different arguments with ajc to complie AspectLogger.java into AspectLogger.class, but still got the same error.)</p>
+<pre><code>C:.
+|   .classpath
+|   .project
+|   
++---com
+|   \---sample
+|           AspectLogger.class
+|           
++---lib
+|       aspectj-1.9.2.jar
+|       aspectjrt-1.9.2.jar
+|       aspectjtools-1.9.2.jar
+|...(truncated, removed 87 chars)</code></pre>
+<p><strong>Java Agent Argument:</strong>
+I am using the following JVM argument to enable AspectJ weaving:</p>
+<pre><code>set &quot;ASPECT ...[TRUNCATED, removed 927 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-11-08 01:25:44) [OTHER] Please, provide some feedback on the comments under my answer. I made a suggestion how to either narrow down on the root cause or eliminate one option from the list of possible problems. Have you tried that?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-08-05 14:45:40)
+<p>The <code>@Aspect</code> annotation is missing on the aspect class.</p>
+
+[Other Answer 1 Comments]
+  - (2024-08-05 15:32:04) [ASKER] Thanks for the reply, kriegaex. I added the @Aspect annotation to AspectLogger class and export as jar and restarted the jboss. Still getting the same error.
+  - (2024-08-05 16:07:38) [ASKER] Are there any mistakes in the process I followed to implement this? 
+FYI, I am not using any build tools like maven by the way. I also didn't use ajc to compile the aspect.
+  - (2024-08-06 07:31:26) [OTHER] Sorry, I do not have enough information to answer your follow-up questions. I do not know the exact JVM command line for your JBoss and the exact JAR layout. But it certainly looks as if _aop.xml_ is found, but the aspect is not on the clas ...[TRUNCATED, removed 244 chars]
+  - (2024-08-06 07:33:24) [OTHER] If you put your JAR on the classpath for the JBoss command line and it works then, it means that my guess is correct. In that case, find out where to put start-up libraries for JBoss or how to start weaving later in the process per deployed ...[TRUNCATED, removed 150 chars]
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

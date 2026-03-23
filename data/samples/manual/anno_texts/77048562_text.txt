@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 77048562
+- Tags: <javascript><discord.js><youtube-api><bots>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Discord Bot Using discord-player: Error playing YouTube songs - Extractor Issue
+
+<p>I'm developing a Discord bot using the discord-player library to play music from YouTube.</p>
+<pre class="lang-none prettyprint-override"><code>const { Client, GatewayIntentBits } = require('discord.js');
+const { Player } = require('discord-player');
+ 
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBit...(truncated, removed 1522 chars)</code></pre>
+<p>I'm encountering an issue where I receive an error message when attempting to play songs.</p>
+<pre><code>Error playing the song: ERR_NO_RESULT: No results found for [YouTube URL] (Extractor: N/A).
+</code></pre>
+<p>I tried:</p>
+<ol>
+<li><p>Library Setup: I followed the documentation and tutorials to set up the <code>discord-player</code> library in my Discord bot.</p>
+</li>
+<li><p>YouTube API Key: I generated a YouTube API key and added it to my code where required.</p>
+</li>
+<li><p>Command Execution: I executed the <code>!play</code> command with various YouTube URLs and search queries to test the music playback.</p>
+</li>
+</ol>
+<p>I was expecting:</p>
+<p>I expected that when I executed the <code>!play</code> command with a valid YouTube URL or search query, the bot would successfully play the requested music in the voice channel, however I encountered an <code>ERR_NO_RESULT</code> error indicating that no results were found for the provided query.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-09-06 01:40:12) [ASKER] script https://pastebin.com/yUMvYEuc
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2023-09-08 06:21:33)
+<p>based on the code snippet you have provided, it looks like you are using outdated code from few years ago. Discord Player does not require you to provide API keys. The latest version of discord-player requires you to have extractors loaded, otherwise nothing will work. For this, you need to install <code>@discord-player/extractor</code> library, which provides several extractors that allow you to pull metadata from different sources. You then have to load them:</p>
+<pre class="lang-js prettyprint-override"><code>// after declaring player, put the following code
+player.extractors.loadDefault();
+</code></pre>
+<p>But keep in mind, creating a discord music bot backed by youtube is against the tos. In order to disable youtube, you can use the following method to load the extractors</p>
+<pre><code>await player.extractors.loadDefault((ext) =&gt; ext !== 'YouTubeExtractor');
+</code></pre>
+<p>This loads all the extractors except youtube.</p>
+<p>You should also refer to the official documentation of this framework: <a href="https://discord-player.js.org" rel="nofollow noreferrer">https://discord-player.js.org</a></p>
+<p>I hope that answers your questions.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-09-06 08:05:21) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

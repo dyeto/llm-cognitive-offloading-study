@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 59791806
+- Tags: <javascript><python><selenium><google-chrome-extension>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+detect that javascript wants to open a new tab and force webpage to open new url in same tab (or at least intercept URL)
+
+<p>I would like to detect when some javascript wants to open a new tab so I could force it to open it in the current tab or at least get the URL to load it in my current tab.</p>
+
+<p><strong>I am NOT talking about removing a <code>target="_blank"</code> attribute, since I have no problem handling this case.</strong></p>
+
+<p>context: the reason why I want to do so is because in some cases when I run selenium in headless mode on my Ubuntu server, switching tab using driver.switch_to runs for an unlimited time, eventually yielding absolutely nothing (which is apparently a well known bug). </p>
+
+<p>for this reason it would be fantastic if I could do any of these two things: </p>
+
+<ul>
+<li>intercept the url of a tab my main window is about to open from javascript</li>
+</ul>
+
+<p>or alternatively:</p>
+
+<ul>
+<li>get the url of a tab I am not on with Selenium but without calling the switch_to method. </li>
+</ul>
+
+<p>Has someone ever somehow found a fix to this problem either while developing a browser extension or while using an automation framework ?</p>
+
+<p><strong>EDIT</strong> since some comments are leading to the setup of my Selenium webdriver, here it is :</p>
+
+<pre><code>chrome_options = OptionsChrome()
+chrome_options.add_experimental_option("prefs", {
+   "download.default_directory": download_directory,
+})
+chrome_options.add_argument("--headless")
+driver = webdriver....(truncated, removed 243 chars)</code></pre>
+
+<p>I am using ChromeDriver 79.0.3945.16, Google Chrome 79.0.3945.130, Selenium 3.141.0 on Ubuntu 18.04. It might be worth noting that it works perfectly to download pdf when clicking on link linking to a pdf (but not if the .pdf is called by some javascript). </p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-01-17 17:07:04) [OTHER] You can probably inject js that overrides `window.open` function or simply reassign it to location.replace.
+- (2020-01-17 17:22:53) [ASKER] I tried to do this but it didn't work, I guess it is not overriding the method globally on all scripts of the page...
+- (2020-01-17 17:49:08) [OTHER] The page may remember the initial value of window.open if you override it too late, or the page may be calling it from an iframe. Anyway I see there's an automation event [Page.windowOpen](https://chromedevtools.github.io/devtools-protocol/ ...[TRUNCATED, removed 316 chars]
+- (2020-01-17 18:12:20) [ASKER] Here is how i tried to override the default `window.open` function: `var windowOpenBackup = window.open; window.open = function(url, target) {windowOpenBackup(url,'_self')};` I injected the code from contentscript  (in main window and in al ...[TRUNCATED, removed 353 chars]
+- (2020-01-17 18:52:11) [OTHER] Might be worth noting that if the new tab has nothing but an .xls file Selenium will not be able to do anything with that content. (Though it can close the tab/window or navigate to a new URL)  Posting the script that opens the tab would be ...[TRUNCATED, removed 9 chars]
+- (2020-01-17 19:15:15) [ASKER] yes, I would just like to download it.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-01-18 10:38:32) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

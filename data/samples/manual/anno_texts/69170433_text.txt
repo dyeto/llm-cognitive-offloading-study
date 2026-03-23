@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 69170433
+- Tags: <sql><python-3.x><google-cloud-platform><google-bigquery><bq>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Python to construct CASE WHEN update SQL statement
+
+<p>I try to update 2K rows in BQ</p>
+<pre><code>def update_bq_ads_status_failed(self, update_ads):
+    affected_rows = 0
+    for update_ads_chunk in split(update_ads, _UPDATE_CHUNK_SIZE):
+        ad_ids = [item[&quot;ad_id&quot;] for item in update...(truncated, removed 245 chars)</code></pre>
+<p>I'm getting this error. I know it's too vague and not possible to debug like this.</p>
+<blockquote>
+<p>timeout=300.0, headers={'X-Server-Timeout': '300.0',
+'Accept-Encoding': 'gzip', 'Content-Type': 'application/json',
+'X-Goog-API-Client': 'gl-python/3.8.10 grpc/1.39.0 gax/2.0.0
+gapic/2.26.0 gccl/2.26.0', 'User-Agent': 'gl-python/3.8.10 grpc/1.39.0
+gax/2.0.0 gapic/2.26.0 gccl/2.26.0'})), last exception: ('Connection
+aborted.', RemoteDisconnected('Remote end closed connection without
+response'))</p>
+</blockquote>
+<p>I'm trying to eliminate errors. Is my BQ update syntactically correct?</p>
+<p>What's the BQ update timeout?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-09-14 00:50:07) [OTHER] Could it be that as you've defined `$update_removal_error`, it's inclusion in the query becomes `SET removal_error = CASE WHEN ad_id = {ad_id} Then removal_error = {removal_error}`? Notice that for your specified case the clause becomes `re ...[TRUNCATED, removed 47 chars]
+- (2021-09-14 01:01:21) [ASKER] Thanks both. I have edited my code. I think it looks better now.
+- (2021-09-14 01:45:03) [OTHER] Are you still getting the same error after your code edit? Is this the actual code you are running? It just looks like a standard timeout error - your query is taking too long.  Perhaps you can increase the timeout from 300.
+- (2021-09-14 08:49:12) [ASKER] @Nick.McDermaid I will try again. I will google how to increase the timeout in BQ and in Google -Ads api.
+- (2021-09-14 12:44:35) [ASKER] @Nick.McDermaid I've tried to increase the G-Ads API timeout, but I see no timeout field in the proto https://github.com/googleapis/googleapis/blob/4006aa5cbd12a86550d45fb215511a98a697f48f/google/ads/googleads/v8/services/google_ads_service ...[TRUNCATED, removed 108 chars]
+
+[ACCEPTED ANSWER]
+<p>Several issues with last <code>UPDATE</code> statement:</p>
+<ul>
+<li>Avoid quoting identifiers like table names (unless GBQ allows its)</li>
+<li><code>SET</code> should be used once with comma separation for multiple columns</li>
+<li>Square brackets are interpolated in <code>WHERE</code> condition which requires parentheses</li>
+</ul>
+<p>Consider adjusted code:</p>
+<pre class="lang-py prettyprint-override"><code>update_removal_error = &quot; &quot;.join(
+    f&quot;WHEN ad_id = '{ad_id}' THEN '{removal_error}'&quot;
+    for ad_id, removal_error in zip(ad_ids, removal_errors)
+)
+
+affected_rows += self.update_bq...(truncated, removed 211 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-09-14 01:01:42) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

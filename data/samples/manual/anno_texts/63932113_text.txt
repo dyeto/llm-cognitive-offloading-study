@@ -1,0 +1,101 @@
+Thread metadata:
+- QuestionId: 63932113
+- Tags: <javascript><html><forms>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+HTML check user input in form for letters
+
+<p>Hi I am new to HTML and JavaScript. I want to check the users phone number input for any letters, and print out those letters within the error message.</p>
+<p>I'm a bit lost at the moment, can I save input as a string (as shown by the pseudo code saving input as InsertLetter). As well as put any string characters that are letters into an error message?</p>
+<pre><code>&lt;form onsubmit=&quot;return isnumb()&quot;&gt;
+&lt;label for=&quot;ph&quot;&gt; Enter Phone: &lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;phnumb&quot;&gt; &lt;span...(truncated, removed 93 chars)</code></pre>
+<pre><code>&lt;script&gt;
+ function isnumb() {
+if (document.getElementById(&quot;phnumb&quot;).match =([a-z]))
+   {document.getElementById(&quot;message&quot;).innerHTML = 
+   &quot;&lt;em&gt; Number includes le...(truncated, removed 95 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-09-17 06:04:51) [OTHER] You are looking for regex. To match any letter: `/[a-zA-Z]/`
+- (2020-09-17 07:34:05) [OTHER] Does that code work? "phnumb").match =([a-z]) is calling match on a DOMelement which doesn't exist as far as I know. "0123".match called on a string does so it would look like ...byId('phone').value.match(/regex/) returns true or false in y ...[TRUNCATED, removed 14 chars]
+- (2020-09-17 07:38:39) [OTHER] See here: https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
+
+[ACCEPTED ANSWER]
+<p>It is far better to use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/tel" rel="nofollow noreferrer"><code>&lt;input type=&quot;tel&quot;&gt;</code></a> in this situation. On that occasion user input should follow the given <code>pattern</code> which you can check with. Use <a href="https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation" rel="nofollow noreferrer">Form Validation</a> for the rest of the work, for example:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const phone = document.getElementById("phone");
+const button = document.getElementsByTagName('button')[0];
+const errorMessage = document.querySelector('p.error');
+
+button.addEventListener('click', (e)...(truncated, removed 564 chars)</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.error {
+  color: red;
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;form&gt;
+  &lt;label for="phone"&gt;Phone Number (Format: +99 999 999 9999)&lt;/label&gt;
+  &lt;input type="tel" id="phone" name="phone" pattern="[\+]\d{2}[\s]\d{3}[\s]\d{3}[\s]\d{4}" required&gt;...(truncated, removed 88 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2020-09-17 07:22:55) [OTHER] I didn't know about phone API. It looks really good. The pattern is a regular expression which is definitely the way to go. I always use this webtool to find out the right regex regexr.com
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-09-17 06:31:12)
+<p>First of all i want to give u an answer of user should insert only number :`</p>
+<pre><code> &lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;script&gt;
+      function submitForm() {
+        var phonenumber = document.forms[&quot;myForm&quot;][&quot;notanumber&qu...(truncated, removed 245 chars)</code></pre>
+<p>-&gt; <strong>isNaN()</strong> is an inbuilt function in js, if variable is not a number, it return true, else return false.</p>
+
+[Other Answer 1 Comments]
+  - (2020-09-17 06:43:03) [OTHER] I wouldn't recommend using `isNaN` because it has some weird quirks ([example](https://stackoverflow.com/q/825402/2093695)). Especially since not all phone numbers are numbers (e.g. `isNaN("(541) 754-3010")` returns true`).
+
+[Other Answer 2] (score=0, created_at=2020-09-17 08:02:46)
+<p>the simple code :
+restric the user from clicking any key, Only numbers allowed.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;script&gt;
+      function submit() {
+        alert(&quot;submited&quot;);
+      }
+      function noAlphabets(e) {...(truncated, removed 241 chars)</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-09-17 07:13:13) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,119 @@
+Thread metadata:
+- QuestionId: 57892220
+- Tags: <c#><.net><dapper>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Dapper Custom Mapping For Param Object
+
+<p>I have the following table in PostgreSQL:</p>
+
+<pre><code>CREATE TABLE "user" (
+    id     UUID          NOT NULL,
+    name   VARCHAR (50)  NULL,
+    email  VARCHAR (50)  NOT NULL,
+    CONSTRAINT pk_user PRIMARY KEY (id)
+);
+</code></pre>
+
+<p>All functions in this database use an underscore (<code>_</code>) prefix on parameter names. Example:</p>
+
+<pre><code>CREATE OR REPLACE FUNCTION user_read_by_id
+(
+    _id uuid
+)
+RETURNS SETOF "user"
+LANGUAGE 'plpgsql'
+AS 
+$BODY$
+BEGIN
+    RETURN QUERY
+    SELECT
+        *
+    FROM
+        "user"
+    WHERE
+        "id...(truncated, removed 21 chars)</code></pre>
+
+<p>and</p>
+
+<pre><code>CREATE OR REPLACE FUNCTION user_create
+(
+    _id     uuid,
+    _name   varchar(50),
+    _email  varchar(50)
+)
+RETURNS VOID
+LANGUAGE 'plpgsql'
+AS
+$$
+BEGIN
+    INSERT INTO "user"
+    (
+        id,...(truncated, removed 103 chars)</code></pre>
+
+<p>In my C# code with Dapper, I need to be able to map the <code>User</code> object parameters with this underscore prefix, but allow it to also map back out to the result set without the underscore prefix.</p>
+
+<pre><code>public class User
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Email { get; set; }
+}
+
+
+DefaultTypeMap.MatchNamesWithUnderscores = true;
+
+// This works beca...(truncated, removed 245 chars)</code></pre>
+
+<p>Is there some way that I can create a mapper that will automatically prefix an underscore on the param object only?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-09-11 17:27:28)
+<p>There may be a better way to solve this, but I created a method to handle this via reflection on the param object, creating a new <code>DynamicParameters</code> parameter.</p>
+
+<pre><code>using(var connection = new NpgsqlConnection(ConnectionString))
+{
+    var results = await connection.ExecuteAsync(
+        "user_create",
+        ToParam(new User
+        {
+            Id = new Guid("3...(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

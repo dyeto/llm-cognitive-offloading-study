@@ -1,0 +1,77 @@
+Thread metadata:
+- QuestionId: 78571119
+- Tags: <sql><oracle-database><plsql>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+What does cascade do when altering a TYPE in oracle?
+
+<p>I am trying to figure out what does CASCADE in below statement is supposed to do .</p>
+<p><code>ALTER TYPE test_cascade_type ADD ATTRIBUTE (col2 VARCHAR2(4000)) CASCADE;</code></p>
+<p>I tried creating a table with a column of user defined type and then tried to alter the TYPE with cascade option.</p>
+<p><code>CREATE TYPE test_cascade_type AS OBJECT( col1 NUMBER);</code></p>
+<p><code>CREATE TABLE test_cascade( col1 test_cascade_type);</code></p>
+<p><code>ALTER TYPE test_cascade_type ADD ATTRIBUTE (col2 VARCHAR2(4000)) CASCADE;</code></p>
+<p>But only the TYPE was altered . Nothing changed in the TABLE.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2024-06-03 15:12:43)
+<p>From the <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/ALTER-TYPE-statement.html#GUID-A8B449E7-E3A8-48F4-A4C6-5BB87B1841CD__BABFHIFB" rel="nofollow noreferrer"><code>ALTER TYPE</code> documentation</a>:</p>
+<blockquote>
+<h3><code>dependent_handling_clause</code></h3>
+<p>Specifies how the database is to handle objects that are dependent on the modified type. If you omit this clause, then the <code>ALTER TYPE</code> statement terminates if the type has any dependent type or table.</p>
+</blockquote>
+<p>...</p>
+<blockquote>
+<h4><code>CASCADE</code></h4>
+<p>Propagates the type change to dependent types and tables. The database terminates the statement if any errors are found in the dependent types or tables unless you also specify <code>FORCE</code>.</p>
+<p>If you change the property of the type between <code>FINAL</code> and <code>NOT FINAL</code>, then you must specify this clause to convert data in dependent columns and tables.</p>
+</blockquote>
+<p>If you have the types:</p>
+<pre class="lang-sql prettyprint-override"><code>CREATE TYPE test_cascade_type AS OBJECT( col1 NUMBER);
+
+CREATE TYPE test_cascade_table AS TABLE OF test_cascade_type;
+CREATE TYPE test_descendent_type AS OBJECT( col1 test_cascade_type );
+</code></pre>
+<p>Or an object-derived table:</p>
+<pre class="lang-sql prettyprint-override"><code>CREATE TABLE test_cascade OF test_cascade_type;
+</code></pre>
+<p>And you use:</p>
+<pre class="lang-sql prettyprint-override"><code>ALTER TYPE t ...[TRUNCATED, removed 1533 chars]
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-06-03 15:26:36) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

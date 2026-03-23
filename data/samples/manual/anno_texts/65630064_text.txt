@@ -1,0 +1,66 @@
+Thread metadata:
+- QuestionId: 65630064
+- Tags: <java><generics><reflection>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to get annotations used on generic type parameters?
+
+<p>Java's reflection API gives us almost all information about our source code. However, no matter how much I tried, couldn't find a solution for my specific problem.</p>
+<p>I have a class like this:</p>
+<pre><code>public class SomeClass
+{
+
+    private String someField;
+
+    private int someOtherField;
+
+    private List&lt;@NotNull String&gt; someCollectionField;
+
+}
+</code></pre>
+<p>I iterate all fields of this class via reflection, and try to get <code>@NotNull</code> annotation used in <code>List&lt;String&gt;</code>, but it seems it's impossible using reflection.</p>
+<p>Is there any way I can do this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-01-08 13:47:27) [OTHER] You mean something like this? https://stackoverflow.com/a/4454783/10802597
+- (2021-01-08 13:58:26) [ASKER] Nope. This does not solve. Field.isAnnotationPresent() method only works on annotations that are directly present on the field. In my case, @NotNull annotation is present on generic parameter.
+- (2021-01-08 14:13:16) [OTHER] There is your answer https://stackoverflow.com/questions/38486360/are-annotations-on-a-type-parameter-accessible-in-runtime
+- (2021-01-08 14:43:07) [ASKER] Actually, yes. This is the answer. Thanks a lot!
+- (2021-01-08 16:11:37) [OTHER] Does this answer your question? [Are annotations on a type parameter accessible in runtime?](https://stackoverflow.com/questions/38486360/are-annotations-on-a-type-parameter-accessible-in-runtime)
+- (2021-01-11 17:45:03) [OTHER] The linked question is mine. I've since forked and extended an excellent reflection library, Gentyref, to work with annotated types, and released the fork under the name GeantyRef. Check it out as it enables very advanced type manipulations ...[TRUNCATED, removed 1 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-01-09 15:19:00) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

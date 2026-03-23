@@ -1,0 +1,90 @@
+Thread metadata:
+- QuestionId: 67146689
+- Tags: <reactjs><react-native><use-effect>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+useEffect dependency warning
+
+<p>I am working on a reactjs web application.</p>
+<p>Here is my code source:</p>
+<pre><code>import React, { useContext, useState, useEffect } from &quot;react&quot;;
+
+...
+
+function myPage() {
+    async function myPageLoad() {
+        ...
+    }
+
+    useEffect(() =&gt; { myPageLoad(); }, []);...(truncated, removed 81 chars)</code></pre>
+<p>I want myPageLoad to be called when the page is displayed (initialization). Please note i will also call this function when i want to refresh my page's informations.</p>
+<p>Can you confirm me useEffect is the good way to call myPageLoad function ? Or is there another way to do that ?</p>
+<p>It seems to work but i get this warning at runtime:</p>
+<blockquote>
+<p>React Hook useEffect has a missing dependency: 'myPageLoad'. Either
+include it or remove the dependency array  react-hooks/exhaustive-deps</p>
+</blockquote>
+<p>I have tried to put myPageLoad in dependency array but it does not work.</p>
+<p>Any idea ?</p>
+<p>Thanks</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>To do this, you have to update your myPageLoad function as <code>useCallback</code> function:</p>
+<pre><code>const myPageLoad = useCallback(async () =&gt; {
+   ...
+}, []);
+
+useEffect(() =&gt; {
+  myPageLoad();
+}, [myPageLoad]); 
+</code></pre>
+<p>This guarantees that the myPageLoad function identity is stable and won’t change on any re-renders.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-04-18 18:49:38) [ASKER] Thanks for your answer but with your method, i cannot call myPageLoad() from a button click for example
+- (2021-04-18 20:27:19) [OTHER] Of course you can! Why is it that you could not?
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-04-18 08:52:58)
+<p>This is the simplest solution</p>
+<pre><code>useEffect(() =&gt; { 
+    async function myPageLoad() {
+        ...
+    }
+    myPageLoad()
+ }, []);
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2021-04-18 09:04:48) [ASKER] Thanks but it won't be possible to call myPageLoad from outside (when i click on a button for example)
+
+[EDIT EVENTS] (limited)
+- (2021-04-18 11:05:06) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

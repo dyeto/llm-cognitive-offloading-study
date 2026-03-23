@@ -1,0 +1,76 @@
+Thread metadata:
+- QuestionId: 79765883
+- Tags: <python><enums><python-typing>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Static typing for an `Enum` that contains compiled regex patterns
+
+<p>I am in a scenario (that could be compared to writing an AST) where I compile multiple regex patterns that I want to reuse later, and for the sake of simplicity and readability I want to store them in an <code>Enum</code>. It works properly:</p>
+<pre class="lang-py prettyprint-override"><code>import re
+import enum
+
+class Patterns(enum.Enum):
+  &quot;&quot;&quot;
+  Patterns used to read type declarations in `xyz` files.
+  &quot;&quot;&quot;
+  Simple: re.Pattern = re.compile(r&quot;([\w_]+)\...(truncated, removed 88 chars)</code></pre>
+<p>When I want to use them, I'll for instance write:</p>
+<pre class="lang-py prettyprint-override"><code>text = &quot;{ a : alpha; b : bravo; c : charlie}&quot;
+pattern = Patterns.Complex
+print(dict(pattern.findall(text)))  # doesn't work
+</code></pre>
+<p>However, <code>pattern</code> being of type <code>&lt;Enum: Patterns&gt;</code>, <code>pattern</code> does not have a <code>findall</code> method. For <code>int</code> or <code>str</code> (or many other types), this is fixed by subclassing both <code>Enum</code> and <code>str</code> for instance:</p>
+<pre class="lang-py prettyprint-override"><code>class color(str, enum.Enum):
+  R = &quot;red&quot;
+  G = &quot;green&quot;
+  B = &quot;blue&quot;
+
+print(color.B.upper())
+# BLUE
+</code></pre>
+<p>In Python, regex patterns obtained via <code>re.compile(pattern)</code> are of type <code>re.Pattern</code>, that is marked as <code>typing.Final</code> and therefore should not be subclassed (you still can of course, but static type checkers will heavily complain about it). A workaround is to extract the <code>value</code> of the <code>Enum</code> member, but that's not the most convenient to use:</p>
+<pre class="lang-py prettyprint-override"><code>print(dict(pattern.value.findall(text)))  # works
+</code></pre>
+<p>I'm trying to find a better, cleaner way to do this.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-09-16 10:18:49) [OTHER] I don't see any benefit in using the Enum here. Why not just store them in a plain `class Patterns:`? Even better, put them in a separate module and do `import patterns; patterns.complex.findall()`
+- (2025-09-16 10:54:48) [ASKER] You're right, I've been dealing with Enums for too long this last couple of weeks I probably forgot I could use regular classes ; this is not an use case for Enums at all
+- (2025-09-16 16:56:21) [OTHER] If you really need to use a enum, you can always write a proxy method like we do for callable enums (`def findall(self, ...): return self.value.findall(...)`).
+- (2025-09-17 08:12:16) [ASKER] In the end, I did not use an Enum, but your comment answers perfectly my question so if you post it as an answer I'll happily accept it
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

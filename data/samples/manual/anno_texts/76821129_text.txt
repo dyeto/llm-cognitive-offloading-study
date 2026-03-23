@@ -1,0 +1,75 @@
+Thread metadata:
+- QuestionId: 76821129
+- Tags: <javascript><reactjs><google-maps>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to use the @googlemaps/js-api-loader with react . Error "google" not found
+
+<p>I am making this google map component using advanced marker. Earlier I was using the script tag but later I saw that the docs write something about the js package mentioned in the title.</p>
+<pre><code>
+import React, { useEffect, useState, useLayoutEffect } from &quot;react&quot;;
+import { v4 as uuidv4 } from &quot;uuid&quot;;
+import { createRoot } from &quot;react-dom/client&quot;;
+import Typograph...(truncated, removed 246 chars)</code></pre>
+<p>I am getting the error in console</p>
+<pre><code>Uncaught (in promise) ReferenceError: google is not defined
+    initMap Map.tsx:37
+    Map Map.tsx:70
+    React 9
+    workLoop scheduler.development.js:266
+    flushWork scheduler.development.js:239...(truncated, removed 245 chars)</code></pre>
+<p>Please help.</p>
+<p>I tried <a href="https://github.com/googlemaps/js-api-loader" rel="nofollow noreferrer">https://github.com/googlemaps/js-api-loader</a> and <a href="https://stackoverflow.com/questions/76489544/warninggoogle-maps-already-loaded-outside-googlemaps-js-api-loader">Warning:Google Maps already loaded outside @googlemaps/js-api-loader</a> and <a href="https://stackoverflow.com/questions/66390215/google-is-not-defined-using-google-maps-javascript-api-loader">&#39;google&#39; is not defined Using Google Maps JavaScript API Loader</a></p>
+<p>UPDATE:
+The error occurred due to a mistake on my part. Initially, I used the Map component locally in one of the pages. Later, I decided to extract it as a common component to be used across multiple pages. However, I forgot to remove the Map component local to the page and update the import path to the common Map component. This led to the error because I removed the script tag that was essential for the other Map component, which relied on it in the index.html.</p>
+<p>Apologies for any inconvenience caused.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-08-02 15:04:15) [ASKER] Can someone even tell the solution before giving a negative one? It's not new that google changes the api and deprecates the features.
+
+[ACCEPTED ANSWER]
+<p>Have you properly created your loader?
+For example:</p>
+<pre><code>const loader = new Loader({
+      apiKey: process.env.GOOGLE_MAPS_API_KEY,
+      version: &quot;weekly&quot;,
+      libraries: [&quot;places&quot;]
+      });
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-08-03 04:39:57) [ASKER] loader
+  .load()  . Vscode linting says .load() is deprecated. Are the docs outdated? And yes that is how I have defined it but I haven't put the libraries attribute  in that object.
+- (2023-08-03 05:11:10) [ASKER] I added the libraries attribute and it did work. Thank you.
+- (2023-08-03 05:41:40) [ASKER] I m unable to accept the answer. Don't know why.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-08-02 15:18:11) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

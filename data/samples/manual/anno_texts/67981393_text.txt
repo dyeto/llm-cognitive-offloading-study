@@ -1,0 +1,73 @@
+Thread metadata:
+- QuestionId: 67981393
+- Tags: <javascript><google-apps-script><google-sheets>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+delete the contents of a row if it finds a match Google Apps Script
+
+<p><strong>What I want to do:</strong></p>
+<p>I have a sheet called &quot;Añadir ficha&quot;. On that sheet, in cell K6 there is a value.</p>
+<p>I have another sheet called &quot;BD Fichas&quot; with all the data.</p>
+<p>If the value of cell K6 of sheet &quot;Añadir ficha&quot; matches the value of any cell in column B of sheet &quot;BD Fichas&quot;, then it clears the content and data validations (the format cell NO clear) of that row.</p>
+<p><strong>This is my code.</strong> For some reason I can't get it to work.</p>
+<pre><code>function eliminar_registro(){
+
+  var libro = SpreadsheetApp.getActiveSpreadsheet();
+  var hojaOrigen = libro.getSheetByName('Añadir ficha');
+  var hojaDestino = libro.getSheetByName('BD Fichas');
+
+  v...(truncated, removed 244 chars)</code></pre>
+<p>I am new to JavaScript and Google Apps Script. All help is well appreciated.</p>
+<p>Thank you very much</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>See if this helps</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>function eliminar_registro() {
+
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const matchValue = libro.getSheetByName('Añadir ficha').getRange('K6').getValue()
+  const hojaDestino = libro.g...(truncated, removed 249 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-06-15 08:35:53) [ASKER] This worked perfect! Thank you very much for your help :) Keep point above and mark the answer as preferred. I have a question. Because the range is ```(i + 8, 1, 1, hojaDestino.getLastColumn())``` What does that 8 mean? @JPV
+- (2021-06-15 22:55:32) [ASKER] I already understood where the (i + 8) comes from. It comes from the range that starts at column B row 8.
+- (2021-06-16 04:46:01) [OTHER] Correct @Nerea !
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-06-15 07:58:12) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

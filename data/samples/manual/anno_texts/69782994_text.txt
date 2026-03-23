@@ -1,0 +1,77 @@
+Thread metadata:
+- QuestionId: 69782994
+- Tags: <c#><unity-game-engine><photon><photon-pun>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do use Rpc in unity photon (script not working)
+
+<p>Here I made a simple flashlight script in Unity with Photon multiplayer. Using an RPC, I want the script to toggle <code>setActive</code> on the FlashLight GameObject. When I run the game I seem to be getting no errors in the console. Anyway, 2 clients are not syncing the FlashLight changes</p>
+<pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using Photon.Pun;
+
+public class flashlight : MonoBehaviourPunCallbacks
+{
+    public GameObject Flas...(truncated, removed 245 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-11-04 14:41:56) [OTHER] - I would not buffer the RPC calls.
+- `MonoBehaviourPunCallbacks` already includes `photonView` reference.
+- Maybe the light state should be a room or player property and use `SetCustomProperties` instead of RPC?
+- The code could be cleaned ...[TRUNCATED, removed 33 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2022-03-07 13:25:07)
+<p>In your RPC method <code>Light()</code> you are checking for the <code>isMine</code> property and setting state of light only if it is local player.</p>
+<p>You have to remove the condition <code>if(view.isMine)</code> from <code>Light()</code> and put it into <code>Update()</code> where you are checking for player input to make it work.</p>
+<p>Something like following would work just fine</p>
+<pre><code>[PunRPC]
+public void Light(bool active) {
+    FlashlightLight.gameObject.SetActive(active);
+}
+
+private void Update() {
+    if (!photonView.IsMine)
+        return;
+
+    if (Input.GetKeyDown(KeyCode.F))...(truncated, removed 242 chars)</code></pre>
+<p>However your code can be further optimized like, instead of using <code>view</code> variable you can just use <code>photonView</code> property which is inherited in your class via <code>MonoBehaviourPunCallbacks</code> calls.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2022-03-07 13:32:09) [OTHER] target=answer
+- (2024-10-01 15:11:39) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

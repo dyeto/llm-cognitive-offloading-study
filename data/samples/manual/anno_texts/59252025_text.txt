@@ -1,0 +1,86 @@
+Thread metadata:
+- QuestionId: 59252025
+- Tags: <javascript><angular><typescript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Typescript getter/setter property array returns wrong value
+
+<p>In my component I have an array called <code>data</code> and I need to set value in different parts. I added a new array parameter in <code>@Input</code> called <code>additionalValues</code>. Now I need to concat values in new parameters with passed <code>value</code> to <code>data</code>. This was my code:</p>
+
+<pre><code>protected data: any[];
+protected additionalValues: any[];
+</code></pre>
+
+<p>I changed my code in this way:</p>
+
+<pre><code>private _data: any[] = [];
+
+get data(): any[] {
+    return this._data;
+}
+set data(value) {
+    this._data = value;
+
+    if (this.additionalValues != null &amp;&amp; this.additionalValues.length &gt; 0...(truncated, removed 71 chars)</code></pre>
+
+<p>Where's the problem? When I try to get value from <code>data</code> I get the size of array instead of values and, when I use the <code>find</code> method, I'll get an error:</p>
+
+<pre><code>this.data.find(x =&gt; ...);
+</code></pre>
+
+<p>I tried to print value of <code>_data</code> array in getter method and it's ok. I also tried to print <code>_data</code> at the and of setter method but it's always ok.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-12-09 15:41:13) [OTHER] could you show us the code where your are setting the data variable ?
+- (2019-12-09 15:44:03) [ASKER] @Z.Bolbol I usualy set values in this way: `this.data = this.clone(this.allData);`. In clone I simply do this: `JSON.parse(JSON.stringify(obj))`. Private property `_data` it's ok when `data` is wrong
+- (2019-12-09 15:53:40) [OTHER] What is `this.allData` you mentioned above? It isn't in your code snippet in the question
+- (2019-12-09 16:00:04) [OTHER] The code you posted works fine. Please create a [minimal reproducible example](https://stackoverflow.com/help/minimal-reproducible-example)
+- (2019-12-09 16:00:40) [ASKER] It's a copy of data from server. But it's not important in this case because when I call `this.data` my private property `_data` have correct values. In getter I simply do `return data;`. If I print `console.debug("DATA: ", this.data, this. ...[TRUNCATED, removed 33 chars]
+- (2019-12-09 16:20:03) [ASKER] @AaronBeall This is all. I assign values how you can see in my comment. Maybe is an issue with my psycho Angular/Typescript version...
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-12-09 16:05:52)
+<p>I think that the only missing thing is just to to update your data content when the additionalValues input changes :</p>
+
+<pre><code>ngOnChanges(){
+    this.data = [] ;
+  }
+</code></pre>
+
+<p>Or wait until the next setter call to get the data updated.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-12-09 15:46:30) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,78 @@
+Thread metadata:
+- QuestionId: 75578204
+- Tags: <c++><linux><file><case-sensitive>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Is there a Linux function to check if a filename with differing case exists?
+
+<p><strong>Is there a Linux function to check if a filename with differing case exists?</strong> e.g. to find the difference between Hello.txt and hello.txt</p>
+<p>For example if I wanted to open Hello.txt I would like to do:</p>
+<ul>
+<li>try to open a file ( try <em>Hello.txt</em>)</li>
+</ul>
+<p>if that fails:</p>
+<ul>
+<li>check if there is a file with different case in the folder (find file <em>hello.txt</em>)</li>
+</ul>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-02-27 08:31:13) [OTHER] You can get a list of all the files in the directory, convert all to lower case and compare against the filename you are looking for, also lower-cased.
+- (2023-02-27 08:52:19) [OTHER] Not an answer for your question, but potentially helping you solving your problem: For some linux file systems (like ext4) you can enable case-insensitivness for specific folders.
+- (2023-02-27 09:05:43) [OTHER] *check if there is a file with different case in the folder (find file hello.txt)* -- I will be honest with you -- this is too much hand-holding to the user.  Just present the message that the file "Hello.txt" does not exist, and let the us ...[TRUNCATED, removed 201 chars]
+
+[ACCEPTED ANSWER]
+<p>If such function were to exist, there will be 2<sup>n</sup> combinations to check where <code>n</code> is the length of the file name.</p>
+<p>For <code>hello.txt</code>, if you include the extension, there will be 256 ways to check (2<sup>8</sup> = 256). As with exponential time complexity, it becomes an unmanageable problem very fast as n grows.</p>
+<p>This is hugely inefficient and so the best way to do case-insensitive filename match is to convert everything to lower (or upper) case and then compare them like @mark-setchell points out.</p>
+<p>Since you tagged c++ and linux, I have included a solution which works on linux, written in c++. Remember the function <code>strcasecmp</code> is only present on linux systems.</p>
+<p>Also, if we keep track of the index of the match, we need not go through the 2<sup>n</sup> iterations if we need the exact case sensitive file name.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;filesystem&gt;
+#include &lt;vector&gt;
+#include &lt;cstring&gt;
+#include &lt;algorithm&gt;
+
+int main() {
+  std::string path = &quot;./&quot;;
+  std::string to_fi...(truncated, removed 245 chars)</code></pre>
+<p>If match is found the above program prints out the exact file name too.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=3, created_at=2023-02-27 08:30:47)
+<p>No, there isn't. You'll need to iterate the files in the directory and do the check manually. There are functions to help with that though, e.g. <a href="https://man7.org/linux/man-pages/man3/scandir.3.html" rel="nofollow noreferrer"><code>scandir</code></a>. Since C++17 you have <a href="https://en.cppreference.com/w/cpp/filesystem/directory_iterator" rel="nofollow noreferrer"><code>std::filesystem::directory_iterator</code></a> to iterate through the directory and generic algorithms in the standard library to help with the implementation if needed.</p>
+<p>Also, some file systems are case-insensitive and will consider these two equivalent file names anyway. But in general Linux considers file names as just a sequence of byte values. So you will also need to decide in what encoding you want to interpret the file name if there are non-ASCII value in there. If you assume a Unicode encoding, figuring out what exactly &quot;differing case&quot; means is also not trivial.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-02-27 08:35:53) [OTHER] target=answer
+- (2023-02-27 09:53:03) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

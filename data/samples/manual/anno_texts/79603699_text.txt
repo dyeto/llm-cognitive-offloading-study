@@ -1,0 +1,125 @@
+Thread metadata:
+- QuestionId: 79603699
+- Tags: <python><python-unittest><python-unittest.mock>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How can I apply side effects to a function of an instance that is created in a function that is tested?
+
+<p>I have a custom class in the file MyClass.py</p>
+<pre><code>class MyClass:
+        def __init__(self):
+            self.fetched_data = False
+    
+        def get_data(self):
+            self.fetched_data = True
+            return [1, 2, 3]
+</code></pre>
+<p>I import and use that class in the file <code>function_to_test.py</code>:</p>
+<pre><code>from MyClass import MyClass
+
+def do_data_calculations():
+    my_class = MyClass()
+    data = my_class.get_data()
+    print(data)
+    print(f&quot;Data fetched: {my_class.fetched_data}&quot;)
+    retur...(truncated, removed 7 chars)</code></pre>
+<p>This is the code I got and I cannot change it. I am writing unit tests for it using the <code>unittest</code> package, and since I cannot execute the <code>get_data</code> functions properly I have to mock them. To do this I have written this code:</p>
+<pre><code>from function_to_test import do_data_calculations
+import unittest
+from unittest.mock import patch
+
+def get_data_side_effect(self):
+    self.fetched_data = True
+    return [10, 9, 8]
+
+@patch('function_...(truncated, removed 237 chars)</code></pre>
+<p>running the unittest I get the error</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;C:\Users\user4219\AppData\Local\miniconda3\envs\azure\lib\unittest\mock.py&quot;, line 1379, in patched
+    return func(*newargs, **newkeywargs)
+  File...(truncated, removed 245 chars)</code></pre>
+<p>When I read the documentation it seems to be the case that the side effect gets the parameters with which the function is called. But when I try it it does not seem to be the case.<br />
+If I omit the 'self' parameter (and the self.fetched_data = True line), It works fine and it prints the [10, 9, 8] data.
+When I use the @patch line at the function level, using the new=callable parameter, I get it to work, but since I have to write loads of tests patching this same function, I want to keep it at the class level (and I cannot use the new=callable line since each function has to call it with different parameters).</p>
+<p>How can I change this to be able to apply the side effects to the class instance?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-05-02 15:50:59) [OTHER] always put full error message because there are other useful information.
+- (2025-05-02 15:55:24) [ASKER] Added the full error
+- (2025-05-02 18:35:11) [OTHER] You cannot assign a function to an instance and expect it to work like a method. You would have to mock the class and patch that method on the class
+- (2025-05-02 18:40:40) [OTHER] So I always forget exactly how `patch` works, but I think you need `@patch('function_to_test.MyClass.get_data', get_data_side_effect)` and I think it will work
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-06-10 15:54:54)
+<p>I have changed only your test code as you can see below:</p>
+<pre><code>from function_to_test import do_data_calculations
+import unittest
+from unittest.mock import patch
+
+def get_data_side_effect(self):
+    self.fetched_data = True
+    return [10, 9, 8]
+
+@patch('function_...(truncated, removed 245 chars)</code></pre>
+<p>It is not easy to explain all the modification, but I'll try to give you some suggestions:</p>
+<ol>
+<li>your <code>import</code> are perfect</li>
+<li>your <code>patch()</code> is NOT correct: to patch the method <code>get_data</code> of the class <code>MyClass</code> is a bit more difficult; I have used the following snippet of code:</li>
+</ol>
+<pre><code>@patch('function_to_test.MyClass')
+class TestMyClass(unittest.TestCase):
+
+    def test_greet(self, mock_myclass):
+        mock_myclass_instance = mock_myclass.return_value
+        mock_myclass_instanc...(truncated, removed 70 chars)</code></pre>
+<ol start="3">
+<li>The output of this code on my system is the following:</li>
+</ol>
+<pre><code>[10, 9, 8]
+Data fetched: True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+</code></pre>
+<p>This means:</p>
+<ul>
+<li><code>[10, 9, 8]</code> is the output of the instruction: <code>print(data)</code></li>
+<li><code>Data fetched: True</code> is the output of the instruction: <code>print(f&quot;Data fetched: {my_class.fetched_data}&quot;)</code></li>
+<li>the <code>OK</code> message means that the method <code>get_data</c ...[TRUNCATED, removed 94 chars]
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-05-02 15:54:44) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

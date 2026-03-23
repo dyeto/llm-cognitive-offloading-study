@@ -1,0 +1,85 @@
+Thread metadata:
+- QuestionId: 68952727
+- Tags: <python><wandb>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 8
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+wandb: get a list of all artifact collections and all aliases of those artifacts
+
+<p>The wandb documentation doesn't seem to explain how to do this - but it should be a fairly common use case I'd imagine?</p>
+<p>I achieved mostly (but not completely) what I wanted like this, but it seems a bit clunky? I'd have expected to have an <code>self.aliases</code> property on the <code>ArtifactCollection</code> instances?</p>
+<p>UPDATE: it does seem to be part of the sdk from &gt;= v0.13.10:
+<a href="https://github.com/wandb/wandb/blob/v0.13.10/wandb/apis/public.py#L4050-L4053" rel="nofollow noreferrer">https://github.com/wandb/wandb/blob/v0.13.10/wandb/apis/public.py#L4050-L4053</a></p>
+<pre class="lang-py prettyprint-override"><code>ENTITY = os.environ.get(&quot;WANDB_ENTITY&quot;)
+API_KEY = os.environ.get(&quot;WANDB_API_KEY&quot;)
+
+def get_model_artifacts(key=None):
+    wandb.login(key=key if key is not None else API_KEY)
+    a...(truncated, removed 586 chars)</code></pre>
+<p>I guess I could possibly look into writing a custom graph-ql query if needed or just use this clunky method.</p>
+<p>Am I missing something? Is there a cleaner way to do this?</p>
+<p>The one thing this clunky method is missing is any old aliases - it only shows the latest model and then any aliases of that (let's say &quot;latest&quot; and also &quot;v4&quot; etc.) - not sure how this would/should be displayed but I'd have hoped to be able to get old aliases as well (i.e. aliases that point to old versions of the artifact). Although, this is less important.</p>
+<p><strong>EDIT</strong> - after a few hours looking through their sdk code, I have this (still not that happy with how clunky it is):</p>
+<pre class="lang-py prettyprint-override"><code>ENTITY = os.environ.get(&quot;WANDB_ENTITY&quot;)
+API_KEY = os.environ.get(&quot;WANDB_API_KEY&quot;)
+
+def get_model_artifacts(key=None):
+    wandb.login(key=key if key is not None else API_KEY)
+    a...(truncated, removed 1154 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I'm Annirudh. I'm an engineer at W&amp;B who helped build artifacts. Your solution is really close, but by using the <code>latest</code> alias when fetching the artifact we're only going to be considering the aliases from that one artifact instead of all the versions. You could get around that by looping over the versions:</p>
+<pre><code>api = wandb.Api()
+collections = [
+    coll for coll in api.artifact_type(type_name=TYPE, project=PROJECT).collections()
+]
+
+
+aliases = set()
+for coll in collections:
+    for artifact in coll.versions()...(truncated, removed 78 chars)</code></pre>
+<p>Currently, the documentation is spare on collections but we're polishing them up in the public API and will release some docs around it shortly. These APIs aren't quite release ready yet -- so apologies for the rough edges.</p>
+<p>Please feel free to reach out to me directly in the future if you have any other questions regarding artifacts. Always happy to help.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-08-28 23:50:03) [ASKER] Thanks for your help Annirudh. So it looks like I was on the right track. Is it correct that each time we run coll.versions() we do another graph-ql http request? So the number of http requests can end up being n + 1, where n is the number  ...[TRUNCATED, removed 298 chars]
+- (2021-08-29 00:23:23) [OTHER] So the `coll.versions()` call will generate 1 HTTP request per 50 versions (the results are paginated). If you want to minimize this, you can pass in `per_page` (`coll.versions(per_page=500)`).
+
+The backend caps the per_page limit to 500, s ...[TRUNCATED, removed 86 chars]
+- (2021-08-29 00:29:19) [OTHER] Apologies, I misread your question. You are concerned that for each collection, we will be issuing a separate `coll.versions()` query. The number of HTTP requests for the above snippet will end up being `O(c + v)` where `c` is the number of ...[TRUNCATED, removed 148 chars]
+- (2021-08-29 21:48:10) [ASKER] Yeah ideally I'd just love one http request to return a list of ArtifactCollections and on each of those ArtifactCollections I'd like a property such as self.aliases with a list of all the aliases of that ArtifactCollection? Maybe the cavea ...[TRUNCATED, removed 193 chars]
+- (2021-08-30 17:50:44) [OTHER] We didn't anticipate `aliases` at the collection level being useful, but I'd be happy to add it. I agree that it is useful to know all the `aliases` that are available for a given collection, but I'd be curious about how you would use that  ...[TRUNCATED, removed 29 chars]
+- (2021-08-30 19:53:39) [ASKER] Our use case is that we tag/alias our models as "latest" and/or "prod" to determine what models are still being evaluated/tested and what models are live in production. For a short period, the "latest" models are not in prod yet and are bei ...[TRUNCATED, removed 285 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-08-27 11:39:44) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

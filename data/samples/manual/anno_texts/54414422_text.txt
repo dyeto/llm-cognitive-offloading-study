@@ -1,0 +1,95 @@
+Thread metadata:
+- QuestionId: 54414422
+- Tags: <html><angular><sass><ng-bootstrap><angular-bootstrap>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Create a custom CSS design for ngb-tabset
+
+<p>I am trying to create a custom design for ngb-tabset</p>
+
+<p><a href="https://i.sstatic.net/Egmjp.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/Egmjp.png" alt="custom css"></a></p>
+
+<p>Here is the html code </p>
+
+<pre><code> &lt;ngb-tabset&gt;
+          &lt;ngb-tab&gt;
+              &lt;ng-template ngbTabTitle&gt;&lt;span class="tab-title"&gt;All Professional Learnings&lt;/span&gt;&lt;/ng-template&gt;
+              &lt;n...(truncated, removed 245 chars)</code></pre>
+
+<p>Some of the css I tried </p>
+
+<pre><code>.nav-link.active, .nav-pills .show &gt; .nav-link {
+  background-color: transparent !important;
+  color: $primary !important;
+  border-radius: 0;
+  border-bottom: 3px solid;
+  padding-bottom: 2px;
+  b...(truncated, removed 244 chars)</code></pre>
+
+<p>The design which I used creates a design as shown below</p>
+
+<p><a href="https://i.sstatic.net/dljcu.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/dljcu.png" alt="my design"></a></p>
+
+<p>Can anyone tell me how can I design the tabs like above</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Try this. It should work.</p>
+
+<pre><code>.nav-link.active, .nav-pills .show &gt; .nav-link {
+  background-color: #CD853F !important;
+  color: white !important;
+  border-radius: 0;
+  border: 3px solid #CD853F;
+  padding-bottom: 2px;      
+}
+....(truncated, removed 166 chars)</code></pre>
+
+<p>I was not sure of the variables you have used, so I substituted them with hex values.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-01-29 23:32:12)
+<p>Some changes from @M M solutions</p>
+
+<pre><code>.nav-link.active, .nav-pills .show &gt; .nav-link {
+  background-color: $primary !important;
+  color: white !important;
+  border-radius: 0;
+  border-bottom: 3px solid $primary;
+  padding-bottom: 2px;...(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-01-29 07:02:06) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

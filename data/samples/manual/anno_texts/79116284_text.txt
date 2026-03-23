@@ -1,0 +1,67 @@
+Thread metadata:
+- QuestionId: 79116284
+- Tags: <c#><wpf><windows-community-toolkit><community-toolkit-mvvm>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+ObservableValidator Int Validation not working
+
+<p>Im using ObservableValidator  for validating an int value,
+I have implemented ObservableValidator in my viewmodel,</p>
+<pre><code> [ObservableProperty]
+ [NotifyDataErrorInfo]
+ [Required(ErrorMessage = &quot;Number of Pins must be greater than 0&quot;)]
+ [Range(1, int.MaxValue, ErrorMessage = &quot;Number of Pins must be greater...(truncated, removed 59 chars)</code></pre>
+<p>It works for most cases, But when the value is empty, in the GUI I can see the error, but in ViewModel</p>
+<p>HasErrors property is not updated.</p>
+<p>Can you please suggest a way to update HasErros in ViewModel.</p>
+<p><a href="https://i.sstatic.net/jyVxfJ6F.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/jyVxfJ6F.png" alt="enter image description here" /></a></p>
+<p>Regards
+Jestin CI</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2024-10-28 01:16:23)
+<p>You should try using a <a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-convert-bound-data?view=netframeworkdesktop-4.8?wt.mc_id=MVP_356303" rel="nofollow noreferrer">Value Converter</a>:</p>
+<pre class="lang-cs prettyprint-override"><code>public class IntToStringConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, string language)
+    {
+        return value is int intValue...(truncated, removed 265 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

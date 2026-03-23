@@ -1,0 +1,79 @@
+Thread metadata:
+- QuestionId: 63814836
+- Tags: <java><linux><java.nio.file>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Unable to create directory in LINUX (java.nio.file.AccessDeniedException)
+
+<p>I'm trying to make a job to automate the process of creating a folder.</p>
+<p>I can make the job work on windows but not on Linux and the exception makes no doubt about the problem, but the directory in question this case would be <strong>/path/to/dir/</strong> has full permission.</p>
+<p>I'm far from being an expert on Linux and/or OSs inner workings, but maybe it happens because the process running the jar has no permission? (Sorry if I'm saying something very stupid)</p>
+<p>Much appreciated for your time.</p>
+<pre><code>    @Override
+    public void execute(JobExecutionContext context) throws JobExecutionException {
+        int year = Calendar.getInstance().get(Calendar.YEAR) + 1;
+
+        logger.info(&quot;Démarrage...(truncated, removed 245 chars)</code></pre>
+<p>stack trace</p>
+<pre><code>sun.nio.fs.UnixException.translateToIOException(UnixException.java:84), 
+sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:102), 
+sun.nio.fs.UnixException.rethrowAsIOException(UnixExcep...(truncated, removed 245 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-09-09 15:32:25) [OTHER] I'm not sure if it's the case but there might be problem with the slashes. I'd rather use `File.separator`.
+- (2020-09-09 15:35:51) [OTHER] Which file/path do you want to create? What is your working directory? do the problem still here if you execute as root (`sudo your_program`)
+- (2020-09-09 16:07:58) [OTHER] @Ecto - slash `/` is the _normal_ separator on *nix and should be fine. The more surprising part is `/` _also_ works on windows, even though _its_ usual separator is _back_slash ```\```
+- (2020-09-09 17:16:06) [ASKER] @Ecto its not from the slashes.
+- (2020-09-09 17:16:10) [ASKER] @Mathieu I'm providing the full path. (at least on Windows works as expected, from c:/)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-09-09 15:40:31)
+<p>can you add the stack trace here, does user running this program has enough permissions to access the path mentioned.  try using createDirectories method instead.</p>
+
+[Other Answer 1 Comments]
+  - (2020-09-09 17:16:42) [ASKER] I edited the question and added the stack trace. Also tried the createDirectories() the same result
+  - (2020-09-09 17:18:56) [ASKER] "does user running this program has enough permissions to access the path mentioned" i will dive into this point tomorrow
+
+[Other Answer 2] (score=0, created_at=2020-09-09 17:23:18)
+<p>In the call stack I see this:</p>
+<pre><code>java.nio.file.Files.createDirectories(Files.java:720), 
+project.winnew.xp.jobs.CreatePdfFolderJob.execute(CreatePdfFolderJob.java:40),
+</code></pre>
+<p>So, somewhere in the <code>CreatePdfFolderJob.execute()</code> there should be a call to <code>createDirectories()</code> (mind the plural), but your piece of code seem to call <code>createDirectory()</code> (mind the singular).</p>
+<p>Are you sure you are looking at the right place in the code?</p>
+
+[Other Answer 2 Comments]
+  - (2020-09-09 17:25:46) [ASKER] That was the last try suggested by @Sriram G
+
+[EDIT EVENTS] (limited)
+- (2020-09-09 17:13:26) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,76 @@
+Thread metadata:
+- QuestionId: 77619734
+- Tags: <php>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+substr() expects parameter 3 to be integer, string given PHP Error on line 588
+
+<p>I have a problem with a certain function with this error and I can't deal with it:
+With php5 no problem and working, but with php7 it's not working.</p>
+<p>substr() expects parameter 3 to be integer, string given
+PHP Error on line 588 in...</p>
+<p>And this is the function:</p>
+<pre><code>public function decode( &amp;$raw, &amp;$offset )
+    {
+        $end = strpos( $raw, &quot;:&quot;, $offset );
+        $len = substr( $raw, $offset, $end - $offset );
+        $offset += $len + ( $end...(truncated, removed 87 chars)</code></pre>
+<p>Line 588 is: $this-&gt;value = substr($raw, $end, $len);</p>
+<p>I'm trying to migrate from php5 to php7</p>
+<p>Thanks in advance.
+Regards</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-12-07 11:54:04) [OTHER] Three lines earlier the code is loading `$len` as a string.  Can you do a `var_dump($len)` and see what it actually contains?
+- (2023-12-07 12:01:05) [OTHER] `With php5 no problem and working, but with php7 it's not working`...it was not necessarily _working_ in a way that would have actually made any logical sense, it's just that PHP5 didn't warn you about the logical flaw (which is a bad thing ...[TRUNCATED, removed 276 chars]
+- (2023-12-07 12:03:25) [OTHER] Since `substr` itself returns a string, and `$len` is assigned the return value from a call to substr, therefore it must be a string. Whether that might happen to be coerceable to an int we don't know that depends on the supplied values of  ...[TRUNCATED, removed 189 chars]
+- (2023-12-07 12:33:21) [ASKER] var_dump($len) contains: string(1) "8" string(0) "" string(10) "announce80" string(9) "nnounce80" string(8) "nounce80" string(7) "ounce80" string(6) "unce80" string(5) "nce80" string(4) "ce80" string(2) "80" string(1) "0" string(0) "" strin ...[TRUNCATED, removed 244 chars]
+- (2023-12-07 12:58:25) [OTHER] Clearly only a very few of those strings are numbers.  What is this code supposed to do?  It's hard to see how this has ever worked, it was probably the case that the earlier PHP version just wasn't showing you the errors. I would suggest g ...[TRUNCATED, removed 30 chars]
+- (2023-12-07 13:00:48) [ASKER] This is the entire contents of the file:   https://pastebin.com/SeqDkSrr
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2023-12-07 13:22:05)
+<p>This appears to be an attempt to find a byte string in a Bencoded string (<a href="https://en.wikipedia.org/wiki/Bencode" rel="nofollow noreferrer">https://en.wikipedia.org/wiki/Bencode</a>), possibly related to a torrent.  From the extra <code>var_dump</code> output, it seems to be being called with a variety of string inputs, not all of them valid.</p>
+<p>I suggest you change</p>
+<pre><code>$len = substr( $raw, $offset, $end - $offset );
+</code></pre>
+<p>to</p>
+<pre><code>$len = (int) substr( $raw, $offset, $end - $offset );
+</code></pre>
+<p>This will explicitly coerce <code>$len</code> to be an integer, and thus avoid the error you are seeing.  However, it does mask the problem that this function is being called with data that isn't valid.</p>
+
+[Other Answer 1 Comments]
+  - (2023-12-07 14:23:58) [ASKER] Not working bro
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

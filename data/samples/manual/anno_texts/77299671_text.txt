@@ -1,0 +1,64 @@
+Thread metadata:
+- QuestionId: 77299671
+- Tags: <java><ssl><ssl-certificate><github-actions>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to disable the SSL certificates for Java application in github actions?
+
+<p>I am getting the error while uploading Java artifacts in nexus repo. below is the screenshot.</p>
+<p>GitHub Actions workflow code</p>
+<pre><code>        uses: sonatype-nexus-community/nexus-repo-github-action@master
+        with:
+          serverUrl: https://test.xyz/repository/maven-testreleases/
+          username: test
+          password: $...(truncated, removed 244 chars)</code></pre>
+<pre><code>com.sonatype.nexus.api.exception.RepositoryManagerException: Upload component was unable to complete
+    at com.sonatype.nexus.api.zz.fg.a(SourceFile:96)
+    at com.sonatype.nexus.api.zz.fg.a(SourceFi...(truncated, removed 246 chars)</code></pre>
+<p>I think I need to disable the SSL certificate using some command in workflow.</p>
+<ul>
+<li>name: Disable the ssl certificates
+run: mvn -Dmaven.resolver.transport=wagon -Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true -Dmaven.wagon.http.ssl.ignore.validity.dates=true clean package</li>
+</ul>
+<p>but this one also not working..</p>
+<p>please suggest.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-10-16 06:50:32) [OTHER] If you do not care about ssl, why not disable it from your actual server? `https://test.xyz`
+- (2023-10-16 08:24:53) [OTHER] @D.T this is just POC.. so as of now just want to make sure my artifacts should upload into the bin repo..
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

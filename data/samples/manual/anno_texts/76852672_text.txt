@@ -1,0 +1,230 @@
+Thread metadata:
+- QuestionId: 76852672
+- Tags: <python><data-manipulation>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Is there a way to reverse search for specific values, flag them and use its corresponding date under new date column?
+
+<blockquote>
+<p>Blockquote</p>
+</blockquote>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>trade_name1</th>
+<th>__date1</th>
+<th>trade_name2</th>
+<th>__date2</th>
+<th>trade_name3</th>
+<th>__date3</th>
+<th>trade_name4</th>
+<th>__date4</th>
+<th>trade_name5</th>
+<th>__date5</th>
+<th>trade_name6</th>
+<th>__date6</th>
+<th>trade_name7</th>
+<th>__date7</th>
+<th>trade_name8</th>
+<th>__date8</th>
+<th>trade_name9</th>
+<th>__date9</th>
+<th>trade_name10</th>
+<th>__date10</th>
+<th>trade_name11</th>
+<th>__date11</th>
+<th>trade_name12</th>
+<th>__date12</th>
+<th>trade_name13</th>
+<th>__date13</th>
+<th>trade_name14</th>
+<th>__date14</th>
+<th>trade_name15</th>
+<th>__date15</th>
+<th>trade_name16</th>
+<th>__date16</th>
+<th>trade_name17</th>
+<th>__date17</th>
+<th>trade_name18</th>
+<th>__date18</th>
+<th>trade_name19</th>
+<th>__date19</th>
+<th>trade_name20</th>
+<th>__date20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MM</td>
+<td>1/1/2021</td>
+<td>MM</td>
+<td>9/15/2022</td>
+<td>PM</td>
+<td>10/10/2022</td>
+<td>PM</td>
+<td>10/29/2022</td>
+<td>PM</td>
+<td>11/14/2022</td>
+<td>PM</td>
+<td>12/29/2022</td>
+<td>PM</td>
+<td>1/27/2023</td>
+<td>PM</td>
+<td>2/27/2023</td>
+<td>PB</td>
+<td>4/25/2023</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+</tr>
+<tr>
+<td>PM</td>
+<td>2/17/2021</td>
+<td>PB</td>
+<td>10/10/2022</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+<td></td>
+<td>.</td>
+</tr>
+<tr>
+<td>PM</td>
+<td>3/3/2021</td>
+<td>MB</td>
+<td>9/13/2022</td>
+<td></td> ...[TRUNCATED, removed 7010 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-08-07 18:46:34) [OTHER] I maybe missing something, but your example output doesn't look any different than you example input.  Can you simplify your sample data and your explanation of what you want to do?
+- (2023-08-07 20:42:05) [ASKER] Hi, I am sorry for the lengthy columns. The example output has extra flag columns at the end. I want to create flags based on the logic explained above.
+- (2023-08-07 23:13:58) [OTHER] As I said before your expected output looks exactly the same as your input, so I don't understand what you are trying to do, and your explanation doesn't help because I don't know what is a 'last_column' and your sample doesn't show what is ...[TRUNCATED, removed 68 chars]
+- (2023-08-07 23:24:55) [ASKER] So from right to left if we encounter either 'PB' or 'MB values then flag it and create a new date column and bring the associated date value. If from right to left, we encounter 'JM', 'MM', or 'PM' values, then search if the next column ha ...[TRUNCATED, removed 80 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-08-07 15:37:34) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

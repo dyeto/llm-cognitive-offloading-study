@@ -1,0 +1,108 @@
+Thread metadata:
+- QuestionId: 79115598
+- Tags: <java>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to write better try-catch blocks with variable assignments?
+
+<p>Everyone knows the following situation: you want to assign a variable, but have to catch an exception, and in that case assign a fallback value.</p>
+<p>This always results at least in a 6-liner, while you just want a simple fallback value and maybe don't care about the exception.</p>
+<p>How can the following be optimized in terms for reading or boilerplate code, if possible?</p>
+<pre><code>            List&lt;String&gt; mylist;
+            try {
+                mylist = readFile(resource);
+            } catch (Exception e) {
+                mylist = List.of();
+            }
+</code></pre>
+<p>I'm looking for some kind of the following (which is of course pseudocode), but to illustrate what my goal is:</p>
+<pre><code>List&lt;String&gt; mylist = if (success) ? readFile(resource) : List.of();
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-10-22 20:12:58) [OTHER] You may want to look into [vavr](https://docs.vavr.io/#_try).
+- (2024-10-22 20:14:22) [ASKER] I don't want to add additional libs. But yes, from the type of written code that's similar to what I'm looking for.
+- (2024-10-22 22:10:09) [OTHER] As I think you've gathered from the answers here: with bare Java, you are pretty much stuck with this; you could add lambdas or other things, but those are only going to clean it up so much.
+
+[ACCEPTED ANSWER]
+<p>If you don't want to add more libraries, you can use a helper method and define your own supplier interface throwing an exception.</p>
+<pre><code>@FunctionalInterface
+public interface ThrowingSupplier&lt;T&gt; {
+
+  T get() throws Exception;
+}
+</code></pre>
+<p>The helper:</p>
+<pre><code>public class Helper {
+
+  public static &lt;T&gt; T computeOrElse(ThrowingSupplier&lt;T&gt; computation, Function&lt;Exception, T&gt; errorHandler) {
+    try {
+      return computation.get();
+    } cat...(truncated, removed 71 chars)</code></pre>
+<p>The fallback error handler is a function accepting the exception - this gives you the flexibility to handle it however you want.</p>
+<p>Example usages:</p>
+<pre><code>List&lt;String&gt; res = Helper.computeOrElse(() -&gt; readFile(resource), e -&gt; List.of());
+List&lt;String&gt; res2 = Helper.computeOrElse(() -&gt; readFile(resource), e -&gt; {
+  LOGGER.error(&quo...(truncated, removed 196 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2024-10-23 07:51:46) [ASKER] Great! I think that is as close as we can get with bare java.
+- (2024-10-24 05:57:27) [OTHER] Note that you can also make the exception generic: `<T, X extends Throwable>` and then `T get() throw X`, etc. Depending on how you use it, that could make the exception handling stronger typed.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=5, created_at=2024-10-22 20:20:10)
+<p>Here is simple snippet</p>
+<pre><code>public class AppTest {
+    @Test
+    public void test() {
+        int i = Try.me(() -&gt; Integer.parseInt(&quot;x&quot;))
+                .orElse(0);
+    }
+
+    static class Try {
+        public stat...(truncated, removed 240 chars)</code></pre>
+<p>It is what <code>vavr</code> do, but simpler.</p>
+
+[Other Answer 1 Comments]
+  - (2024-10-22 21:01:43) [OTHER] OP: Since you asked in the other answer "what if I don't want the exception ignored" — you could have the `Try` return a custom `ValueOrThrowable<T, X extends Throwable>` that's similar to `Optional` but includes the ability to get or handl ...[TRUNCATED, removed 16 chars]
+
+[Other Answer 2] (score=0, created_at=2024-10-22 20:11:50)
+<h2>Vavr</h2>
+<p>You can also use <a href="https://vavr.io/" rel="nofollow noreferrer">Vavr</a> <code>Try.of()</code>:</p>
+<pre><code>List&lt;String&gt; = Try.of(() -&gt; readFile(resource))
+  .getOrElseGet(e -&gt; List.of());
+</code></pre>
+<p>Or just move the <code>try-catch</code> inside the called method (<code>readFile</code>) so it will become:</p>
+<pre><code>List&lt;String&gt; mylist = readFile(resource);
+</code></pre>
+
+[Other Answer 2 Comments]
+  - (2024-10-22 20:13:26) [ASKER] Yes that's one option, but what if I don't always want the exception being ignored? Okay I then probably would have to create a  helper method `readFileIgnoreErrors()` or similar?
+
+[EDIT EVENTS] (limited)
+- (2024-10-22 20:26:42) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

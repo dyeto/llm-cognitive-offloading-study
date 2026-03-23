@@ -1,0 +1,62 @@
+Thread metadata:
+- QuestionId: 56434441
+- Tags: <c#><events><paint>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Paint Event Handler
+
+<p>I'm new to c# so that is probably the majority of my problem of not understanding how the paint event work.  I have a code that paints a series of rectangles.  I want to have it display using GDI+ when the space bar is pressed.  I have everything working properly if I don't use the key event to call the drawing class.  My problem is that when I put the new paint event handler into my spacebar event handler, nothing happens.  I have removed some of my code to make it easier to see for the sake if this question.  Thanks in advance. </p>
+
+<pre><code>using System;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+using System.Linq;
+using System.Timers;
+using System.Windows.Input;
+using System.Thread...(truncated, removed 242 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-06-03 20:57:21)
+<p>You need add the event handler just once, not once per keystrike, then call <code>Invalidate()</code> on every keystroke to make it redraw and trigger the handler.</p>
+
+[Other Answer 1 Comments]
+  - (2019-06-03 22:03:58) [ASKER] SLaks, thank you for response.  Here is another dumb question.  Once I invalidate it, it redraws the same.  Can you show me in a simple example how I call it with new data for the rectangle?   I'm having a difficult time understanding this  ...[TRUNCATED, removed 5 chars]
+  - (2019-06-03 22:18:31) [OTHER] @TheDude: You need to store the data you need in fields on the form (eg, a list of something)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,63 @@
+Thread metadata:
+- QuestionId: 77591246
+- Tags: <node.js><puppeteer><google-chrome-headless><browser-automation>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Puppeteer parse dom before load event
+
+<p>In my puppeteer script, I am trying to open a website which takes 4-5 min. for page load event to complete. Thats because the ads(particularly video ads) on page take very long time.
+So here is my code snippet:</p>
+<pre><code>  const browser = await puppeteer.launch({headless: false});
+  const page = await browser.newPage();
+
+  await page.goto(link, {timeout: 0});
+  // wait until anchor with class=author is visible
+  await...(truncated, removed 68 chars)</code></pre>
+<p>In above code, the default is <code>'waitUntil': 'load'</code> as per puppeteer <a href="https://pptr.dev/api/puppeteer.waitforoptions" rel="nofollow noreferrer">documentation</a> so the line <code>await page.waitForSelector(...)</code> takes 4-5min. to reach. However the selector element I am looking for gets visible immediately as its not loaded via any script. So how do I get rid of this long delay due to having to wait for page load to finish?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-12-02 16:58:58) [OTHER] might [this](https://stackoverflow.com/questions/62852714/pyppeteer-wait-until-all-elements-of-page-is-loaded) help
+- (2023-12-02 17:16:22) [OTHER] [Avoid `{timeout: 0}`](https://blog.appsignal.com/2023/02/08/puppeteer-in-nodejs-common-mistakes-to-avoid.html#using-infinite-timeouts). There's never a good use case for blocking forever--better to expire after a few minutes so you can get ...[TRUNCATED, removed 299 chars]
+
+[ACCEPTED ANSWER]
+<p>You can use the <code>domcontentloaded</code> instead of <code>load</code>.</p>
+<pre class="lang-js prettyprint-override"><code>await page.goto(link, {waitUntil: 'domcontentloaded'});
+</code></pre>
+<p>From the MDN docs about <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event" rel="nofollow noreferrer">DOMContentLoaded</a>,</p>
+<blockquote>
+<p>The DOMContentLoaded event is fired when the document has been completely loaded and parsed, without waiting for stylesheets, images, and subframes to finish loading (the load event can be used to detect a fully-loaded page).</p>
+</blockquote>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

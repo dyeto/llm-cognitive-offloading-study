@@ -1,0 +1,67 @@
+Thread metadata:
+- QuestionId: 68518408
+- Tags: <python><tensorflow>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Tensor slicing looses the shape information in TensorFlow
+
+<p>I'm trying to dynamically slice a tensor to automatically adjust its shape for the next iteration. However, I realized that when sliced in Graph mode the shape information of the tensor is lost hence I can not further apply certain operations on it which requires knowing the shape of a given tensor. Below I attached an example code, in my specific example the <code>opt_with_slicing</code> function is within a <code>vectorized_map</code> which is defined in a larger function that takes care of auto differentiation. Since the original function is too large to include here I simplified it accordingly;</p>
+<pre class="lang-py prettyprint-override"><code>a = tf.constant(np.linspace(0.,10.,11,endpoint=True)[::-1])
+b = tf.ones((2,10))
+
+def opt_with_slicing(x, some_cutoff: float):
+    a, b = x
+
+    new_size = tf.math.count_nonzero(
+        tf.cast(a &gt;...(truncated, removed 844 chars)</code></pre>
+<p>As you can see from the print out the shape information of <code>test1</code> and <code>test2</code> is lost and since this is a dynamic operation I have no way to know the <code>new_size</code> prior to the execution. Is there a way to reinstate the shape information of the function without breaking the graph mode?</p>
+<p>PS: I tried the same with <code>boolean_mask</code> as well;</p>
+<pre class="lang-py prettyprint-override"><code>mask = tf.greater_equal(a, some_cutoff)
+masked_shape = tf.boolean_mask(a, mask).get_shape()[0]
+</code></pre>
+<p>but <code>masked_shape</code> turns out to be <code>None</code> as well.</p>
+<p>System info:</p>
+<ul>
+<li>Tensorflow v2.5.0</li>
+<li>Python v3.8.2</li>
+</ul>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-07-26 12:24:37) [OTHER] In graph mode, you should use `tf.shape` rather than the `shape` attribute.
+- (2021-07-27 10:31:11) [ASKER] The reason I'm using `get_shape()` is because functions like SVD are using it (see `tensorflow/python/ops/linalg_grad.py` L823); hence when I use such internal tools, my code crashes since the shape is `None` (see L846 in the same file). He ...[TRUNCATED, removed 54 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

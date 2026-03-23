@@ -1,0 +1,87 @@
+Thread metadata:
+- QuestionId: 77563749
+- Tags: <javascript><typescript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Include an interface into a class in a .d.ts file
+
+<p>I have a JavaScript class that extends the instance with constructor options:</p>
+<pre><code>class C {
+  constructor(options) {
+    Object.assign(this, options)
+  }
+}
+</code></pre>
+<p>That means that the class instance is going to have all of the properties of the <code>options</code> object.</p>
+<p>I'm looking for a way to write a .d.ts definition for that class without duplicating interface properties:</p>
+<pre><code>interface Options {
+  foo: number;
+  bar: string;
+}
+
+class C {
+  foo: number;
+  bar: string;
+
+  constructor(options: Options);
+}
+</code></pre>
+<p>Is there a way to include all of the <code>Options</code> interface properties? Tried the following, but that's not valid TypeScript:</p>
+<pre><code>class C {
+  ...Options;
+
+  constructor(options: Options);
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-11-28 12:12:51) [OTHER] Can't you do use of ```extend```? Like ```class C extends Options {..}```
+- (2023-11-28 12:22:23) [OTHER] what @KeyboardCorporation said, in a tutorial: "How to Extend Interfaces in TypeScript" https://www.typescripttutorial.net/typescript-tutorial/typescript-extend-interface/
+
+[ACCEPTED ANSWER]
+<p>For the sake of having this answered, declaring an interface with the same name does the trick:</p>
+<pre><code>interface Options {
+  foo: number;
+  bar: string;
+}
+
+interface C extends Options {}
+
+class C {
+  constructor(options: Options);
+}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-11-28 12:13:10) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 55124507
+- Tags: <python><daemon><zombie-process><python-daemon><defunct>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Daemon in python generates defunct/zombie linux process
+
+<p>I'm trying to spawn long processes from a flask application. So I have a main process that handles incoming web requests and from which I start daemons using the python-daemon library. Here is a minimal working example:</p>
+
+<pre><code>import os
+import time
+import daemon
+import lockfile
+
+def daemon_function():
+    return True
+
+working_directory = os.path.dirname(os.path.abspath(__file__))
+pid_file = os.path.join(working_directory,"m...(truncated, removed 244 chars)</code></pre>
+
+<p>When I use the linux command <code>ps -ef</code> while the main process is still running, after the daemon process has terminated, I see this output: </p>
+
+<pre><code>user     2484     1  0 09:38 ?        00:00:01 /lib/systemd/systemd --user
+user    11269  6061  0 12:07 pts/2    00:00:00 bash
+user    28817 11269  1 15:43 pts/2    00:00:00 python test_daemon.py
+user...(truncated, removed 68 chars)</code></pre>
+
+<p>The reason why I use the fork function before the <code>with daemon_context:</code> statement is that I need the main process to continue. </p>
+
+<p>Should I worry about the created defunct process (I might spawn a lot of them) ? How could I avoid this zombie to appear? </p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>If you don't want to create zombie processes you should wait for them to finish i.e. execute wait system call instead of sleep:</p>
+
+<pre><code>import os
+import time
+import daemon
+import lockfile
+
+def daemon_function():
+    return True
+
+working_directory = os.path.dirname(os.path.abspath(__file__))
+pid_file = os.path.join(working_directory,"m...(truncated, removed 244 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-03-12 15:14:51) [ASKER] Hum right, that was mush easier than I expected :-). You can actually let the last line time.sleep(10) in the end, which represent some kind of infinite loop. Since the parent pid doesn't do anything, the last os.waitpid(pid, 0) in instantl ...[TRUNCATED, removed 14 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

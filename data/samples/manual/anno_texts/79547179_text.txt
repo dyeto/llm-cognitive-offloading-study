@@ -1,0 +1,70 @@
+Thread metadata:
+- QuestionId: 79547179
+- Tags: <javascript><java><selenium-webdriver><xmlhttprequest><javascriptexecutor>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Selenium throwing exception - org.openqa.selenium.JavascriptException - Failed to execute 'send' on 'XMLHttpRequest'
+
+<p>I am running a selenium on a site - <a href="https://ir.vishay.com/" rel="nofollow noreferrer">https://ir.vishay.com/</a>
+I am trying to get the response from above url, the driver code is as simple as</p>
+<pre class="lang-java prettyprint-override"><code>String url = &quot;https://ir.vishay.com/&quot;
+driver.get(url);
+</code></pre>
+<p>After this, my selenium code is trying to get the Response headers by using below JavaScript -
+Contents of - responseHeaderJsScript</p>
+<pre class="lang-js prettyprint-override"><code>var req = new XMLHttpRequest();
+req.open('HEAD', document.location, false);
+req.send(null); var statusCode ='pStatusCode'.concat(': ').concat(req.status);
+var statusText ='pStatusText'.concat(': ').co...(truncated, removed 143 chars)</code></pre>
+<p>Java code to execute above JavaScript -</p>
+<pre class="lang-java prettyprint-override"><code>JavascriptExecutor js = (JavascriptExecutor) driver;
+String responseHeaders = (String) js.executeScript(responseHeaderJsScript);
+List&lt;String&gt; headersList = Arrays.asList(responseHeaders.split(NE...(truncated, removed 10 chars)</code></pre>
+<p>The executeScript api call is raising below exception -</p>
+<blockquote>
+<p>org.openqa.selenium.JavascriptException: javascript error: {&quot;status&quot;:19,&quot;value&quot;:&quot;Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'chrome-error://chromewebdata/'.&quot;}
+(Session info: chrome-headless-shell=124.0.6367.78)
+Build info: version: 'unknown', revision: 'unknown', time: 'unknown'
+System info: host: 'ip-172-31-59-7.us-west-2.compute.internal', ip: '172.31.59.7', os.name: 'Linux', os.arch: 'amd64', os.version: '6.1.25-37.47.amzn2023.x86_64', java.version: '11.0.19'
+Driver info: org.openqa.selenium.remote.RemoteWebDriver</p>
+</blockquote>
+<p>This code works for 100s of public sites, but only with <a href="https://ir.vishay.com/" rel="nofollow noreferrer">https://ir.vishay.com/</a> site it fails.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-04-01 21:56:35) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

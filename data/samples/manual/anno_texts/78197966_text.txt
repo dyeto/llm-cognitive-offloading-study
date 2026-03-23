@@ -1,0 +1,94 @@
+Thread metadata:
+- QuestionId: 78197966
+- Tags: <c#><asp.net-mvc><localization><number-formatting><globalization>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to handle decimal input values in a globalized MVC app
+
+<p>Currently trying to rework a .NET 4.8 MVC application to support globalization (needs to support both English and French). So far, everything has been working fine.</p>
+<p>The issue, however, is with decimal input. This is a financial application, so it is important that I deal with input boxes that are set to <code>type=&quot;number&quot;</code>. Strictly speaking, I know that the value <code>15000,25</code> is not considered a number, and will not convert implicitly to a decimal (the backing field data type that I use in my view model). With this in mind, I have a custom model binder:</p>
+<pre class="lang-cs prettyprint-override"><code>public class DecimalModelBinder : DefaultModelBinder
+{
+    public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
+    {
+        var valueProviderResu...(truncated, removed 581 chars)</code></pre>
+<p>This model binder is then registered in the Global.asax file. The above appears to work to an extent...especially in Firefox, in that I can enter 15000,25 into a form input and what happens on the backend is that 15000.25 is recorded in the database.</p>
+<p>This is a different story in chrome, as</p>
+<ol>
+<li>I cannot enter 15000,25 as a value, only decimal point based numbers
+and</li>
+<li>on the reload from the server - chrome will try and take 15000.25 and parse it as 15000,25 in the input...which fails, with the error:</li>
+</ol>
+<blockquote>
+<p>The specified value &quot;15000,25&quot; cannot be parsed, or is out of range</p>
+</blockquote>
+<p><strong>My question is this</strong> - should I force users to always deal with true decimal based numbers? So stop them from entering 15000,25 but allow 15000.25? or is there a way around this / best practice that I'm just not seeing?</p>
+<p>Here is the decimal field that I'm working with. Both the form control and the view model property:</p>
+<pre class="lang-html prettyprint-override"><code>@Html.TextBoxFor(model =&gt; model.SellAmount, &quot;{0:f2}&quot;, new {min = &quot;0&quot;, type = &quot;number&quot;, step = &quot;1000&quot; })
+</code></pre>
+<pre class="lang-cs prettyprint-override"><code>public decimal? SellAmount { get; set; }
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-03-21 08:28:16) [OTHER] You already have one close vote for opinionated question. You may want to consider changing that title, _quick_. And in future avoid "Best way to", "Most efficient ..." type of titles. What you are asking is "How to ..." - that allows users ...[TRUNCATED, removed 199 chars]
+- (2024-03-21 08:46:00) [OTHER] I am not versed in asp.net-mvc but will the context give you a client culture? If so, you need to use that for parsing instead of the invariant culture.
+- (2024-03-21 10:06:22) [ASKER] @Fildor thanks for the tip. It was not my intention to ask an annoying question…but I realize the title was a poor choice. As for your next comment…I use invariant culture to remove the localized adulteration of the decimal value. This is m ...[TRUNCATED, removed 47 chars]
+- (2024-03-21 12:55:46) [OTHER] I am not sure if, but it sounds like the text input does not seem to adapt for client culture even when put to "number" type...
+- (2024-03-21 13:03:57) [OTHER] And you didn't ask an annoying question :) just "best way" triggers some people to close vote for "opinionated" without even reading the question.
+- (2024-03-23 01:15:40) [ASKER] Digging through this, it appears that what i'm trying to do is not possible with input type=number https://stackoverflow.com/questions/13412204/localization-of-input-type-number
+
+[ACCEPTED ANSWER]
+<p>So from doing a bunch of research, I managed to come up with a solution.</p>
+<ol>
+<li>Use type=text instead of number</li>
+<li>Use a custom input by extending MvcHtmlString</li>
+</ol>
+<p>An issue I was having was that the browser would try and insert it's own localized value into the text box during view re-renders. This would cause chrome to raise the following error:</p>
+<blockquote>
+<p>The specified value &quot;{value}&quot; cannot be parsed, or is out of range</p>
+</blockquote>
+<p>To prevent this from happening, I extended the MVC input control:</p>
+<pre class="lang-cs prettyprint-override"><code>  public static class InputExtensions
+  {
+     public static MvcHtmlString NumberInput&lt;TModel, TProperty&gt;(this HtmlHelper&lt;TModel&gt; helper
+            , Expression&lt;Func&lt;TModel, TProper...(truncated, removed 523 chars)</code></pre>
+<p>You can just call the extension from the view:</p>
+<pre class="lang-html prettyprint-override"><code> @Html.NumberInput(model =&gt; model.Input.SellAmount, &quot;{0:f2}&quot;)
+</code></pre>
+<p>Doing the above means that I can force the user into using a 000.00 format for decimals, elsewhere, I just let the UICulture take over when displaying the values (in labels etc.)</p>
+<p>This cures a lot of the localization headaches I was having.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-03-21 06:55:19) [OTHER] target=question
+- (2024-04-13 04:39:24) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

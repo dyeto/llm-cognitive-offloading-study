@@ -1,0 +1,77 @@
+Thread metadata:
+- QuestionId: 79298334
+- Tags: <html><css><reactjs><flexbox><css-transitions>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Issue with CSS for overflow for dropdown
+
+<p>I have created this dummy top nav bar, where i have multiple drop-down which can be scrollable on x axis via buttons if multiple . But when i open the dropdown it is being opened in scroll view for y axis. rather it should open on top. Tried multiple things nothing worked. This looks like a simple issue, but clearly has exercised my brain.</p>
+<p>Created a dummy nav bar here
+<a href="https://codesandbox.io/p/sandbox/87jmzv" rel="nofollow noreferrer">https://codesandbox.io/p/sandbox/87jmzv</a></p>
+<p><a href="https://i.sstatic.net/trETDrPy.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/trETDrPy.png" alt="enter image description here" /></a></p>
+<pre><code>    import React, { useState } from 'react';
+
+const TopNav = () =&gt; {
+  const [scrollPosition, setScrollPosition] = useState(0);
+
+  // Array of dropdowns, each with its own set of options
+  const dr...(truncated, removed 243 chars)</code></pre>
+<p>export default TopNav;</p>
+<p>css</p>
+<pre><code>/* Top Navigation Styling */
+.top-nav {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Logo Styling */
+.logo {...(truncated, removed 246 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-12-20 20:27:30) [OTHER] Please see [Something in my web site or project doesn't work. Can I just paste a link to it?](https://meta.stackoverflow.com/q/254428/328193)  Relevant code needs to be included in the question to produce a [mcve] which demonstrates the pro ...[TRUNCATED, removed 87 chars]
+- (2024-12-20 20:29:39) [ASKER] @David Ive added link to sandbox to reproduce it.
+- (2024-12-20 20:33:11) [OTHER] External links can indeed be helpful, and can certainly be retained in the question.  But please take some time to read my previous comment again, as well as the page(s) to which it links.  Then please update the question accordingly.
+- (2024-12-20 22:39:51) [OTHER] `.dropdowns-container { overflow-x: hidden }` is most likely causing this. [Take a look at this answer](https://stackoverflow.com/questions/63138687/overflow-x-also-hides-overflow-y)
+- (2024-12-21 09:42:12) [ASKER] @SigurdMazanti thats the problem, i need overflow-x: hidden to enable the horizontal scrolling. Thats whats making this tricky.
+
+[ACCEPTED ANSWER]
+<p>There's a simple solution for the primary issue here: <code>overflow-x: clip</code>. This behaves differently than <code>overflow-x: hidden</code>, allowing the dropdown content to spill out of the box in the y-axis.</p>
+<p>You will likely need to do some extra work to close the dropdown when the trigger is outside of the viewable window of the container, though, otherwise the menu will show clipped along the x-axis.</p>
+<p><a href="https://i.sstatic.net/TpqSYTQJ.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/TpqSYTQJ.png" alt="screenshot showing dropdown contents outside of the container" /></a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-12-20 20:34:31) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,108 @@
+Thread metadata:
+- QuestionId: 79228340
+- Tags: <python><python-3.x><macos><tkinter>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+MacOS points to old tkinter gives blank screen
+
+<p>This seems to be a perennial question about getting MacOS to point to the correct version of tkinter. I have a very simple python script that draws to the canvas from <a href="https://www.geeksforgeeks.org/python-tkinter-canvas-widget/" rel="nofollow noreferrer">geeksforgeeks</a>.</p>
+<pre><code>from tkinter import *
+root = Tk()
+C = Canvas(root, bg=&quot;yellow&quot;,height=250, width=300)
+line = C.create_line(108, 120,320, 40,fill=&quot;green&quot;)
+arc = C.create_arc(180, 150, 80, 210, star...(truncated, removed 118 chars)</code></pre>
+<p>When I run it,</p>
+<pre><code>-&gt; python tkTest2.py
+</code></pre>
+<p>it draws the window but it's blank and gives the dreaded terminal error:</p>
+<pre><code>DEPRECATION WARNING: The system version of Tk is deprecated and may be removed in a future release. Please don't rely on it. Set TK_SILENCE_DEPRECATION=1 to suppress this warning.
+</code></pre>
+<p>Clicking in the window gives:</p>
+<pre><code>2024-11-26 15:16:47.379 python[29220:77343080] +[IMKClient subclass]: chose IMKClient_Modern
+2024-11-26 15:16:47.379 python[29220:77343080] +[IMKInputSession subclass]: chose IMKInputSession_Modern
+</code></pre>
+<p>I've yet to find an answered question that solves my problem. I deleted my pyenv and tcl-tk brew installs and reinstalled per <a href="https://stackoverflow.com/questions/73056296/tkinter-on-mac-shows-up-as-a-black-screen">these instructions</a>.</p>
+<pre><code>-&gt; brew install tcl-tk
+==&gt; Caveats
+==&gt; tcl-tk
+The sqlite3_analyzer binary is in the `sqlite-analyzer` formula.
+-&gt; brew install python-tk@3.10 
+==&gt; Caveats
+==&gt; python-tk@3.10
+python-t...(truncated, removed 227 chars)</code></pre>
+<p>From that feedback I'd suspect that it built correctly using the newer tcl/tk from homebrew.</p>
+<p>My PATH is:</p>
+<pre><code>/opt/homebrew/Cellar/tcl-tk/9.0.0_1/bin:/usr/local/bin:/usr/local/bin:/Users/mike/.local/bin:/Users/mikesmith/.pyenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr...(truncated, removed 245 chars)</code></pre>
+<p>Yet if I run this simple script:</p>
+<pre><code>import tkinter
+root = tkinter.Tk()
+print(root.tk.exprstring('$tcl_library'))
+print(root.tk.exprstring('$tk_library'))    
+print(tkinter.TkVersion)
+</code></pre>
+<p>I get:</p>
+<pre><code>-&gt; python tkTest.py
+DEPRECATION WARNING: The system version of Tk is deprecated and may be removed in a future release. Please don't rely on it. Set TK_SILENCE_ ...[TRUNCATED, removed 331 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-11-26 21:42:19) [OTHER] You need to show exactly ***how*** you ran your script. And also print `sys.executable` so we know which Python you are running.
+- (2024-12-03 00:35:57) [ASKER] I updated my description to add how the scripts were run. Does this help?
+- (2025-02-13 20:05:45) [OTHER] I'm running macOS 15.2 (Sequoia) on my MacBook Pro 9,2 (mid-2012) with OCLP 2.2.0 and when I open up my R-programming console I get the same message:
+"2025-02-13 16:54:23.697 R[14349:199255] +[IMKClient subclass]: chose IMKClient_Modern".
+
+ ...[TRUNCATED, removed 43 chars]
+
+[ACCEPTED ANSWER]
+<p>I was experiencing issues similar to yours while running a Python program on my MacBook. Additionally, due to these errors, I could not view the buttons I created for my Tkinter GUI once I completed the following.</p>
+<p><strong>Error</strong>:
+<div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-html lang-html prettyprint-override"><code>2024-12-14 10:16:16.092 Python[89542:11677896] +[IMKClient subclass]: chose IMKClient_Modern
+2024-12-14 10:16:16.092 Python[89542:11677896] +[IMKInputSession subclass]: chose IMKInputSession_Modern</code></pre>
+</div>
+</div>
+</p>
+<p><strong>Actions performed</strong>:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-html lang-html prettyprint-override"><code>brew uninstall python</code></pre>
+</div>
+</div>
+</p>
+<h1>Reinstalled Python through the Python website</h1>
+<p><a href="https://www.python.org/downloads/" rel="nofollow noreferrer">https://www.python.org/downloads/</a></p>
+<p>After running through the installation prompt, I could view the buttons for my calculator project successfully. Let me know if this helps; thanks!</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-06-18 17:08:41) [ASKER] Your answer was close to what I needed to do. My solution was to update my Brew library (brew -upgrade), which installed updated versions of python 10 and 13. I then installed those versions into my pyenv and both new python versions ran tk ...[TRUNCATED, removed 10 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-11-27 13:48:47) [ASKER] target=question
+- (2024-12-14 16:03:05) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

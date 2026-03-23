@@ -1,0 +1,136 @@
+Thread metadata:
+- QuestionId: 64184342
+- Tags: <html><jquery><css><show>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to Effect the Selected Card's Part
+
+<p>I have lots of cards and I want to show some part of the card when value of input is chanced.
+It's works but the problem is when value of input change then part of all cards are showing. I want to show only the selected card's part.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>$(".card input").focus(function() {
+  $(".save-or-esc").css("display", "flex")
+})</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.content-body.row {
+  justify-content: center;
+}
+
+.content-body .card input,
+.content-body .card textarea {
+  text-align: center;
+  border: 1px solid white;
+  border-radius: 5px;
+  transition: all 0.1...(truncated, removed 988 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"&gt;&lt;...(truncated, removed 1282 chars)</code></pre>
+</div>
+</div>
+</p>
+<p>Hey guys I added my project to snippet. I hope you can help me.
+The problem is all &quot;.save-or-esc&quot; parts shows when i click the input. But i want only show the part of clicked card. Thanks.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-10-03 12:41:42) [OTHER] give more code please. html
+- (2020-10-03 12:48:21) [ASKER] it doesn't matter to give html code. it's simple, when i change the value of input, some part going to show. but anyway, i'm adding html codes.
+- (2020-10-03 13:53:46) [OTHER] could you create a code snippet or [jsfiddle](https://jsfiddle.net/) to see your current code in action?
+
+[ACCEPTED ANSWER]
+<p>I did it. Thanks to this <a href="https://stackoverflow.com/questions/22106006/jquery-select-div-at-same-level">content</a></p>
+<p>My jQuery Codes:</p>
+<pre><code>$(&quot;.card input&quot;).on(&quot;input&quot;, function() {   
+  $(this).closest(&quot;.card&quot;).find(&quot;.save-or-esc&quot;).slideDown(500)
+});
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-10-03 12:42:27)
+<p>Use this code to detect whether the input is focused</p>
+<pre><code>  $('input').blur(function() { 
+    //add code when input is not focused
+    alert('blurred');
+  })
+  .focus(function() {
+    //add code when input is focused
+    alert('focused');
+  });
+</code></pre>
+<p>Use this code to detect when input value is changed.</p>
+<pre><code>$('input').on('change', function(){
+    alert('changed');
+});
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-10-03 12:53:41) [ASKER] bro i'm not looking for something like this. i already did this event in different way. the thing i want is only the selected card's part have to show, not others part.
+  - (2020-10-03 12:54:49) [OTHER] You mean you want to fadeOut or remove the other divs?
+  - (2020-10-03 13:05:29) [ASKER] no. i mean only the selected card's part will show. not other's part show.
+
+[Other Answer 2] (score=0, created_at=2020-10-06 11:46:14)
+<p>If i understood your question correctly, then it only needs a minor change.
+Instead of</p>
+<pre><code>$(&quot;.card input&quot;).focus(function() {
+  $(&quot;.save-or-esc&quot;).css(&quot;display&quot;, &quot;flex&quot;)
+})
+</code></pre>
+<p>You should write:</p>
+<pre><code>$(&quot;.card input&quot;).focus(function() {
+  $(this).closest(&quot;.save-or-esc&quot;).css(&quot;display&quot;, &quot;flex&quot;)
+})
+</code></pre>
+<p>Check the following example:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>$(".card input").focus(function() {
+  $(".save-or-esc").parents('.card-cover ').css("display", "none")
+  $(this).parents(".card-cover").css("display", "block")
+  $(this).closest(".save-or-esc").css("d...(truncated, removed 106 chars)</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>.content-body.row {
+  justify-content: center;
+}
+
+.content-body .card input,
+.content-body .card textarea {
+  text-align: center;
+  border: 1px solid white;
+  border-radius: 5px;
+  transition: all 0.1...(truncated, removed 988 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"&gt;&lt;/script&gt;&lt;script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"&gt;&lt;/scr...(truncated, re ...[TRUNCATED, removed 53 chars]
+[Other Answer 2 Comments]
+  - (2020-10-06 11:55:51) [ASKER] Thanks but it's not working and i think you didn't understand me correctly. My problem is all parts shows. I want only focused card's part shows.
+  - (2020-10-06 12:31:37) [ASKER] Oh my god... why nobody understands me? Don't hide other cards. I just want to show focused card's bottom part. But when i focus a card, all bottom parts show. I just need to see focused card's own bottom part.
+  - (2020-10-06 12:33:00) [ASKER] For example: i click the first card, i need to see first card's own bottom part, not others bottom part.
+
+[EDIT EVENTS] (limited)
+- (2020-10-03 12:48:35) [ASKER] target=question
+- (2020-10-03 12:52:31) [OTHER] target=answer
+- (2020-10-06 11:51:58) [OTHER] target=answer
+- (2020-10-07 14:41:58) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

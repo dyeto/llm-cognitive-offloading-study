@@ -1,0 +1,93 @@
+Thread metadata:
+- QuestionId: 57111549
+- Tags: <python><python-3.x>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Compare list items in pythonic way
+
+<p>For a <code>list</code> say <code>l = [1, 2, 3, 4]</code> how do I compare <code>l[0] &lt; l[1] &lt; l[2] &lt; l[3]</code> in pythonic way?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>what about this:</p>
+
+<pre><code>l == sorted(l)
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-07-19 11:35:01) [OTHER] But if you only want to check that `l` is sorted, you'll pay the `O(n*log(n))` cost of sorting a list while it could have been in `O(n)`.
+- (2019-07-19 11:36:47) [OTHER] depends on the size of l, if l < 10k you should not worry
+- (2019-07-19 11:39:42) [ASKER] Really thsi simple? looks pythonic. for me len(l) is always less than 5 so no O(n*log(n)) worry. Thanks
+- (2019-07-19 11:42:38) [OTHER] I don't like the semantics of this solution. Either you want to check if the list is sorted, and you do it with a proper algorithm, or you want it to be sorted, and you sort it. What are you gonna write next, `if l != sorted(l): l.sort()`?  ...[TRUNCATED, removed 22 chars]
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-07-19 11:28:16)
+<p>There's a general approach, that consists in zipping the list with itself, with an offset.</p>
+
+<p>In this situation, you can wrap it up in a list comprehension:</p>
+
+<pre><code>[a &lt; b for a, b in zip(l[:-1], l[1:])]
+# [l[0] &lt; l[1], l[1] &lt; l[2], ...]
+</code></pre>
+
+<p>This will give you a list of booleans.
+To check if the list is globally sorted, you can use <code>all</code>:</p>
+
+<pre><code>all([a &lt; b for a, b in zip(l[:-1], l[1:])])
+</code></pre>
+
+<p>But then, you don't need to build the actual list, a generator is enough:</p>
+
+<pre><code>all(a &lt; b for a, b in zip(l[:-1], l[1:]))
+</code></pre>
+
+<p>Notice that the square brackets <code>[]</code> are dropped: the elements of the comprehensions will be evaluated lazily, which will avoid the creation of a useless list.</p>
+
+<p>This solution has a <code>O(n)</code> complexity: you iterate twice over <code>l</code> with the <code>zip</code>, then once over the zipped values with <code>all</code>.</p>
+
+<p>On the other hand, <code>l == sorted(l)</code> looks smart and is elegant, but you'll have to pay the <code>O(n*log(n))</code> cost of sorting <code>l</code>.
+If your goal is to sort <code>l</code> if it is not sorted, just directly call <code>l.sort()</code>.</p>
+
+[Other Answer 1 Comments]
+  - (2019-07-19 11:28:58) [OTHER] U forgot to put the ending `]` btw
+  - (2019-07-19 11:36:43) [OTHER] Add `all` around it, as OP intented it.
+
+[Other Answer 2] (score=1, created_at=2019-07-19 11:28:22)
+<p>Try this:</p>
+
+<pre class="lang-py prettyprint-override"><code>comparisons = [l[i] &lt; l[i+1] for i in range(len(l) - 1)] 
+</code></pre>
+
+[Other Answer 2 Comments]
+  - (2019-07-19 11:32:42) [ASKER] I also thought similar like `all([l[i] < l[i+1] for i in range(len(l) - 1)])` thanks man.
+
+[EDIT EVENTS] (limited)
+- (2019-07-19 11:29:06) [OTHER] target=answer
+- (2019-07-19 11:48:06) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

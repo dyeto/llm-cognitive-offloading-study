@@ -1,0 +1,94 @@
+Thread metadata:
+- QuestionId: 59635751
+- Tags: <python><matplotlib>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Matplotlib: Alter Every y-value
+
+<p>I need to alter all y-values in the 2nd graph as such <code>**2/total</code> after list1 has been grouped by <strong>axes.hist</strong></p>
+
+<pre><code>import matplotlib.pyplot as plt
+figure1, axes1 = plt.subplots(nrows = 2, ncols = 1)
+axes1[0].hist(x = list1, bins = np.arange(start = 0, stop = 6, step = 1), density = True)
+axes1[1].hist(x = list1, b...(truncated, removed 79 chars)</code></pre>
+
+<p><a href="https://i.sstatic.net/AfoCi.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/AfoCi.png" alt="enter image description here"></a></p>
+
+<p>How do I do that?</p>
+
+<p>Resulting bin values for the 2nd graph should be:</p>
+
+<pre><code>0    0.217322
+1    0.045818
+2    0.038517
+3    0.007593
+4    0.000658
+5    0.000115
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-01-07 20:59:50) [OTHER] What is `total`?
+
+[ACCEPTED ANSWER]
+<p>This will not work with density. You want to calculate the histogram yourself using</p>
+
+<pre><code>h, bins = np.histogram(list, bins=np.arange(6))
+</code></pre>
+
+<p>Either normalise h as</p>
+
+<pre><code>h = h/np.sum(h)
+</code></pre>
+
+<p>or actually calculate the density</p>
+
+<pre><code>db = np.array(np.diff(bins), float) 
+h = h/db/h.sum()
+</code></pre>
+
+<p>and manually plot the histograms either with some mpl hacks (put one count in each bin and parse the real number as weights</p>
+
+<pre><code>plt.hist(bins[:-1]+0.5, bins=bins, weights=h)
+plt.hist(bins[:-1]+0.5, bins=bins, weights=h**2)
+</code></pre>
+
+<p>or use a dedicated package meant for plotting already calculated histograms (which mpl does not currently directly support)</p>
+
+<pre><code>import mplhep as hep
+hep.histplot(h, bins, histtype='fill')
+hep.histplot(h**2, bins, histtype='fill')
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-01-07 21:51:59) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

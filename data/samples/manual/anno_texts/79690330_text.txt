@@ -1,0 +1,64 @@
+Thread metadata:
+- QuestionId: 79690330
+- Tags: <python><plotly><kaleido>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to have a line break in the math mode text in plotly?
+
+<p>Suppose you would like to have a line break in the math mode text in plotly. The following solutions have been tried, but none of them is working in different reasons:</p>
+<pre class="lang-py prettyprint-override"><code>import plotly.graph_objects as go
+
+fig = go.Figure()
+fig.add_trace(go.Box(y=[10, 14]))
+
+fig.update_layout(xaxis_title=&quot;$\alpha \\ \beta$&quot;) # causes to_image error
+# fig.update_layout(xaxis_t...(truncated, removed 638 chars)</code></pre>
+<p>So, the question is how to set a line break in a math mode text?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You seem to be struggling, by trial and error, with 3 (at least) problems (and it is hard to debug when you have found the correct way for one of the problem, but won't even know it unless you solve both in the same trial)</p>
+<h2>1. Escaping</h2>
+<p>Firstly, how to escape things. That is a pure python problem. You need to pass a string that contains things like <code>\alpha</code> and <code>\\</code> to plotly. But in python <code>'\alpha'</code> is just 'lpha' (that is <code>\a</code>, the control char that, once upon a time, was meant to make the printer ding) followed by &quot;lpha&quot;. And <code>&quot;\\&quot;</code> is a string containing a single <code>\</code> (which is displayed <code>\\</code> when you ask its value, because python escape it when printing values in interactive mode. But <code>print(&quot;\\&quot;)</code> prints a single <code>\</code>).</p>
+<p>So, the way to prevent escaping, as you have obviously tried already, is either to use <code>&quot;...&quot;</code> strings, and escape anything that python would interpret, like doubling <code>\\</code>. So <code>&quot;\\alpha \\\\ \\beta&quot;</code></p>
+<p>Or to use <code>r&quot;...&quot;</code> strings.</p>
+<p>So that explains why your first line couldn't work</p>
+<h2>2. Passing latex to plotly</h2>
+<p>In plotly, only labels that start and end with <code>$</code> are latex. And you can't have several <code>$</code>. So, that invalidates your 3rd and 6th attempts as well.</p>
+<h2>3. Math mode</h2>
+<p>T ...[TRUNCATED, removed 1454 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-07-04 16:06:13) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

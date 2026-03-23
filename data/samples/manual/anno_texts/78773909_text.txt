@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 78773909
+- Tags: <java><maven><intellij-idea>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Why does my IntelliJ say that there's an error in my pom.xml?
+
+<p>Recently I added a pom.xml file to my java project in IntelliJ IDEA and I then made it into a Maven project. Though when I opened the pom.xml back again with IntelliJ, I saw 2 errors at &quot;project&quot; from the first project tag (<code>&lt;project</code>). This error weirdly only appeared after I changed a letter that wasn't important and then never went away unless I went on a different window. Can somebody tell me why this is happening and how I can fix it?</p>
+<p>Here is my pom.xml by the way:</p>
+<pre class="lang-xml prettyprint-override"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot...(truncated, removed 1026 chars)</code></pre>
+<p>I expected there to be no error since even AI cannot identify a problem with this code.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-07-20 21:09:12) [OTHER] Did you follow the instructions in the manual? [*Add Maven support to an existing project*](https://www.jetbrains.com/help/idea/convert-a-regular-project-into-a-maven-project.html)
+- (2024-07-20 21:14:25) [OTHER] Frankly, I would just start a new project using a Maven archetype, then move over my old code manually. For a simple project, use the *Maven Quickstart Archetype*,  `maven-archetype-quickstart`. See my updated version of the resulting POM [ ...[TRUNCATED, removed 69 chars]
+- (2024-07-20 22:06:15) [OTHER] The thing about errors is that there's usually a *message* with them, or at the least some kind of ID. When error message are you encountering?
+- (2024-07-20 23:33:28) [OTHER] "This Error weirdly only appeared after I changed a letter that wasn't important" that seems important for the troubleshooting. What did you change?
+
+[ACCEPTED ANSWER]
+<ul>
+<li><p>Create an empty project directory like <code>demo</code></p>
+</li>
+<li><p>Paste your <code>pom.xml</code></p>
+</li>
+<li><p>Run command</p>
+<pre><code>mvn dependency:copy-dependencies -DoutputDirectory=target/libs
+</code></pre>
+</li>
+<li><p>Get result:</p>
+<pre><code>[INFO] Scanning for projects...
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[ERROR] 'artifactId' with value 'e++' does not match a valid id pattern. @ line 9, column 17...(truncated, removed 244 chars)</code></pre>
+</li>
+<li><p>[ERROR] 'artifactId' with value 'e++' does not match a valid id pattern. @ line 9, column 17
+@</p>
+</li>
+<li><p>Find <code>@ line 9, column 17</code> in your pom.xml</p>
+<pre><code>&lt;artifactId&gt;e++&lt;/artifactId&gt;
+</code></pre>
+</li>
+</ul>
+<p>In other words, Maven pom.xml artifactId does not allow the use of <code>+</code>.</p>
+<p>To solve this, rename your artifactId to match a valid id pattern.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-07-20 21:06:42) [OTHER] target=question
+- (2024-07-21 08:26:08) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,52 @@
+Thread metadata:
+- QuestionId: 78289877
+- Tags: <java><phantom-reference>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+When will phantom reachable object get dumped?
+
+<p>It is apparent in <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/ref/PhantomReference.html#:%7E:text=Phantom%20reference%20objects%2C%20which%20are,an%20object%20is%20phantom%20reachable" rel="nofollow noreferrer">documentation</a> that the PhantomReference referent when become phantom reachable is enqueued to the ReferenceQueue passed in the respective PhantomReference constructor but only after when garbage collection cycle happens.
+Then after using poll() to dequeue this instance and running the cleaning action, when will this referent be garbage collected?</p>
+<p>Is another Garbage collection cycle needed for this object to be cleaned just like an object using overridden finalize() method?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-04-08 02:57:10) [OTHER] The PhantomReference is a normal object and gets garbage collected when there's no more references to it.  I'm not sure how to answer "when."  When there's no more references and the GC decides to remove it, no different than anything else.
+- (2024-04-08 02:59:52) [OTHER] I guess to answer one specific question `Is another Garbage collection cycle needed` yes of course.  One GC cycle must remove the first object in question before the PhantomRefence is queued, then a subsequent round of GC will be needed to  ...[TRUNCATED, removed 105 chars]
+- (2024-04-08 03:01:25) [OTHER] Possibly related: https://stackoverflow.com/questions/56705169/why-enqueuing-of-phantomreference-takes-more-gc-cycles-than-weakreference-or-sof
+- (2025-01-13 11:54:37) [OTHER] This depends on the Java version. Before Java 8 and in earlier versions of Java 8, the referent was not cleared before the phantom reference got enqueued, hence, it required at least one additional garbage collection cycle to reclaim its me ...[TRUNCATED, removed 181 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-04-08 02:17:15) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

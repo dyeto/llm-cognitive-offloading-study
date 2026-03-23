@@ -1,0 +1,72 @@
+Thread metadata:
+- QuestionId: 78368931
+- Tags: <python><python-3.x>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Codecademy Looping Coffee Chatbot Key Exit Words?
+
+<p>I am a beginner student on Codecademy taking the Build Chatbots with Python Skill Path. I am currently on the 13th step (the bonus step) of the Looping Coffee Chatbot project.
+&quot;Try finding more ways you can use loops to extend this chatbot! For example:</p>
+<p>Add an additional type of drink or an additional option to an existing drink
+Allow the chatbot to recognize additional inputs besides 'y' and 'n' – such as 'yes', 'sure', or 'nah' – when it asks the user if they would like another drink
+Allow the chatbot to recognize key exit words such as 'stop' or 'bye' that can terminate the order at any step
+Feel free to get creative!&quot;
+I am trying to allow my chatbot to recognize key exit words such as &quot;stop&quot; or &quot;bye&quot; that can terminate the order at any step. However, I got stuck there, and the Codecademy Forum Post for this project hasn't been opened in 7 months. Here is my code.
+script.py:</p>
+<pre><code>from utils import print_message, get_size, order_latte
+exit_words = [&quot;stop&quot;, &quot;bye&quot;]
+
+def coffee_bot():
+  print('Welcome to the cafe!')
+  order_drink = &quot;y&quot;
+  drinks = []...(truncated, removed 245 chars)</code></pre>
+<p>utils.py:</p>
+<pre><code>exit_words = [&quot;stop&quot;, &quot;bye&quot;]
+def print_message():
+  print('I\'m sorry, I did not understand your selection. Please enter the corresponding letter for your response.')
+  
+def get_si...(truncated, removed 244 chars)</code></pre>
+<p>I tried to use an exit word.
+I expected it to print &quot;Sure, feel free to come back anytime!&quot; and exit the function.
+Instead, it used the print_message function from utils.py.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-04-22 23:21:43) [OTHER] Welcome to Stack Overflow. Please read [ask]. We do not write answers here that "find the bug"; we require a **specific** question - which will come out of your best attempt to [understand](//meta.stackoverflow.com/q/261592/) and [locate](/ ...[TRUNCATED, removed 324 chars]
+
+[ACCEPTED ANSWER]
+<p>If you input <code>'stop'</code> for <code>get_size()</code>, it will hit the <code>else</code> branch, which executes <code>print_message()</code> and then calls <code>get_size()</code> until a valid entry is given. This means that lines like <code>size = get_size()</code> will NEVER evaluate to <code>'stop'</code> and therefore never trigger the exit condition. This bugged pattern occurs other times in your code.</p>
+<p>Probably the easiest patch is to add another <code>elif</code> branch like <code>elif res in exit_words: return res</code>.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

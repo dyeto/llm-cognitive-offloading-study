@@ -1,0 +1,121 @@
+Thread metadata:
+- QuestionId: 79608435
+- Tags: <c++><namespaces><c++-concepts>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+`requires` expressions and function namespaces
+
+<p>How can I define a C++ constraint that involves a namespace-specified function? <a href="https://godbolt.org/z/Ts77KTYdj" rel="nofollow noreferrer">Example</a>:</p>
+<pre><code>template&lt;typename T&gt;
+concept C = requires(T t) {
+    { N::foo(t) } -&gt; std::same_as&lt;void&gt;;
+};
+
+struct S {};
+
+namespace N {
+    void foo(S) {}
+}
+
+static_assert(C&lt;S&gt;);
+</code></pre>
+<p>The requirements are that <code>S</code> must be in the global namespace, whereas <code>foo</code> must be within <code>N</code>.</p>
+<p><em>Conceptually</em> (pun intended), <code>S</code> <em>does fulfil</em> concept <code>C</code>. But the code is not compiling because <code>N::</code> does not make sense to the compiler when the concept is defined. And of course, fwd-declaring <code>void foo(S)</code> in the namespace <code>N</code> before the concept definition is not an option, because I can't know type <code>S</code> in advance. What am I missing here?</p>
+<p>EDIT: note that concept <code>C</code> can belong to whatever namespace. I've tried to define it within <code>N</code>, but that doesn't help.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-05-06 10:07:17) [OTHER] I wonder if declaring `S` inside of `N` is an option? ADL could be an answer here
+- (2025-05-06 10:11:47) [ASKER] @AleksandrMedvedev I forgot to mention. No, I don't "own" `S`. The requirements are that `S` must be in the global namespace, whereas `foo` must be into `N` (or whatever else name) namespace.
+- (2025-05-06 10:38:51) [OTHER] I attempted [this](https://godbolt.org/z/z5e5ceqnq): declaring a deleted foo template function to satisfy the concept syntax and declaring a real overload as necessary. The overload is called as expected, yet the concept does not take it in ...[TRUNCATED, removed 13 chars]
+- (2025-05-06 10:45:48) [OTHER] Since the concept is aware of `N` and tests for `N::foo` specificially, why not define it last _in_ `N`?
+- (2025-05-06 12:50:04) [OTHER] I'm getting an [_XY problem_](https://xyproblem.info/) feeling.
+- (2025-05-06 12:58:55) [ASKER] @TedLyngmo 
+
+> Since the concept is aware of N and tests for N::foo specificially, why not define it last in N?
+
+Not sure I get your point. I define my concept/requirement in a header file that will be used in other places. The requirement  ...[TRUNCATED, removed 214 chars]
+
+[ACCEPTED ANSWER]
+<p>In C++, name lookup must succeed at the point of definition even inside a <code>requires</code> expression or when defining a concept. This means if you write:</p>
+<pre><code>template&lt;typename T&gt;
+concept IsValid = requires(T t) {
+    { N::foo(t) } -&gt; std::same_as&lt;void&gt;;
+};
+</code></pre>
+<p>then the name <code>N</code> must be visible <strong>before</strong> the concept is defined. Otherwise, the compiler will emit an error like “<code>N</code> is not declared.”</p>
+<p>This isn't a limitation specific to concepts, it's a fundamental rule of how C++ performs name lookup during template definition. Unlike SFINAE (Substitution Failure Is Not An Error), concepts and <code>requires</code> expressions perform immediate (eager) name lookup, not deferred instantiation-time lookup.</p>
+<p>Below are several valid approaches to work around this limitation, depending on the specific constraints of your use case, which are :</p>
+<ul>
+<li><p><code>S</code> is declared in the global namespace</p>
+</li>
+<li><p><code>foo</code> is defined inside namespace <code>N</code></p>
+</li>
+<li><p>The concept must be defined <strong>before</strong> namespace <code>N</code> is introduced</p>
+</li>
+</ul>
+<p>Each solution illustrates a different technique to work within these constraints.</p>
+<p>1. Concepts + ADL (Argument-Dependent Lookup)</p>
+<pre><code>#include &lt;concepts&gt;
+#include &lt;utility&gt;
+
+template&lt;typename T&gt;
+concept C = std::same_as&lt;decltype(foo(std::declval&lt; ...[TRUNCATED, removed 2088 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-05-06 11:21:44)
+<p>TLDR: this answer is wrong... (I leave it a while to show the issue(s))</p>
+<p>The best I could get is:</p>
+<pre class="lang-cpp prettyprint-override"><code>#include &lt;concepts&gt;  // for std::same_as
+#include &lt;cstdio&gt;
+
+namespace N {
+// Dummy declaration to avoid errors during concept definition
+template &lt;typename T&gt;
+void foo(T) = delete;
+}...(truncated, removed 887 chars)</code></pre>
+<p><a href="https://godbolt.org/z/35czh74Go" rel="nofollow noreferrer">LIVE</a></p>
+<p>I must pass the <code>foo</code> function as second argument of the concept (I cannot hard-code it inside the concept, see <a href="https://godbolt.org/z/z5e5ceqnq" rel="nofollow noreferrer">this try</a>.
+To pass it as a type in presence of overloads, I wrap it inside a lambda, inside a <code>decltype</code>.</p>
+<p>I'm using a macro in order to hide the second argument but the syntax is not that of a concept anymore.</p>
+<p>It now seems to work because <code>N::foo</code> is visible when used. But it actually does not: <code>HasFoo(S2)</code> should be equivalent to false but it merely does not compile. Which is not what a concept should do...</p>
+<hr />
+<p>This <a href="https://stackoverflow.com/a/79609412/21691539">answer to <em>function selection finding unexpected candidate when using namespaces</em></a> explains what it is hopeless without additional tooling (see <a href="https://stackoverflow.com/a/79609985/21691539">this answer</a> for workarounds).</p>
+
+[Other Answer 1 Comments]
+  - (2025-05-06 11:40:19) [OTHER] The copyable requirement can be easily eliminated by using `Callable& c` instead of `Callable c`, but I think in general this is missing the point of the question. I expect `C` in the question to be something like `FooableInN` if properly n ...[TRUNCATED, removed 5 chars]
+  - (2025-05-06 11:49:07) [OTHER] @https://stackoverflow.com/users/3966456/weijun-zhou I'm aware of the expectation but couldn't find a way to achieve it. I don't know why but in the linked try (and other attempt) the concept seems to only look up at overloads that are avai ...[TRUNCATED, removed 74 chars]
+  - (2025-05-06 12:44:48) [ASKER] @WeijunZhou Correct, I'd like to have the name `foo` as part of the concept itself.
+  - (2025-05-06 12:45:56) [ASKER] @Oersted I kinda prefer the solution linked in your comment to the OP. That's acceptable to me, even if I'm forced to add the deleted template function.
+  - (2025-05-06 12:56:44) [OTHER] @paolo-m My comment to your post was misleading, sorry: my attempt does not work though I don't know why. It's the reason why I came with a less satisfying proposal.
+  - (2025-05-06 13:00:54) [ASKER] @Oersted I've noticed only now that the concept in your example doesn't work as expected, since it "unexpectedly fires".
+
+[EDIT EVENTS] (limited)
+- (2025-05-06 10:06:28) [ASKER] target=question
+- (2025-05-06 11:46:54) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

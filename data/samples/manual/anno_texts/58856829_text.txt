@@ -1,0 +1,120 @@
+Thread metadata:
+- QuestionId: 58856829
+- Tags: <javascript><scroll><overflow>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+JavaScript fully disable scrolling on an element
+
+<p>This question is not about using <code>overflow: hidden</code> to stop the user from scrolling. It's about ensuring that an element cannot be scrolled by another script. </p>
+
+<p>I've prepared the following example to illustrate a case where an unwanted scrolling might occur (I'm aware that adding <code>position: relative</code> to the <code>tr</code> or <code>td</code> will solve the scrolling the issue. I'm asking if there is a way to disable the scrolling using javascript or html).</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>var dom = document.querySelector("tbody");
+
+
+for (var index = 0; index &lt; 50; index++) {
+  var row = document.createElement("tr");
+  var cell = document.createElement("td");
+  cell.appendChild...(truncated, removed 181 chars)</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>#div1 {
+  height: 200px;
+}
+
+#div2 {
+  height: 100%;
+  overflow: scroll;
+}
+
+input {
+  pointer-events: none;
+  position: absolute;
+  opacity: 0;
+}
+
+label::before {
+  content: "label";
+}</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;div id="div1" style="height: 200px;"&gt;
+  &lt;div id="div2" style="height: 100%; overflow: scroll;"&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt...(truncated, removed 23 chars)</code></pre>
+</div>
+</div>
+</p>
+
+<p>I've tried overwriting all the properties (to my knowledge) that could alter the vertical scrolling.</p>
+
+<pre><code>function define(prototype, propertyName, declaration) {
+    Object.defineProperty(prototype, propertyName, {
+        configurable: false,
+        value: declaration,
+        writable: false
+    });
+}...(truncated, removed 243 chars)</code></pre>
+
+<p>Without any success, I also tried to add a <code>scroll</code> event listener to scroll element back to <code>0</code>.</p>
+
+<pre><code>dom.addEventListener("scroll", function(){if(dom.scrollTop) dom.scrollTop = 0; });
+</code></pre>
+
+<p>But this functionality is jumpy/flashy on certain browsers (IE, Edge).</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-11-14 17:22:15) [OTHER] Is this output from APEX or custom output that has been added to a region? I'm trying to figure out where these style attributes came from (they are not valid). Could you please show all the HTML? I see a label, but no related item. Where i ...[TRUNCATED, removed 11 chars]
+- (2019-11-14 18:11:55) [OTHER] Details matter. Please provide the details I'm looking for.
+- (2019-11-14 18:50:37) [OTHER] But now there's no label element.
+- (2019-11-14 20:49:37) [OTHER] Isn't the scrolling happening when a user clicks the label?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-11-14 21:43:59)
+<p>I was unable to reproduce the exact situation based on the code provided. However, I was able to observe some "scroll" behavior when a label was clicked and its related element was positioned outside of the viewport. I was able to prevent this behavior with this:</p>
+
+<pre><code>$('label').on('click', function(e) {
+  e.preventDefault();
+});
+</code></pre>
+
+<p>I did not observe the behavior with elements other than a span. If the above solution isn't sufficient, please provide a link to an APEX app export that I can use to test more thoroughly.</p>
+
+[Other Answer 1 Comments]
+  - (2019-11-15 08:47:08) [ASKER] Scrolling was indeed caused by a label, but like I said this question is asking for a way to disable scrolling for an element.
+  - (2019-11-15 15:19:42) [OTHER] Scrolling is just default behavior for other events. Have a look at this: https://stackoverflow.com/questions/40163669/is-there-a-way-to-act-before-the-scroll-event
+
+[EDIT EVENTS] (limited)
+- (2019-11-14 12:40:20) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

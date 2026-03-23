@@ -1,0 +1,85 @@
+Thread metadata:
+- QuestionId: 70166355
+- Tags: <css><css-grid>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+CSS only Masonry layout, where your tile heights are known?
+
+<p>How can you create a CSS only Masonry layout, <strong>when you know the aspect ratio or height</strong> of your tiles in advanced? (classic Pinterest layout)</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-11-30 08:38:26) [OTHER] in the duplicate there is a section "CSS Grid with item dimensions defined"
+- (2021-11-30 08:44:48) [ASKER] I think the non-obvious part that their answer doesn't address is given something will a totally variable height, how will you construct a grid that works with it. Using span instead of pixels with 1px row height is an addition that will en ...[TRUNCATED, removed 54 chars]
+- (2021-11-30 08:47:13) [OTHER] 1px is a particular case of Xpx and the duplicate already cover the generic case so you replace X with 1px or any value you want
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2021-11-30 08:32:12)
+<p>You can use <code>CSS-grid</code> to do this.</p>
+<ol>
+<li>Specify the number of columns.</li>
+</ol>
+<p><code>grid-template-columns: repeat(3, 1fr); /* a 3 column layout */</code></p>
+<ol start="2">
+<li>Trick #1: Create 1px rows for your grid (heyyy it's a pixel grid!)</li>
+</ol>
+<p><code>grid-auto-rows: 1px;</code></p>
+<ol start="3">
+<li>Trick #2: Don't use a height on your items, use a grid-row: span {height}.</li>
+</ol>
+<p><code>&lt;div class=&quot;item&quot; style=&quot;grid-row: span {item_height_here}&gt;</code></p>
+<p>Voila!</p>
+<p>Here is a minimum example.</p>
+<p><strong>CSS:</strong></p>
+<pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* a 3 column layout */
+  grid-auto-flow: dense;
+  grid-auto-rows: 1px;
+  grid-column-gap: 10px;
+}
+</code></pre>
+<p><strong>HTML:</strong></p>
+<pre><code>   &lt;div class=&quot;container&quot;&gt;
+      &lt;div class=&quot;item&quot; style=&quot;grid-row: span 200&quot;&gt;
+        1
+      &lt;/div&gt;
+      &lt;div class=&quot;item&quot; style=&quot;g...(truncated, removed 244 chars)</code></pre>
+<p>What this does is create a 3 column layout (you can have any number of columns), and then specify a 1px auto-row grid (hey! it's a pixel grid!).</p>
+<p>We then use row-span on each item element to have it grow in size, while still being auto layed out.</p>
+<p><strong>Below is a full executable snippet with extra styling.</strong></p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console= ...[TRUNCATED, removed 707 chars]
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-11-30 08:34:01) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

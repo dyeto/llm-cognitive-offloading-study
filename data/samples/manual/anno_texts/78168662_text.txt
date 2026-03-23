@@ -1,0 +1,70 @@
+Thread metadata:
+- QuestionId: 78168662
+- Tags: <python><multithreading><tkinter>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Thread can only be started once error in Tkinter
+
+<p>I am creating a client web socket that connects to a server.
+And I am starting the connection using a Tkinter gui button. To prevent gui from getting stuck I am using threading. My client disconnects from the server after some time. So when I try to connect again using the button it shows an error that a Thread can only be started once.</p>
+<p>My code for Button and client method:</p>
+<pre><code>async def start_client(url, duration):
+    async with websockets.connect(url) as ws:
+        start_time = time.time()
+        while time.time() - start_time &lt; duration:
+            message = await...(truncated, removed 229 chars)</code></pre>
+<p><a href="https://i.sstatic.net/eM614.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/eM614.png" alt="Error" /></a></p>
+<p>I was expecting that client connects again without errors</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-03-15 17:28:14) [OTHER] Change `command=threading.Thread(target=on_click).start` to `command=lambda: threading.Thread(target=on_click).start()`
+
+[ACCEPTED ANSWER]
+<p>This expression creates a new <code>Thread</code> object, and then it creates and returns a new <em>functional object</em> whose <code>__call__</code> method starts the new thread:</p>
+<pre class="lang-py prettyprint-override"><code>threading.Thread(target=on_click).start
+</code></pre>
+<p>You can call the functional object any number of times, but every time you call it, it tries to start the <em>same</em> thread. That's not allowed. It's just like the error message says. A <code>Thread</code> object may only be started one time.</p>
+<p>When you said, <code>command=threading.Thread(target=on_click).start</code>, you're giving the <code>Button</code> a <code>command</code> that tries to start the same thread again and again. You need to provide a <code>command</code> that starts a new thread every time.</p>
+<p>The most obvious way (in my <em>personal</em> opinion) is to declare another function:</p>
+<pre><code>def handle_button_press():
+    threading.Thread(target=on_click).start()
+
+btn = Button(window,
+             text=&quot;Start Server &quot;,
+             fg=&quot;black&quot;,
+             bg=&quot;cya...(truncated, removed 126 chars)</code></pre>
+<hr />
+<p>But, you can also do what @TheLizard said in a comment. <code>lambda:threading.Thread(target=on_click).start()</code> also is an expression that returns a new functional object. But, the difference is, its <code>__call__</code> method creates a new <code>Thread</code> every time—creates and then starts it. Specifica ...[TRUNCATED, removed 121 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-03-15 17:41:48) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

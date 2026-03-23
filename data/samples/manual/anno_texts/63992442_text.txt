@@ -1,0 +1,83 @@
+Thread metadata:
+- QuestionId: 63992442
+- Tags: <python><string><slice>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+String slicing with reverse indexing
+
+<p>I am investigating the slicing of a string with the following code:</p>
+<pre><code>s='abcdefgh'
+print(len(s))
+print(s[-1:-9:-1])
+print(s[-8])
+</code></pre>
+<p>whose output is:</p>
+<pre><code>8
+hgfedcba
+a
+</code></pre>
+<p>Why when printing reverse we need to slice till -9 while the last character i.e 'a' at -8?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-09-21 12:42:37) [OTHER] @matt It is Python :-)
+- (2020-09-21 12:46:43) [OTHER] Does this answer your question? [Understanding slice notation](https://stackoverflow.com/questions/509211/understanding-slice-notation)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2020-09-21 12:46:38)
+<p>That is simply because how indexing works in Python.</p>
+<p><code>s[-1: -9: -1]</code> has 8 characters just like <code>s</code> or <code>s[0: 9: 1]</code> has 8 characters. The last index is always ignored. This is done so that things like <code>range(n)</code> have, like the call suggests, <code>n</code> terms although it goes from 0 to <code>n-1</code>.</p>
+<p>It is clearer if you forget numbers altogether and just look at this object: <code>s[0: len(s): +1]</code>. Reverse the sign of the indexes and substract -1 to get the opposite string <code>s[-0-1: -len(s)-1: -1]</code>.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2020-09-21 12:47:15)
+<p>In python, slicing can be used to get the sub-section of the Object.</p>
+<ul>
+<li>len(S) - return the length of the string.</li>
+<li>S[index] - get the character at a particular index from the start. positive index.</li>
+<li>S[-index] - get the character at a particular index from the end. negative index.</li>
+<li>S[start:end] - slice the string from a start index to an end position not index.</li>
+<li>S[start:] - slice the string from a start index to the last position.</li>
+<li>S[:end] - slice the string from 0 indexes to the end position.</li>
+<li>S[:] - get the whole string like copy the string.</li>
+<li>S[i:j:k] - slice the string with step. default k is +1. like s[2:10:2]</li>
+<li>s[::-1] - reverse the string.</li>
+</ul>
+
+[Other Answer 2 Comments]
+  - (2020-09-21 13:10:07) [OTHER] Slicing does not include the `end` position (ex. `s="abcd"; s[0:4]` does not include `s[4]`)
+  - (2020-09-21 13:18:59) [OTHER] In my answer context, position start from 1 and index starts from 0.
+
+[EDIT EVENTS] (limited)
+- (2020-09-21 15:06:39) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

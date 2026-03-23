@@ -1,0 +1,107 @@
+Thread metadata:
+- QuestionId: 56084248
+- Tags: <java><collections><hashmap>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 6
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Sort HashMap by Value and Convert to New Map
+
+<p>I'm trying to convert a <code>Map&lt;String, Map&lt;String, String&gt;&gt;</code> to <code>LinkedHashMap&lt;String, Double&gt;</code> while sorting by a particular inner <code>value</code>. My struggles aren't so much with the sorting, but the conversion in the process.</p>
+
+<p>Given these child <code>Map</code> and 1 parent <code>Map</code>:</p>
+
+<pre><code>Map&lt;String, String&gt; man = new HashMap&lt;&gt;();
+man.put("h_ratio", "0.45");
+man.put("w_ratio", "0.75");
+man.put("a_ratio", "0.19");
+
+Map&lt;String, String&gt; bear = new HashMap&lt;&gt;();
+bear...(truncated, removed 245 chars)</code></pre>
+
+<p>How do I efficently create <code>LinkedHashMap&lt;String, Double&gt;</code> sorting by <code>a_ratio</code> such that the result is:</p>
+
+<p><code>{bear={0.95}, pig={0.81}, man={0.19}}</code></p>
+
+<p>The real size of <code>unsortedOrganisms</code> is 50,000, and the real size of each inner <code>Map</code> is 50. </p>
+
+<p><a href="https://stackoverflow.com/a/32496641">Research shows</a> the most efficient way is likely to</p>
+
+<blockquote>
+  <p>Create a <code>List</code> of <code>Entry</code> set from the map then sort the <code>List</code> using
+  <code>Collections.sort()</code></p>
+</blockquote>
+
+<p>However that example assumes the output <code>Map</code> is the same structure as the input map. Whereas my result requires conversion to a <code>LinkedHashMap</code> of type <code>&lt;String, Boolean&gt;</code> </p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-05-10 20:14:41) [OTHER] "However that example assumes the output Map is the same structure as the input map" That example doesn't create an "output map". It creates a list, sorts it, and leaves it as a list.
+- (2019-05-10 20:18:23) [ASKER] Oh, right. But the first line is `Set<Entry<String, Integer>> set = map.entrySet();` which is then passed into the created `List`. I don't see how I in turn convert my `map.entrySet()` efficiently into the `List` I should create and then so ...[TRUNCATED, removed 12 chars]
+- (2019-05-10 20:20:44) [ASKER] My first lines would be `Set<Map.Entry<String, Map<String, String>>> set = unsortedOrganisms.entrySet();
+        List<Map.Entry<String, Map<String, String>>> list = new ArrayList<>(set);` So I'm sorting a list that isn't in the correct form ...[TRUNCATED, removed 3 chars]
+- (2019-05-10 20:26:09) [OTHER] Incidentally, this is an awful way to store this data: define a class for the organism with three fields, one for each ratio; and actually store the ratios as a numerical type.
+
+[ACCEPTED ANSWER]
+<p>You can use Java Streams to solve that:</p>
+
+<pre><code>LinkedHashMap&lt;String, Double&gt; result = unsortedOrganisms.entrySet().stream()
+        .map(e -&gt; new AbstractMap.SimpleEntry&lt;&gt;(e.getKey(), Double.valueOf(e.getValue().get("a_ratio"))))...(truncated, removed 192 chars)</code></pre>
+
+<p>The result will be this:</p>
+
+<pre><code>{bear=0.95, pig=0.81, man=0.19}
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-05-10 20:33:30) [ASKER] Yep, that's it. I'll look into the inner mechanics now. Thanks. Will likely accept once I compare against efficiency with the other posts.
+- (2019-05-10 21:14:09) [ASKER] The results are in, and speed differences appear neglible so I've accepted your answer as it was first, compact and correct. Thank you. Speed Demo: https://pastebin.com/P3QLRX16
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-05-10 20:23:40)
+<p>This is easiest with streams:</p>
+
+<pre><code>input.entrySet().stream()
+    // Get just the (key, a_ratio) pair
+    .map(e -&gt; new AbstractMap.SimpleEntry&lt;&gt;(e.getKey(), e.getValue().get("a_ratio"))
+    // Sort the entries by value, descen...(truncated, removed 83 chars)</code></pre>
+
+<p>I have kept it as a list because it doesn't make sense for a map to be "sorted by value": maps are key-based structures. Were you to add another key/value pair to the map, you'd have to rebuild it from scratch.</p>
+
+[Other Answer 1 Comments]
+  - (2019-05-10 20:35:47) [ASKER] I get your point, it will require a bit of a rework but will definitely avoid technical debt long-term. Currently I'm looping the sorted map and using the keys in various ways. But, I should create an Object with proper data types for sure.
+
+[Other Answer 2] (score=1, created_at=2019-05-10 20:34:17)
+<p>Oldschool version without streams:</p>
+
+<pre class="lang-java prettyprint-override"><code>  public static LinkedHashMap&lt;String, Double&gt; sortOrganisms(Map&lt;String, Map&lt;String, String&gt;&gt; data, String key){
+
+    ArrayList&lt;AbstractMap.SimpleEntry&lt;String, Double&gt; &gt; o...(truncated, removed 806 chars)</code></pre>
+
+[Other Answer 2 Comments]
+  - (2019-05-10 21:15:06) [ASKER] Your solution works, and is essentially as fast as the other solution. However, the other poster was first and provided a compact answer. Thanks for your time. I learned from your code too. Speed Demo: https://pastebin.com/P3QLRX16
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

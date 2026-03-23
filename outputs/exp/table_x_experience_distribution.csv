@@ -1,0 +1,6 @@
+Experience group,Pre-LLM (N),Pre-LLM (%),Post-LLM (N),Post-LLM (%),Δ percentage points
+Novice (<100),2296159,45.7,732899,56.21,10.51
+Intermediate (100-999),1604964,31.94,328310,25.18,-6.76
+"Experienced (1k-9,999)",928554,18.48,192951,14.8,-3.68
+Expert (>=10k),194853,3.88,49766,3.82,-0.06
+Total,5024530,100.0,1303926,100.0,0.0

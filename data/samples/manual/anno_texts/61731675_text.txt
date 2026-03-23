@@ -1,0 +1,51 @@
+Thread metadata:
+- QuestionId: 61731675
+- Tags: <javascript><ruby-on-rails><ruby><pdf><rubygems>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Is there any ruby gem which converts doc / docx / txt / odt / rtf to pdf?
+
+<p>I tried <a href="https://github.com/DocSpring/libreconv" rel="nofollow noreferrer">https://github.com/DocSpring/libreconv</a>, but the template alignment/styling of document is not preserved. So can you suggest me any gem that will do the work.<br>
+Even a java-script library is fine !</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>There are a number of gems that do what you ask - one of them is Wicked PDF:</p>
+
+<p><a href="https://github.com/mileszs/wicked_pdf" rel="nofollow noreferrer">https://github.com/mileszs/wicked_pdf</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

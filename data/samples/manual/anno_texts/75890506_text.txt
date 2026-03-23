@@ -1,0 +1,112 @@
+Thread metadata:
+- QuestionId: 75890506
+- Tags: <sql><snowflake-cloud-data-platform>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Snowflake - How to use a local variable as a table identifier and detect if data exists in the table
+
+<p>I am trying to detect if a table has data.</p>
+<p>Here is a test harness to demonstrate the issue. First create a table with some data:</p>
+<pre><code>CREATE OR REPLACE TEMPORARY TABLE public.SomeTable
+(
+    id INT NOT NULL
+);
+INSERT INTO public.SomeTable (id) values (1);
+</code></pre>
+<p>Now if I run this I receive the results I expect (which is &quot;1&quot;):</p>
+<pre><code>EXECUTE IMMEDIATE $$
+BEGIN
+  IF (EXISTS(select top 1 1 from identifier('public.SomeTable'))) THEN
+    RETURN 1;
+  ELSE 
+    RETURN 0;
+  END IF;
+END;
+$$;
+</code></pre>
+<p>However, if I try to use a local variable to store the table name and use that in the identifier I get the strangest error. Here is the erroring SQL:</p>
+<pre><code>EXECUTE IMMEDIATE $$
+BEGIN
+  LET tableName string := 'public.SomeTable';
+  IF (EXISTS(select top 1 1 from identifier(:tableName))) THEN
+    RETURN 1;
+  ELSE 
+    RETURN 0;
+  END IF;
+END;
+$$;
+</code></pre>
+<p>...and this is the error I am receiving (goodness knows why it is complaining about 'parse_json'!):</p>
+<pre><code>syntax error line 1 at position 45 unexpected 'parse_json'. 
+syntax error line 1 at position 55 unexpected '('. (line 17)
+</code></pre>
+<p><strong>How can I use a local variable for the table name to test if data exists?</strong></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-03-30 16:13:37) [OTHER] I believe you should raise Snowflake ticket to look at this. This error indicates it is not possible to use IDENTIFIER/TABLE with query in IF condition context.
+- (2023-03-30 16:15:41) [OTHER] @nbk Dynamic SQL is not required here(but it could be used). Snowflake has special syntax [IDENTIFIER](https://docs.snowflake.com/en/sql-reference/identifier-literal) `SELECT * FROM IDENTIFIER(variable_here)`
+- (2023-03-30 17:21:05) [OTHER] that is also disguised dynamic sql and makes it difficult to switch database systems
+
+[ACCEPTED ANSWER]
+<p>You could use a workaround by introducing helper variable:</p>
+<pre><code>BEGIN
+  LET tableName string := 'public.SomeTable';
+  LET helper BOOLEAN := FALSE;
+
+  SELECT TOP 1 TRUE
+  INTO :helper
+  FROM TABLE(:tableName);
+  
+  IF (:helper) THEN
+    RETURN 1;
+  ELSE 
+    RETURN...(truncated, removed 19 chars)</code></pre>
+<p>Output:</p>
+<div class="s-table-container">
+<table class="s-table">
+<thead>
+<tr>
+<th>anonymous block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-03-30 16:20:45) [ASKER] Thank you so much @lukasz-szozda. I really appreciate your answer. I thought I was going mad. I will raise this with Snowflake. Thanks again for the prompt response.
+- (2023-03-31 08:02:57) [ASKER] Update. I raised this with Snowflake and they fixed within 24 hours! The block in the question that previously failed with a PARSE_JSON error now works. Nice work Snowflake! :-)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-03-30 16:18:34) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

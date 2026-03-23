@@ -1,0 +1,97 @@
+Thread metadata:
+- QuestionId: 79852408
+- Tags: <java><spring-boot><junit>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+java.lang.NoSuchMethodError: 'java.lang.String org.junit.platform.engine.discovery.MethodSelector.getMethodParameterTypes() for JUnit test
+
+<p>I try to devise an example of Spring Boot with using Redis running on Docker. After implementation is over, I try to write some tests. When I run any test instead of running all tests , I got this issue shown below</p>
+<p>Here is the error message shown below</p>
+<pre class="lang-none prettyprint-override"><code>Exception in thread &quot;main&quot; java.lang.NoSuchMethodError: 'java.lang.String org.junit.platform.engine.discovery.MethodSelector.getMethodParameterTypes()'
+    at com.intellij.junit5.JUnit5TestR...(truncated, removed 678 chars)</code></pre>
+<p>I have no issue when I run all tests.</p>
+<p>Here is the abstract test class for service</p>
+<pre class="lang-java prettyprint-override"><code>import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+
+@ExtendW...(truncated, removed 120 chars)</code></pre>
+<p>Here is the abstract test class for controller</p>
+<pre class="lang-java prettyprint-override"><code>import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframewo...(truncated, removed 349 chars)</code></pre>
+<p>Here is the abstract test class for testcontainer</p>
+<pre class="lang-java prettyprint-override"><code>import org.junit.jupiter.api.BeforeAll;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.contai...(truncated, removed 842 chars)</code></pre>
+<p>Here is the relevant part of pom.xml</p>
+<pre class="lang-xml prettyprint-override"><code>&lt;properties&gt;
+    &lt;java.version&gt;25&lt;/java.version&gt;
+    &lt;junit.bom.version&gt;5.11.4&lt;/junit.bom.version&gt;
+    &lt;testcontainers.bom.version&gt;1.21.4&lt;/testcontainers.bom.ver...(truncated, removed 4219 chars)</code></pre>
+<p>Where is the problem? How can I fix it?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=4, created_at=2025-12-21 19:35:14)
+<p>This is a JUnit Platform version mismatch between IntelliJ's bundled runner and your project dependencies. The <code>getMethodParameterTypes()</code> method was added in JUnit Platform 1.11.0, but Spring Boot is likely pulling an older version.</p>
+<p>You defined <code>junit.bom.version</code> but never actually use it. Add this to your <code>&lt;dependencyManagement&gt;</code> section:</p>
+<pre class="lang-xml prettyprint-override"><code>&lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+        &lt;!-- JUnit BOM - place BEFORE testcontainers-bom --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit&lt;/groupId&gt;...(truncated, removed 649 chars)</code></pre>
+<p>You should run <code>mvn dependency:tree | grep junit</code> to verify all JUnit artifacts are 5.11.4 and reimport the Maven project in IntelliJ (right-click <code>pom.xml → Maven → Reload Project</code>).</p>
+<p>Alternativly, <code>Settings → Build, Execution, Deployment → Build Tools → Maven → Running Tests → check &quot;Delegate IDE build/run actions to Maven&quot;</code></p>
+<p>This bypasses IntelliJ's bundled runner entirely and uses Maven's surefire plugin instead.</p>
+
+[Other Answer 1 Comments]
+  - (2025-12-22 07:49:15) [ASKER] I already did what you said before but nothing changed. I still get the same error again. For my last approach, I'll try to update Intellij Idea.
+  - (2025-12-23 09:17:35) [OTHER] If the OP is using Spring Boot correctly, there is no need to define that in the POM as that should already be done by Spring Boot (which then uses `junit.version`, not `junit.bom.version`).
+  - (2025-12-23 17:26:36) [OTHER] @Sercan Note you can do `mvn -Dtest=<test-method> test` to have the Surefire plugin configure the testing framework to execute only a single test. That bypasses the IDE completely. Of course, that's not as convenient as clicking the button  ...[TRUNCATED, removed 237 chars]
+
+[Other Answer 2] (score=3, created_at=2025-12-25 08:00:20)
+<p>I had the same problem in an <a href="https://www.scala-sbt.org/" rel="nofollow noreferrer">SBT</a> project while attempting to use junit6. I solved the problem by upgrading to latest version of IntelliJ as said here:</p>
+<p><a href="https://youtrack.jetbrains.com/projects/IDEA/issues/IDEA-380739/Re-run-failed-tests-fails-with-jupiter-6.0.0" rel="nofollow noreferrer">https://youtrack.jetbrains.com/projects/IDEA/issues/IDEA-380739/Re-run-failed-tests-fails-with-jupiter-6.0.0</a></p>
+
+[Other Answer 2 Comments]
+  - (2025-12-25 17:45:40) [ASKER] Thank you for your response. I forgot to share the solution which you shared. I did the same process
+
+[EDIT EVENTS] (limited)
+- (2025-12-23 09:15:01) [OTHER] target=question
+- (2025-12-23 09:15:37) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

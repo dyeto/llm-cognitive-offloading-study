@@ -1,0 +1,132 @@
+Thread metadata:
+- QuestionId: 61921239
+- Tags: <javascript><css><reactjs>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to transform background Image on hover in React
+
+<p>My intention is to scale my background image when user's mouse enters by 1.5 but my attempts proves abortive. Here is my code:</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>import React from 'react';
+import Slider from './index';
+import horizontalCss from './css/horizontal.scss';
+import content from './content';
+import SourceView from './SourceView';
+import './css/s...(truncated, removed 684 chars)</code></pre>
+</div>
+</div>
+</p>
+
+<p>What adjustment do I have to do to make this work</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-05-20 19:27:43) [OTHER] This is not really a React issue, CSS inline styles does not have the option to add pseudo-class effects.  You need to put your effect in a class, and set the `className` of your react component.
+
+[ACCEPTED ANSWER]
+<p>As people have mentioned earlier, this is not an issue with React; rather, the style property in HTML does not have support for CSS selector like <code>:hover</code>. Also do please note that <code>&amp;:hover</code> is not valid CSS, but is valid SCSS that is being preprocessed by your webpacker of choice.</p>
+
+<p>However, the hover-specific styles of your <code>&lt;div&gt;</code> do not react to anything, so they could be put in a class</p>
+
+<pre class="lang-css prettyprint-override"><code>.my-image-class {
+  background-repeat: no-repeat;
+  background-position: center;
+
+  &amp;:hover {
+    background: white;
+    transform: scale(1.5);
+  }
+}
+</code></pre>
+
+<p>And then you could toggle the background-image when not hovering with</p>
+
+<pre><code>&lt;div
+  key={index}
+  className="my-image-class"
+  style={{ background: `url('${item.image}') }} 
+&gt;
+</code></pre>
+
+<hr>
+
+<p>Bonus: you might think a step further &amp; want to also have you hover image reactive, and this strategy would fall flat. <a href="https://stackoverflow.com/a/55998158/11081583">Kalabasa</a> has a great answer that uses dynamic CSS variables (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/var" rel="nofollow noreferrer">MDN docs</a>) for reactive class properties.</p>
+
+<p>You could state your backgrounds in your class like so:</p>
+
+<pre class="lang-css prettyprint-override"><code>.my-image-class {
+  background-image: var(--my-image);
+  background-repeat: no-repeat;
+  background-position: center; ...[TRUNCATED, removed 337 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-05-20 19:28:02)
+<p>Inline Style doesn't support <code>pseudo selectors</code> you need to move your hover style css to your <code>styles.scss</code> and try to use a <code>className</code> or <code>id</code> instead</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2020-05-20 19:43:38)
+<p>Are you looking for something like this ? <a href="https://stackblitz.com/edit/react-akdwwt?file=style.css" rel="nofollow noreferrer">Repro on stackblitz</a>
+It scale the block when you hover it.
+Here is the code in case Stackblitz does not work:</p>
+
+<p>css : </p>
+
+<pre><code>html, body, #app {
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.app-component{
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  background-image: url('https://picsum.photos/200/300');...(truncated, removed 165 chars)</code></pre>
+
+<p>app: </p>
+
+<pre><code>import React, { Component } from 'react';
+import { render } from 'react-dom';
+import './style.css';
+
+const App = () =&gt; {
+    return (
+      &lt;div className="app-component"&gt;
+      &lt;/div&gt;...(truncated, removed 66 chars)</code></pre>
+
+<p>You need to do it in you css, avoid using inline style when you can.</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

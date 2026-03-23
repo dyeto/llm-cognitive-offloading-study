@@ -1,0 +1,83 @@
+Thread metadata:
+- QuestionId: 68803156
+- Tags: <javascript><chart.js><react-chartjs>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to style specific gridlines differently in chartJs?
+
+<p>I am using chartJS to draw a bubble chart with an x axis running from -5 to +5 and a y axis running from -5 to +5. I was able to change the grid line styling using</p>
+<pre><code>x: {
+    grid: {
+      borderDash: [2, 10],
+      lineWidth: 1,
+      color: `#000`,
+    },
+</code></pre>
+<p>to get this result.</p>
+<p><a href="https://i.sstatic.net/QproH.png" rel="nofollow noreferrer">my chart output so far</a></p>
+<p>I need to have the X and Y axis at 0 on both to be solid bold. Is there a way to style gridline at specific tick points?</p>
+<p>desired result is this...</p>
+<p><a href="https://i.sstatic.net/VQvxD.png" rel="nofollow noreferrer">desired chart styling</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>The <code>borderDash</code> option is non scriptable so to achieve this behaviour you will need to use a custom plugin to draw over the default grid lines:</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>const zeroZeroLines = {
+  id: 'zeroZeroLines',
+  beforeDatasetsDraw: (chart, args, opts) =&gt; {
+    const {
+      ctx,
+      chartArea: {
+        top,
+        bottom,
+        left,
+        right...(truncated, removed 1265 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;body&gt;
+  &lt;canvas id="chartJSContainer" width="600" height="400"&gt;&lt;/canvas&gt;
+  &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.5.0/chart.js"&gt;&lt;/script&gt;
+&lt;/bo...(truncated, removed 6 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-08-16 16:18:29) [ASKER] This is awesome so far but I am running into a few other problems stemming from stuff I should have mentioned. I am using react-chartjs and typescript. I am trying to make my plugins section like this but am getting errors.       
+
+<Bubble  ...[TRUNCATED, removed 344 chars]
+- (2021-08-16 17:09:23) [OTHER] Guess you have to type everything in the plugin or use the ignore type comment above it
+- (2021-08-16 17:18:39) [ASKER] Yeah, this is the right path and technically the correct answer to my question. I will just have to play around with it to get it to work in react-chartJS. I guess what I am struggling with is how to pass the "ctx" references in to the comp ...[TRUNCATED, removed 57 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

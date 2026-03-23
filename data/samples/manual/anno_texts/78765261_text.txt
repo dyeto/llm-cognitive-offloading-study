@@ -1,0 +1,60 @@
+Thread metadata:
+- QuestionId: 78765261
+- Tags: <c#><azure><azure-openai><gpt-4><conversation-scope>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Azure.AI.OpenAI - GetChatCompletionsStreaming - Send and Receive Multiple Messages In the Same Context
+
+<p>I have a use case that is very simple but is proving quite difficult, I want to create a programmatic application that sends and receives a series of messages in the same context to a GPT model hosted on Azure Open AI, rough sketched this would look something like:</p>
+<pre><code>Uri azureOpenAIResourceUri = new Uri(azureOpenAIResourceUriEndpoint);
+AzureKeyCredential azureOpenAIApiKeyCredential = new AzureKeyCredential(azureOpenAIApiKey);
+OpenAIClient client = new OpenAIClient...(truncated, removed 245 chars)</code></pre>
+<p>Apparently, searching the internet, I've discovered this is a non trivial use case(because I haven't found anyone else doing it), I can do the first part using the following code:</p>
+<pre><code>await client.GetChatCompletionsAsync(chatCompletionsOptions)
+</code></pre>
+<p>But after I receive the first reply I don't know how to reply to that reply. I don't see a way to obtain the conversation &quot;Context&quot; and I don't see a method or property of any of the related objects that would allow me to &quot;reply with current context&quot;.</p>
+<p>There is a <a href="https://stackoverflow.com/questions/77705879/how-to-apply-streaming-in-azure-openai-dotnet-web-application">number of posts</a> floating around that use &quot;GetChatCompletionsStreaming&quot; but I have yet to see a example of replying to the completion of the first message a additional message in the same context.</p>
+<p>If you want a good use case to get GPT-4 to hallucinate, ask it this exact question, it will provide you profoundly misleading and totally incorrect code. To be clear allot of this may be down to the &quot;Azure.AI.OpenAI&quot; version I am using, I'm currently using &quot;1.0.0-beta.14&quot; if that is not the optimal version please include that in your answer.</p>
+<p>I have observed syntactically incompatible answers to various related questions, I would infer from that, that the API's are changing quite rapidly between releases and this is one of the reasons why GPT find's it so difficult to generate a reasonable and compatible answer.</p>
+<p>How do I, in the version of the library referenced above, in C#, interact with a chatbot sending and receiving multiple messages in the same context.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-07-18 17:43:57) [OTHER] I’ve not used this SDK per se but what you would want to do is make use of “Chat History” concept. You would add previous questions and answers to chat history and pass this chat history in the context.
+- (2024-07-18 17:52:27) [ASKER] @GauravMantri so yes, I've thought of that as a workaround, but that uses considerably more tokens, especially when your initial prompt is very large and your conversation has many reply's, you're basically paying for the entire conversatio ...[TRUNCATED, removed 115 chars]
+- (2024-07-18 19:51:44) [OTHER] Basically yeah. Azure OpenAI (and everything like that) is essentially stateless and does not know what happened in the previous conversation unless you include that in the current conversation. Agreed, that it can get expensive (and you ma ...[TRUNCATED, removed 324 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-07-18 17:59:12) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

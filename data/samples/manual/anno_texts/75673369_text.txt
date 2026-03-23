@@ -1,0 +1,55 @@
+Thread metadata:
+- QuestionId: 75673369
+- Tags: <python><pip><manim>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+ImportError: DLL load failed while importing mapbox_earcut: The specified module could not be found
+
+<p>I recently installed manim, and tried to run some sample codes. A few days ago, there was no problem at all, but today I faced an error. It may occured because I upgraded my Python version today (3.9 -&gt; 3.11.2).</p>
+<pre><code>  File &quot;&lt;frozen runpy&gt;&quot;, line 198, in _run_module_as_main
+  File &quot;&lt;frozen runpy&gt;&quot;, line 88, in _run_code
+  File &quot;C:\Users\_\AppData\Local\Programs\Python\Python311...(truncated, removed 242 chars)</code></pre>
+<p>I had tried reinstalling the package 'mapbox_earcut' using pip, but it didn't work.</p>
+<p>One thing I found interesting was that there was no folder called 'mapbox_earcut' in the pip packages folder.</p>
+<p><a href="https://i.sstatic.net/p0lSc.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/p0lSc.png" alt="pip folders" /></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I had the same issue. I fixed it by installing Microsoft Visual C++.</p>
+<p><a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170" rel="nofollow noreferrer">https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-03-17 14:02:23) [ASKER] Thanks a lot! I was surprised to find someone with a similar issue.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

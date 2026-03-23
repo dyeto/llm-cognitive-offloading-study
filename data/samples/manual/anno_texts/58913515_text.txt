@@ -1,0 +1,110 @@
+Thread metadata:
+- QuestionId: 58913515
+- Tags: <python><argparse><python-click>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+click not detecting commands in a group
+
+<p>I have the following config:</p>
+
+<p><strong>mymodule/__init__.py:</strong></p>
+
+<pre><code>@click.group()
+@click.option('--env', required=True, type=str, help='Environment: t1, t2, t22,..., s, p', default=lambda: getenv("APP_ENV"))
+@click.option('--load-type', help='Load type', type=str)
+@c...(truncated, removed 245 chars)</code></pre>
+
+<p><strong>foo.py</strong></p>
+
+<pre><code>from . import cli
+
+@cli.command()
+@click.pass_context
+def foo(ctx):
+    with App(ctx['env'], ctx['load_type'], ctx['start_date'], ctx['end_date']) as app:
+        app.start()
+</code></pre>
+
+<p>And setup.py</p>
+
+<pre><code>    'console_scripts': [
+        'app=mymodule:cli'
+    ]
+</code></pre>
+
+<p>When I run <strong>app --help</strong>, I get this:</p>
+
+<pre><code>(myvenv) bash$ app --help
+Usage: app [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --env TEXT         Environment: t1, t2, t22,..., s, p  [required]
+  --load-type TEXT   Load type
+  --start-date TEXT  Start...(truncated, removed 85 chars)</code></pre>
+
+<p>However, I don't get a section for available commands one of which is <strong>foo</strong></p>
+
+<p>That is, I need to see this:</p>
+
+<pre><code>(myvenv) bash$ app --help
+Usage: app [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --env TEXT         Environment: t1, t2, t22,..., s, p  [required]
+  --load-type TEXT   Load type
+  --start-date TEXT  Start...(truncated, removed 102 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-11-19 13:08:10) [ASKER] @StephenRauch `mymodule` is where the __init__.py script with the click config lies. I've figured it out - everything has to be in the same file (see my answer). One can probably split it into multiple files but then has to call the `add_co ...[TRUNCATED, removed 126 chars]
+
+[ACCEPTED ANSWER]
+<p>So I had to have everything in the same python file like so:</p>
+
+<pre><code>@click.group()
+@click.option('--env', required=True, type=str, help='Environment: t1, t2, t22,..., s, p', default=lambda: getenv("APP_ENV"))
+@click.option('--load-type', help='Load type', type=str)
+@c...(truncated, removed 245 chars)</code></pre>
+
+<p>Then in <code>setup.py</code>, I point my <code>app</code> command to the <code>main</code> function above. Then I would get the <code>main</code> command show me the following menu:</p>
+
+<pre><code>(myvenv) bash$ app
+Usage: app [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --env TEXT         Environment: t1, t2, t22,..., s, p  [required]
+  --load-type TEXT   Load type
+  --start-date TEXT  Start date...(truncated, removed 110 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-11-18 12:25:09) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

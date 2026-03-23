@@ -1,0 +1,113 @@
+Thread metadata:
+- QuestionId: 59816497
+- Tags: <java><conditional-operator>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Type mismatch with byte variable using ternary operator
+
+<pre><code>int a = 10, b = 20;
+byte x = (a&gt;b) ? 10 : 20;
+</code></pre>
+
+<p>The preceding code produces a Compile-Time error saying: Type mismatch cannot convert from int to byte.</p>
+
+<p>It's weird that when i replace the expression (a>b) with (true) the code successfully compiles!
+Also when I replace the expression with literals (10>20) the code also works!!</p>
+
+<p>Not only that but also when I explicitly type cast 10, 20 or even the whole ternary operator the code works too!</p>
+
+<pre><code>byte x = (a&gt;b) ? (byte)10 : 20;
+byte x = (a&gt;b) ? 10 : (byte)20;
+byte x = (byte)((a&gt;b) ? 10 : 20);
+</code></pre>
+
+<p>What is exactly wrong with the expression (a>b)?</p>
+
+<p>Note that equavalent code using if-else works fine.</p>
+
+<pre><code>int a = 10, b = 20;
+byte x;
+if(a&gt;b) {
+    x = 10;
+} else {
+    x = 20;
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2020-01-20 03:21:04)
+<p>Because when the expression is directly specified with numbers like <code>(10&gt;20)</code>, then expression is evaluated at compile time itself and result value is assigned to byte variable. If you use any IDE you can see the warning of <code>Dead code</code> in this expression</p>
+
+<pre><code>byte x = (20&gt;10) ? 10 : 20 (Dead code); // because compiler know 20 greater than 10 and assigns 10 to x
+</code></pre>
+
+<p>But while using variables <code>a,b</code> compiler doesn't know those values at compile time and the expression is evaluated at runtime. Since in java by default numeric values are represented as <code>int</code> it is asking explicit type casting </p>
+
+<pre><code>byte x = (a&gt;b) ? 10 : 20;  //Type mismatch: cannot convert from int to byte
+</code></pre>
+
+<p>And i would suggest to read this for <a href="https://stackoverflow.com/questions/8002603/why-does-the-ternary-operator-unexpectedly-cast-integers">type casting with ternary operator</a></p>
+
+[Other Answer 1 Comments]
+  - (2020-01-20 15:43:45) [ASKER] (a>b) is just a condition that is independently evaluated to either true or false. I can assign both 10 and 20 to a byte variable directly with no issue. ex: byte x = 10; Neither a nor b will be stored into x. Why does the compiler complain ...[TRUNCATED, removed 1 chars]
+
+[Other Answer 2] (score=0, created_at=2020-01-20 03:26:09)
+<p>For the same reason you can do this:</p>
+
+<pre><code>        int a = 10;
+        byte x = 10;
+        System.out.println("a: " + x);
+</code></pre>
+
+<p>but you can't do this:</p>
+
+<pre><code>        int a = 10;
+        byte x = a; &lt;-- java: incompatible types: possible lossy conversion from int to byte
+        System.out.println("a: " + x);
+</code></pre>
+
+<p>Direct assignment of an <code>int</code> to a <code>byte</code> using the literal is a narrowing conversion. It doesn't violate the type system because Java will happily lop the significant bits off a literal <code>10</code> and present you with a <code>byte</code>. </p>
+
+<p>But if you tell it <code>a</code>  is an int, it can't be a <code>byte</code> (because a <code>byte</code> isn't and <code>int</code>). </p>
+
+[Other Answer 2 Comments]
+  - (2020-01-20 03:38:56) [ASKER] I understand that but both a & b variables are not part of the returned result that will be stored into the variable x. Shouldn't the expression (a>b) just produces a true or false only?
+  - (2020-01-20 03:54:29) [OTHER] as @Deadpool says, the compiler is replacing the if with a direct assignment is the same as my first example. Leaving it to be dynamically resolved sends you down into the depths of the Java Language Spec.
+
+[EDIT EVENTS] (limited)
+- (2020-01-20 03:21:11) [ASKER] target=question
+- (2020-01-20 03:36:32) [OTHER] target=answer
+- (2020-01-20 04:14:15) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

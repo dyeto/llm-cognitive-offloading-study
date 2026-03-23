@@ -1,0 +1,118 @@
+Thread metadata:
+- QuestionId: 55998550
+- Tags: <c++><c++17><bitset>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Trying to flip the order of bits in std::bitset
+
+<p>I'm working on a structure that uses std::bitset and it looks like this:</p>
+
+<p><strong>Register.h</strong></p>
+
+<pre><code>#pragma once
+
+#include &lt;bitset&gt;
+#include &lt;vector&gt; // used for typedefs of int types
+
+namespace vpc { // virtual pc
+
+    typedef std::int8_t  i8;
+    typedef std::int16_t i16;
+    typedef s...(truncated, removed 240 chars)</code></pre>
+
+<p>Then I use this small program to write some values to the register class and to print them to the screen:</p>
+
+<p><strong>main.cpp</strong></p>
+
+<pre><code>#include &lt;iostream&gt;
+#include "Register.h"
+
+int main() {
+    using namespace vpc;
+
+    Register r1;
+    r1.register_ = 169;
+
+    std::cout &lt;&lt; "Stored Value\n";
+std::cout &lt;&lt; r1.registe...(truncated, removed 245 chars)</code></pre>
+
+<p>There is nothing wrong with the code above, however the flip is not exactly want I want. It is good to know that it is there and what it does but if we closely look at the output:</p>
+
+<p><strong>Output</strong></p>
+
+<pre><code>Stored Value
+10101001
+
+Bit Values
+1 0 0 1 0 1 0 1
+
+Flipped Bit Values
+0 1 1 0 1 0 1 0
+</code></pre>
+
+<p>The flip function is not want I want here. I'd like to reverse the stored bit order and save it back into itself or to create a copy of it. I'd like to be able to have a byte with bits: <code>0111 0011</code> that is stored and be able to generate either a copy or saved back to itself a byte with value <code>1100 1110</code> and not <code>1000 1100</code>.</p>
+
+<p>I don't see any functions that belong to <code>std::bitset</code> that does this, are there any other options from the std library? Or would I have to write my own? If so I'm not quite sure how to implement it with simplicity and efficiency in mind.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-05-06 04:41:50) [OTHER] What you're looking for is `rotation`. That is not supported by `std::bitset`. You have to write your own. It has been solved on SO before [Overload the shift operators of std::bitset](https://stackoverflow.com/questions/47452703/overload-t ...[TRUNCATED, removed 32 chars]
+
+[ACCEPTED ANSWER]
+<p>I don't know of a single algorithm that does this but you can use a combination of <code>bitset::to_string</code> and <code>std::reverse</code> to do this.</p>
+
+<p>A minimal example.</p>
+
+<pre><code>#include "Register.h"
+#include &lt;algorithm&gt;
+#include &lt;bitset&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+  vpc::Byte register_ = 169;
+  std::cout &lt;&lt; register_ &lt...(truncated, removed 179 chars)</code></pre>
+
+<p>See <a href="https://wandbox.org/permlink/4Plp2LJICUvNEn6a" rel="nofollow noreferrer"><strong><code>Demo Here.</code></strong></a></p>
+
+<p>Output:</p>
+
+<pre><code>10101001
+10010101
+</code></pre>
+
+<p>This method can be used with any of the other <code>bitset</code> types you have defined.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-05-06 05:24:42) [ASKER] Wow so simple too; I knew you was able to convert a bitset to either an int or string and never thought about using string's reverse() function then storing that back into a bitset.
+- (2019-05-06 05:35:23) [ASKER] I made a stand alone function template that takes a Register<N> does the bit manipulation and then stores it back into itself. I can do a similar function that will take the value but returns back a copy. This can be very useful as I'm plan ...[TRUNCATED, removed 70 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-05-06 05:29:16) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

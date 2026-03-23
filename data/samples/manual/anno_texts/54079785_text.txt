@@ -1,0 +1,112 @@
+Thread metadata:
+- QuestionId: 54079785
+- Tags: <javascript><async-await>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Async/Await function not waiting for promise to end
+
+<pre><code>let myObject = ( () =&gt; {
+
+  let run = async() =&gt; {
+    foo = new genericFunction();
+    status = await foo.myFunction();
+  }
+
+})();
+</code></pre>
+
+<h3>Another FIle.js</h3>
+
+<pre><code>let genericFunction = function() {
+
+
+  this.getData = async () =&gt; {
+    $.getJSON("path/to/file.json", function (data) {
+      console.log("Apple", data.name);
+      return data.name;
+    }).fail(f...(truncated, removed 243 chars)</code></pre>
+
+<p>The problem is: 
+<code>status</code> is always <code>= undefined</code> because somehow it returns before <code>getJSON</code> executes and I don't know why.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-01-07 18:26:06) [OTHER] You need to add `async` on your function declaration as well.
+- (2019-01-07 18:27:07) [OTHER] `this.getData` is missing await, async is not enough
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2019-01-07 18:39:04)
+<p><strong>Another FIle.js</strong> should be like:  </p>
+
+<pre><code>let genericFunction = function() {
+
+
+  this.getData = async () =&gt; {
+    var result = await $.getJSON("path/to/file.json", function (data) {
+      console.log("Apple", data.name);
+      return data....(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=1, created_at=2019-01-07 18:52:29)
+<p>Here's a simplified example using your code but with a couple of changes:</p>
+
+<p>1) Uses a <code>class</code></p>
+
+<p>2) You're not returning anything from <code>myFunction</code> so there's no reason to assign something to <code>status</code> - just call the function.</p>
+
+<p>3) <code>getData</code> doesn't need an async keyword, and you need to return the promise (in this example I mocked up a AJAX call that returns data after a second) from the function for it to work.</p>
+
+<p>4) You do need to <code>await</code> for the promise to return in <code>myFunction</code>. You have <code>async</code> there, you just need to add the <code>await</code> keyword too.</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>class GenericFunction {
+
+  getData() {
+    return new Promise(resolve =&gt; {
+      setTimeout(() =&gt; resolve('Hello World'), 2000);
+    });
+  }
+
+  async myFunction() {
+    let data = await...(truncated, removed 149 chars)</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-01-07 18:29:33) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 1, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 1, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

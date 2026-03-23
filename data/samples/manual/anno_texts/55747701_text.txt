@@ -1,0 +1,111 @@
+Thread metadata:
+- QuestionId: 55747701
+- Tags: <java><error-handling><coding-style>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How can I simplify this parsing method?
+
+<p>I am writing code to unmarshal XML from a file. I don't know up front which schema the XML is based on so I try to unmarshal it with several schemas in the form of different Jaxb2Marshaller instances.</p>
+
+<p>The method needs to:</p>
+
+<ol>
+<li>attempt to unmarshal the XML with each marshaller</li>
+<li>If this succeeds, return the resulting object</li>
+<li>If it fails, try the next marshaller</li>
+<li>If all marshallers fail, throw an exception with the last error message</li>
+</ol>
+
+<p>Here is the current code:</p>
+
+<pre><code>private Object getObject(final byte[] data) throws MyException {
+    String lastErrorMessage = "";
+    for (final Jaxb2Marshaller marshaller : this.marshallers) {
+        try {
+            return mars...(truncated, removed 244 chars)</code></pre>
+
+<p>I feel this method does too many things at different levels of abstraction:</p>
+
+<ul>
+<li>iterate over marshallers</li>
+<li>apply a marshaller</li>
+<li>return result</li>
+<li>catch exceptions</li>
+<li>throw exception</li>
+</ul>
+
+<p>But I don't see a way to simplify it. The try-catch block is needed for every marshaller (because I should catch and ignore these XmlMappingExceptions except the last one). That block either returns a result object, or the lastErrorMessage, which is needed below the iteration to throw the MyException.</p>
+
+<p>The only solution I can think of is to create some contrived Result class which contains either the result object or the error message but that feels cludgy. Any other insights?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-04-18 14:36:57) [OTHER] And why do you have a need to simplify it? As far as I see, every line in the method is needed and it looks concise enough.
+- (2019-04-19 10:06:03) [ASKER] Usually I try to let methods do only one thing, or in any case things at a single level of abstraction. Iterating over things, manipulating things and handling errors from things are all at different levels of abstraction as I see it.
+- (2019-04-19 10:28:04) [OTHER] So you would spread this few lines over half a dozen methods? That I would find hard to read and understand.
+- (2019-04-19 11:41:21) [ASKER] See my answer, which is in the direction of what I would prefer. Do you find that harder to read than the original method?
+
+[ACCEPTED ANSWER]
+<p>How about this?</p>
+<pre><code>public class MultiUnmarshaller {
+
+    private final List&lt;Jaxb2Marshaller&gt; marshallers;
+    private Object value;
+    private String error;
+
+    public MultiUnmarshaller(List&lt;Jaxb2Marshaller&g...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-04-19 11:40:46)
+<p>I would like methods with a granularity like these:</p>
+
+<pre><code>private Object getObject(byte[] data) throws MyException {
+    Result result;
+    for (Jaxb2Marshaller marshaller : this.marshallers) {
+        result = getObject(marshaller, data);
+    }
+    return h...(truncated, removed 245 chars)</code></pre>
+
+<p>But the additional Result class is verbose and cludgy:</p>
+
+<pre><code>private class Result {
+    String errorMessage;
+    Object value;
+
+    static Result error(String errorMessage) {
+        Result result = new Result();
+        result.errorMessage = errorMessage;...(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2019-04-20 08:27:50) [OTHER] I see immediately that you missed to return the first successfull result in `getObject(byte[])` and the `throws MyException` at `handleError`. I assume it was a first draft.
+But otherwise it's much more work to look from one method to the n ...[TRUNCATED, removed 57 chars]
+
+[EDIT EVENTS] (limited)
+- (2019-04-19 11:46:22) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

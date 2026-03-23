@@ -1,0 +1,71 @@
+Thread metadata:
+- QuestionId: 54836438
+- Tags: <java><spring><hibernate><spring-boot><jpa>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+When should I use entityManager.flush() if i am already using @Transactional
+
+<p>I am using <strong><em>JPA in Spring Boot Application</em></strong>.  </p>
+
+<p>I am only getting starting to use It and I have some questions.</p>
+
+<p>My <strong><em>DAO</em></strong> code is the following:</p>
+
+<pre><code>@Transactional
+public class DatabaseUnitDao implements IDatabaseUnitDao {
+
+@PersistenceContext
+    private EntityManager entityManager;
+
+@Override
+    public void create(Unit unit) {
+        final Str...(truncated, removed 245 chars)</code></pre>
+
+<p><strong><em>1.Should I use <code>flush()</code> in this case?</em></strong> </p>
+
+<p><strong><em>2.Is It enough to just annotate DAO class with @Transactional?</em></strong>   </p>
+
+<p>Some resources tell that it's needed to use <strong><em>@EnableTransactionManagement</em></strong>  to use @Transactional.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<ol>
+<li><p>No. JPA provider has to do it for you at the end of the transactional method's invocation.</p></li>
+<li><p>Yes. Spring Boot enables transaction management by default (with proxyTargetClass = true)</p></li>
+</ol>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

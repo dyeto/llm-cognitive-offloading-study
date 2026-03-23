@@ -1,0 +1,66 @@
+Thread metadata:
+- QuestionId: 78554036
+- Tags: <sql><amazon-web-services><amazon-redshift>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Date value is coming invalid format when using Partition by Clause in Redshift
+
+<p>I am facing one new problem in redshift. When I am trying with Partition by clause in row_number function, my desired date conversion is coming invalid format.</p>
+<p>Ex:</p>
+<pre><code>SELECT   
+  date_column,
+  To_char(To_date(date_column, 'Mon DD, YYYY FMHH12:MI:SS AM'), 'YYYYMMDD') AS date_yyyymmdd,
+  Row_number() OVER( partition BY id ORDER BY To_timestamp (last_updated_on, 'Mon...(truncated, removed 71 chars)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Jul 28,2017 02:47:26 PM      00170728       1
+Aug 09,2017 03:50:00 PM      00170809       1
+Sep 07,2017 01:55:00 PM      00170907       1
+Sep 13,2017 12:45:00 PM      00170913       1
+Sep 20,2017 04:2...(truncated, removed 30 chars)</code></pre>
+<p>The 1st column is main date column which directly coming from main_table. 2nd column is converted date column. So, when I am removing partition by condition, the converted date column is coming as expected. But adding partition by column, the desired date format is coming invalid. Can anyone help me on this to resolve.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-05-30 11:53:26) [OTHER] Perhaps, your query take random rows from main_table - limit 10 without order by. ``partition by id`` changes this row set to another. So, ``date format is coming invalid`` -> ``compare differen row sets``. Show output with partition and wi ...[TRUNCATED, removed 46 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=2, created_at=2024-05-30 15:10:32)
+<p>I suspect it may be due to your format string being incorrect.  Your date string does not have a space after the comma between the day and the year - &quot;Jul 28,2017 02:47:26 PM&quot;.  You format string does - &quot;Mon DD, YYYY FMHH12:MI:SS AM&quot;.</p>
+<p>I suspect that your data is inconsistent in the addition of this space and that when you add the window function it is changing the top 10 rows.  This window has order by and partition clauses which changes where rows will be in memory when it runs. It is just changing which rows you are seeing.</p>
+<p>Removing the space from the format (if it is never there) or adding an additional FM should do the trick if I'm correct - 'Mon DD,FMYYYY FMHH12:MI:SS AM'</p>
+
+[Other Answer 1 Comments]
+  - (2024-05-30 15:33:00) [ASKER] Good Catch :) The space was causing the issue. 
+Thank you very much!
+
+[EDIT EVENTS] (limited)
+- (2024-05-30 10:58:23) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

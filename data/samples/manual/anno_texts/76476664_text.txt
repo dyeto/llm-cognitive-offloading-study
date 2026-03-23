@@ -1,0 +1,66 @@
+Thread metadata:
+- QuestionId: 76476664
+- Tags: <c#><.net-core><entity-framework-core><encryption-symmetric><asp.net-authentication>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+IssuerSigningKeyResolver Error Cannot Implicitly Convert Type
+
+<p>I'm doing a course on Udemy <br></p>
+<p><a href="https://www.udemy.com/course/build-an-app-with-aspnet-core-and-angular-from-scratch/" rel="nofollow noreferrer">Build an app with ASPNET Core and Angular from scratch</a></p>
+<p>At the end of Section 4 I'm getting this error message:</p>
+<p><code>Cannot implicitly convert type 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey' to 'Microsoft.IdentityModel.Tokens.IssuerSigningKeyResolver' [API]</code></p>
+<p>My code is identical to the 'Instructors' :</p>
+<pre><code>using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+
+namespace API.Extensions
+{
+    public static class IdentityServiceExtensions
+    {...(truncated, removed 245 chars)</code></pre>
+<p>When I hover over the error it says: <br>
+<code>Cannot implicitly convert type 'Microsoft.IdentityModel.Tokens.SymmetricSecurityKey' to 'Microsoft.IdentityModel.Tokens.IssuerSigningKeyResolver' [API]csharp(CS0029)</code></p>
+<p>Tbh, I have no idea what I'm doing wrong here, there are no quick fixes available, and I don't think I'm trying to convert anything? I've literally just been following along with the instructor's code and Google isn't returning much. Thanks in advance.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-06-14 19:15:44) [OTHER] Try checking this out answer out https://stackoverflow.com/a/72985801/22039676
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2023-06-14 20:08:16)
+<p>IssuerSigningKeyResolver is a delegade that retrieves the SecurityKey for signature validation and not a security key itself. When you're using multiple SecurityKeys it can be helpful if the SecurityToken does not contain a key identifier. But since you're probably only using one, its sufficient to only set the IssuerSigningKey and remove the resolver.</p>
+
+[Other Answer 1 Comments]
+  - (2023-06-17 21:19:03) [OTHER] Your answer could be improved with additional supporting information. Please [edit] to add further details, such as citations or documentation, so that others can confirm that your answer is correct. You can find more information on how to  ...[TRUNCATED, removed 61 chars]
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

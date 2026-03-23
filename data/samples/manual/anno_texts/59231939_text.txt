@@ -1,0 +1,97 @@
+Thread metadata:
+- QuestionId: 59231939
+- Tags: <javascript><css><reactjs><dom><svg>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to import custom font for the svg's text element in Firefox?
+
+<p>I am on a webserver using NextJs, codesandbox.io and stackblitz.com prevent me from download font on their cloud interface AFAIK. I have created a Github repo so you can test the code yourself on local. Here the link: <a href="https://github.com/Hocoh/svg_font_firefox/blob/master/README.md" rel="nofollow noreferrer">https://github.com/Hocoh/svg_font_firefox/blob/master/README.md</a></p>
+
+<p>I would import a custom font to use in Firefox for a SVG's text element that I am using as a clip-path to animate panel over it for a <em>discover text effect</em>. For the sake of simplicity I have integrated only one panel in my example tough there is five panels in the real example. The current rendering fails to implement the custom font in my page. 
+To import my customFont, I have tried to:</p>
+
+<ul>
+<li>use a style block nested in the SVG's element,</li>
+<li>use the font-family attribute in the text and text span,</li>
+<li>use inline-style,</li>
+<li>play with CSS' selector, even using the wildcare with CSS with the !important attribute</li>
+</ul>
+
+<p>none of them work, in Firefox my font displayed is the raw font. I fail to find an consistent documentation about the importation of custom font for the SVG element too. <em>If I have understood well, Firefox follow a strict implementation of the SVG specs and that can explain why my code works well in Google Chrome and Opera for example -above strict compliance, just plain and usual CSS with selector- and would fail in Firefox.</em> </p>
+
+<p>How can I display my custom font on the SVG text's element?</p>
+
+<p>Here my ReactJS' snippet:</p>
+
+<p>import React from "react"; </p>
+
+<p>export default () => (</p>
+
+<pre><code> &lt;svg 
+
+    xmlns="http://www.w3.org/2000/svg"
+    xmlnsXlink="http://www.w3.org/1999/xlink" 
+    width="100%" height="100%"
+    // viewBox="50% 50% 20% 20%"
+&gt;
+
+    {/* define style in SVG scope...(truncated, removed 246 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-12-08 06:19:23) [OTHER] You are displaying this via a web server and not just as a file on a filesystem aren't you? That's not a react snippet, it's just an SVG file.
+- (2019-12-08 14:12:12) [ASKER] @RobertLongson thanks for your answer, yes I am on a webserver using NextJs, codesandbox.io and stackblitz.com prevent me from download font on their cloud interface AFAIK. I have created a Github repo so you can test the code yourself on l ...[TRUNCATED, removed 84 chars]
+- (2019-12-10 21:03:50) [OTHER] Is this inline SVG? Did you try to add style tag inside html?
+- (2019-12-10 22:51:02) [ASKER] @jcubic thanks for your comment, yes I think it is inline SVG and yes I have tried to add style tag in the SVG's text elements, you check that in the repo I have provided, all the code is here,
+- (2019-12-11 10:46:10) [OTHER] I mean add to html not in SVG, use in head of the html file but use selector `svg text`
+- (2019-12-11 10:47:22) [OTHER] I see it's react use `<><style>svg text { font-family: xxx }</style><svg>...</svg><>` you can also add some random id or class so the style will be used only for your svg (so it don't leak). It can be just name of your component and index f ...[TRUNCATED, removed 44 chars]
+
+[ACCEPTED ANSWER]
+<p>Based on <a href="https://github.com/Hocoh/svg_font_firefox" rel="nofollow noreferrer">your Github repo</a>, I believe the issue is due to Next.js not serving your "font" directory. Static assets need to be served from a directory named "static", "public", or "src/public" directory (the last two <a href="https://nextjs.org/blog/next-9-1#public-directory-support" rel="nofollow noreferrer">require Next.js 9.1 or later</a>).</p>
+
+<p>I've <a href="https://github.com/Hocoh/svg_font_firefox/pull/1" rel="nofollow noreferrer">submitted a PR</a> which seems to solve the issue you've described, at least in my testing. If it does not solve your problem, feel free to reach out and I'd be happy to help further.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-12-16 15:09:02) [ASKER] seems it works on my computer too, I will play a bit with that, thanks :).
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-12-17 03:36:23)
+<p>Also I would add to the answer of Peter T Bosse II that in my case the <em>True Type Font</em>'s version of the font just didn't work with Firefox but worked with the other browsers, so I had to manage the font's <em>extension</em> choice so it works also in Firefox. </p>
+
+<p>Currently I don't know why the <em>True Type Font</em>'s version of the font didn't works in Firefox. Maybe if I recompiled it the <em>True Type Font</em>'s version of the font would now works with Firefox too.</p>
+
+<p>Meanwhile, I have simply placed the <em>WOFF</em> and <em>WOFF2</em>'s version of the font at the top of my @font-face import -the import seems to stop at the first file met probably for performance optimization, so it didn't test the browser' compatibility with other fonts. </p>
+
+<p>Now that I have placed the <em>WOFF</em> and <em>WOFF2</em>'s version of the font at the top of my @font-face import it works well on Firefox too.</p>
+
+<p>The browser use the <em>WOFF</em>'s file -meaning, the WOFF1 standard's version of WOFF extension-, that is placed at top of the @font-face import and hence is the first loaded font according to my devconsole network's feebacks.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-12-08 02:55:31) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

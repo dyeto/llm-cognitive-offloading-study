@@ -1,0 +1,110 @@
+Thread metadata:
+- QuestionId: 79300987
+- Tags: <reactjs><typescript><react-props>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 2
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+React 19 "ref as prop" and TypeScript
+
+<p>React 19 introduces a new alternative to the existing <a href="https://react.dev/reference/react/forwardRef" rel="noreferrer"><code>forwardRef</code></a> that is called <strong><code>ref</code> as prop</strong>:</p>
+<p><a href="https://react.dev/blog/2024/12/05/react-19#ref-as-a-prop" rel="noreferrer">https://react.dev/blog/2024/12/05/react-19#ref-as-a-prop</a></p>
+<p>But unfortunately the example provided in the blog post is written in JavaScript, not TypeScript:</p>
+<pre class="lang-js prettyprint-override"><code>function MyInput({ placeholder, ref }) {
+  return &lt;input placeholder={placeholder} ref={ref} /&gt;
+}
+
+//...
+&lt;MyInput ref={ref} /&gt;
+</code></pre>
+<p>So in TypeScript, what is the correct type the <code>ref</code> prop?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>It seems <del><code>React.RefObject</code></del> is NOT correct. But <strong><code>React.Ref</code></strong> is the correct choice:</p>
+<pre><code>import type {Ref} from 'react'
+
+function MyInput({placeholder, ref}: {placeholder?: string; ref?: Ref&lt;HTMLInputElement&gt;}) {
+  return &lt;input placeholder={placeholder} ref={ref} /&gt;
+}
+</code></pre>
+<pre><code>function MyComponent() {
+  const ref = useRef&lt;HTMLInputElement&gt;(null)
+  return &lt;MyInput ref={ref} /&gt; // OK
+}
+</code></pre>
+<p><strong>Don't forget mark it as optional (<code>ref?: Ref&lt;...&gt;</code>).</strong></p>
+<hr />
+<p>In more complex situations —such as my real case where I used <code>@lexical/react@0.21.0</code>, which appears to not completely compatible with React 19— I wrote the <code>ref</code> like this:</p>
+<pre><code>function RichTextEditor({ref}: {ref?: Ref&lt;LexicalEditor&gt;}) {
+  // ...
+  return (
+    // ...
+      &lt;EditorRefPlugin
+        editorRef={(editorRef) =&gt; {
+          if (!ref) return...(truncated, removed 125 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-02-28 19:22:15) [OTHER] I don't have issues with RefObject, why is it not correct ?
+- (2025-03-01 08:59:51) [OTHER] Same as @KVM, `RefObject` seems to be the correct type. `Ref` gives "could be `null`" error in Ref callback
+- (2025-08-27 20:46:06) [OTHER] Ref doesn't have `.current` so you can't use the reference in the component (you can only pass it as a callback down to a primitive). Most of the time you don't need it because you only use the ref value in the parent component, where you'v ...[TRUNCATED, removed 179 chars]
+- (2025-09-25 21:40:29) [OTHER] You can use RefObject *IF* you don't want your custom component to work like the built-in components (<input>, <div>, etc.)  For those components, you can pass either a RefObject _or_ a RefCallback.  You can accept just a RefObject in your  ...[TRUNCATED, removed 242 chars]
+- (2025-10-10 10:30:38) [OTHER] I think the fact that the [official codemod](https://github.com/reactjs/react-codemod?tab=readme-ov-file#remove-forward-ref) to remove `forwardRef` updates your code to use `React.RefObject` strongly suggests that `React.RefObject` is the c ...[TRUNCATED, removed 21 chars]
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=5, created_at=2024-12-22 12:45:20)
+<p>Use <code>React.RefObject</code>:</p>
+<pre><code>function MyInput({placeholder, ref}: {
+  placeholder: string;
+  ref: React.RefObject&lt;HTMLInputElement&gt;;
+}) {
+  return &lt;input placeholder={placeholder} ref={ref} /&gt;
+}
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2025-03-01 09:41:41) [OTHER] This is the correct answer, not the accepted answer.
+  - (2025-03-30 22:32:52) [OTHER] Yep, this is the one that works.
+  - (2025-09-25 21:45:02) [OTHER] @JamesPearce This works only IF you don't want your MyInput component to work like <input>  <input> can accept a RefCallback or a RefObject.  If someone assumes your component is compatible and passes a RefCallback, setting ref.current in y ...[TRUNCATED, removed 162 chars]
+
+[Other Answer 2] (score=5, created_at=2025-04-09 03:24:34)
+<p>I'd suggest using ComponentPropsWithRef or ComponentPropsWithoutRef as is or extends with other props if you need</p>
+<pre><code>import { ComponentPropsWithRef } from 'react'
+...
+ComponentPropsWithRef&lt;ElementType&gt;
+</code></pre>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-12-22 12:44:10) [ASKER] target=question
+- (2024-12-22 13:10:21) [ASKER] target=answer
+- (2025-02-24 08:12:06) [OTHER] target=answer
+- (2025-04-09 03:27:35) [OTHER] target=answer
+- (2025-04-18 10:32:49) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

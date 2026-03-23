@@ -1,0 +1,118 @@
+Thread metadata:
+- QuestionId: 56098632
+- Tags: <javascript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+javaScript .bind() does not returns a new function that, when called, will have 'this' equal to the arg I passed
+
+<p>I have below code.</p>
+
+<pre><code>var person1 = {
+    fname: 'Cristiano',
+    lname: 'Ronaldo',
+    getName: function() {
+        return this.fname + ' ' + this.lname;
+    }
+}
+
+var person2 = {
+    fname: 'Luka',
+    lname: 'Modric',...(truncated, removed 245 chars)</code></pre>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>var person1 = {
+        fname: 'Cristiano',
+        lname: 'Ronaldo',
+        getName: function() {
+            return this.fname + ' ' + this.lname;
+        }
+    }
+
+    var person2 = {...(truncated, removed 489 chars)</code></pre>
+</div>
+</div>
+</p>
+
+<p>But if I change the below code snippet, it will work as I expected.</p>
+
+<pre><code>var logname = function() {
+    console.log(this.getName());
+};
+</code></pre>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>var person1 = {
+    fname: 'Cristiano',
+    lname: 'Ronaldo',
+    getName: function() {
+        return this.fname + ' ' + this.lname;
+    }
+}
+
+var person2 = {
+    fname: 'Luka',
+    lname: '...(truncated, removed 282 chars)</code></pre>
+</div>
+</div>
+</p>
+
+<p>What is this behavior ? What happens when I <code>.bind()</code> just in the declaration part of it. Can't I change what <code>this</code> supposed to mean when the function runs if I do like that.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-05-12 11:14:46) [OTHER] In the first example, `logname` is already bound with `person1`. *"the bind() function creates a new function (a bound function) with the same function body as the function it is being called on (the bound function's target function) with t ...[TRUNCATED, removed 86 chars]
+
+[ACCEPTED ANSWER]
+<p><code>.bind()</code> only works if the <code>function</code> you're binding isn't already <em>bound</em>:</p>
+
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>function f() {
+  console.log(this.a)
+}
+
+const f_1 = f.bind({a: 1}) // As expected
+const f_2 = f.bind({a: 2}) // -Ditto-
+const f_2_3 = f_2.bind({a: 3}) // f_2 already bound, can't .bind() to othe...(truncated, removed 203 chars)</code></pre>
+</div>
+</div>
+</p>
+
+<p><em>Update</em>: Added way to check if <code>function</code> is already <em>bound</em>, as per <a href="https://stackoverflow.com/questions/56098632/javascript-bind-does-not-returns-a-new-function-that-when-called-will-have/56098658#comment98832391_56098658">@str's comment</a> below</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-05-12 11:14:59) [ASKER] Do we have a way to find whether a function is already bound or not ?
+- (2019-05-12 11:16:54) [OTHER] @prime - Sadly, no, not without calling it, and that only works if it uses `this` and we can tell from the call what `this` it used.
+- (2019-05-12 11:18:19) [OTHER] According to the [specification](https://www.ecma-international.org/ecma-262/6.0/#sec-function.prototype.bind), "*Function objects created using `Function.prototype.bind` [...] do not have a prototype property.*" So you might use that for a ...[TRUNCATED, removed 7 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-05-12 11:18:56) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

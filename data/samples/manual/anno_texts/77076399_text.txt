@@ -1,0 +1,82 @@
+Thread metadata:
+- QuestionId: 77076399
+- Tags: <python><error-handling><try-catch-finally>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+using finally clause vs without using finally clause
+
+<p>What is the difference between this code that uses a <code>finally</code> statement and the code without a <code>finally</code> statement?</p>
+<pre><code># code 1
+a = 10
+b = 0
+
+try:
+    c = a / b
+    print(c)
+except ZeroDivisionError as error:
+    print(error)
+finally:
+    print('Finishing up.')
+</code></pre>
+<p>and this for code without finally statement, they are looks same. Is there difference such as performance or what?</p>
+<pre><code># code 2
+a = 10
+b = 0
+
+try:
+    c = a / b
+    print(c)
+except ZeroDivisionError as error:
+    print(error)
+print('Finishing up.') # without using finally statement.
+</code></pre>
+<p>Here is flowchart I got from that <a href="https://www.pythontutorial.net/python-basics/python-try-except-finally/" rel="nofollow noreferrer">site</a>
+<a href="https://i.sstatic.net/cLWS1.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/cLWS1.png" alt="try-except-finally" /></a></p>
+<p>In my real case or real application, I'm using OpenCV in frame loop to handle error, but I have no idea shall I use finally or without using finally?</p>
+<pre><code>  while ret:
+    try:
+      # Write the preview frame to the video file
+      video_writer_preview.write(frame)
+
+      log_dict[pid] = f'Frame {view_class_dict[pid]} inferencing... '
+      # Inference...(truncated, removed 242 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-09-10 14:11:16) [OTHER] https://stackoverflow.com/a/11552007/4151233
+- (2023-09-10 17:55:29) [OTHER] finally it will work after finishing of trying the code inside try if there is no errors. but using it , depends on your idea and how you want to implement it
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-09-10 13:59:35) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

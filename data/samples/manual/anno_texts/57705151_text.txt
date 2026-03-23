@@ -1,0 +1,103 @@
+Thread metadata:
+- QuestionId: 57705151
+- Tags: <python><regex><python-3.x>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Better way to extract data with python regex from strings
+
+<p>I am trying to extract the reviews number (digit) from a string with python regex. The code works, however very long as I have added and if, else statement for each eventuality by slightly modifying the regex formula.
+Is there a better way to do it so to use a single formula, rather than changing constantly formula for each eventuality?</p>
+
+<p>Here is my code?</p>
+
+<pre><code>import re
+# This below is the list containing the tuples with the data I want to extract from.
+
+data_tup = [('B079T2F3CY', "SponsoredThese are ads for products you'll find on Amazon.com.Clicking an ad...(truncated, removed 246 chars)</code></pre>
+
+<p>Is there a better way to do it without putting all this if and else?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-08-29 07:32:16) [OTHER] What are you extracting? What is the expected result for each test string?
+- (2019-08-29 07:55:24) [OTHER] Do you want the number after `X.X out of 5 starts`?
+- (2019-08-29 07:55:59) [OTHER] `[stars]` almost certainly doesn't do what you think it does, but we also cannot guess what you hope to do. Can you explain the logic?
+- (2019-08-29 07:58:29) [OTHER] Trivially, `re.findall(r"[stars][\d,]+\$|[s][\W\d,]+[P]|[s][\W\d,]+[i]|[s][\W\d,]+[B]|[s][\W\d,]+[M]", data[1])` picks out the first successful one of these expressions. They could obviously be refactored a great deal (for example, `[B]` an ...[TRUNCATED, removed 35 chars]
+
+[ACCEPTED ANSWER]
+<p>You want to extract the number of customer reviews?</p>
+
+<pre><code>def reviews_extractor(data):
+    # capturing a digit after `stars` e.g. stars5
+    print(re.search(r'stars([0-9.,]*)', data[1]).group(1))
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-08-29 07:59:45) [OTHER] This is right imho, although SkylerX also matches the `,`.
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-08-29 07:58:21)
+<p>Here I am assuming that each review number starts with keyword "stars" and end with "$"</p>
+
+<pre><code>for d in data_tup:
+   m = re.compile('stars(.*?)\$', re.DOTALL).search(d[1])                
+   f =  m.group(1)    
+   output = ''.join(c for c in f if c.isdigit())
+   print(output)    
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2019-08-29 08:27:35)
+<p>If you want the number after the number of stars, this regex should work: <code>"\d(?:.\d)? out of 5 stars(\d+)"</code></p>
+
+<pre class="lang-py prettyprint-override"><code>import re
+
+data_tup = [('B079T2F3CY', "SponsoredThese are ads for products you'll find on Amazon.com.Clicking an ad will take you to the product's page.Learn more about Sponsored Products.Star Wars Po...(truncated, removed 5681 chars)</code></pre>
+
+<p>Regex breakdown:</p>
+
+<ol>
+<li><code>\d(?:.\d)?</code>:
+
+<ul>
+<li><code>\d</code>: any decimal character (0-9).</li>
+<li><code>(?:.\d)?</code>: <code>.\d</code> means a literal <code>.</code> followed by a decimal character (0-9), <code>(?:   )</code> tells the regex to group all the characters but not store the substring (so that we can apply the <code>?</code> without storing the content), and the last <code>?</code> tells that it can be zero times or once.</li>
+</ul></li>
+<li><code>out of 5 stars</code>: the exact text.</li>
+<li><code>(\d+)</code>: <code>\d</code> means any decimal character (0-9), <code>+</code> means 1 or more of them, and the <code>()</code> tell the regex to group all the characters inside and store this substring.</li>
+</ol>
+
+<p><a href="https://regex101.com/r/VQJgRb/2" rel="nofollow noreferrer">Demo</a></p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-08-29 07:53:05) [OTHER] target=answer
+- (2019-08-29 11:23:45) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

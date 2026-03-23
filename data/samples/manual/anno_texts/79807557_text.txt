@@ -1,0 +1,67 @@
+Thread metadata:
+- QuestionId: 79807557
+- Tags: <javascript><authentication><webauthn><fido><passkey>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I create a passkey on windows based browser without needing Windows Hello enabled
+
+<p>I'm trying to call <em>navigator.credentials.create</em> on my windows-based web page and Windows Hello is <strong>not</strong> enabled. The ceremony I'd like to see is the black box asking me if I'd like to use my mobile, Android, or Mac OS phone and when I click <strong>Yes</strong> then a QR code would be displayed and I can scan it on my phone and all's good.</p>
+<p>Unfortunately, The screen says I <strong>must</strong> enable windows hello :-(</p>
+<p>I'm guessing I can Exclude Authenticators to by pass Hello but don't know what parameters are required. Google can do it on the same PC so it has to be doable. I tried UserVerification &quot;discouraged&quot; but that didn't help.</p>
+<p>This is my code so far: -</p>
+<pre><code>var createCredentialOptions = {
+    rp: {
+        name: &quot;WebAuthn Sample App&quot;,
+        icon: &quot;&quot;
+    },
+    user: {
+        id: stringToArrayBuffer(&quot;some.user.guid&quot;),...(truncated, removed 246 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-11-07 05:56:17) [ASKER] Where did the answer go?
+
+[ACCEPTED ANSWER]
+<p><strong>EDIT 1:</strong></p>
+<p>Shows what getting old does to your memory. I asked <a href="https://stackoverflow.com/questions/73088756/fido2-seamless-sign-in-across-devices-passkeys">this</a> 3 years ago.</p>
+<p><strong>END EDIT</strong></p>
+<p>This answer came from user31749408. I marked it correct and several other people up voted it. It answers the problem exactly and with context. I have no idea why it was deleted.</p>
+<p>For those, like me, who face this problem here is the previous answer: -</p>
+<pre><code>You can’t fully bypass Windows Hello on Windows. the browser uses the platform authenticator when authenticatorAttachment: &quot;platform&quot; is set, which always routes through Windows Hello.
+
+If y...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-11-09 05:12:26) [ASKER] And this was my comment to that answer:
+
+Perfect. (although I don't know why I had to rescan the QR card again on Verify. Anyway that's for me to debug.) Thank-you and no, I am not anti-windows-hello, it's just some sites won't enable it  ...[TRUNCATED, removed 40 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-11-10 05:35:54) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

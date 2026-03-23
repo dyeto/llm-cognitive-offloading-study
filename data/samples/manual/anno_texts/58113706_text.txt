@@ -1,0 +1,99 @@
+Thread metadata:
+- QuestionId: 58113706
+- Tags: <c#><unity-game-engine><2d-games>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I fix my 2D enemy character from sliding instead of stopping when it gives a warning when a character is near to it's range
+
+<p><a href="https://i.sstatic.net/KN2la.gif" rel="nofollow noreferrer">In game overview</a></p>
+
+<p>I am still new to C#, and I wanted to know how to fix this problem. The enemy skeleton seems to slide when it reaches the range of the character. I tried finding the solution but failed to do so.</p>
+
+<p>------------------------------ENEMY SCRIPT--------------------------------</p>
+
+<pre><code>private Rigidbody2D myBody;
+
+[Header("Movement")]
+public float moveSpeed;
+private float minX, maxX;
+public float distance;
+public int direction;
+
+private bool patrol, detect;
+
+private Transform player...(truncated, removed 151 chars)</code></pre>
+
+<h2><strong>AWAKE</strong></h2>
+
+<pre><code>        void Awake()
+        {
+            anim = GetComponent&lt;Animator&gt;();
+            playerPos = GameObject.Find("George").transform;
+            myBody = GetComponent&lt;Rigidbody2D&gt;();...(truncated, removed 9 chars)</code></pre>
+
+<h2><strong>VOID START</strong></h2>
+
+<pre><code>        private void Start()
+        {
+            maxX = transform.position.x + (distance);
+            minX = maxX - distance;
+
+            //if (Random.value &gt; 0.5) direction = 1;
+            //...(truncated, removed 31 chars)</code></pre>
+
+<h2><strong>UPDATE</strong></h2>
+
+<pre><code>        void Update()
+        {
+            if (Vector3.Distance(transform.position, playerPos.position) &lt;= 4.0f) patrol = false;
+            else patrol = true;
+        }
+</code></pre>
+
+<h2><strong>FIXED UPDATE</strong></h2>
+
+<pre><code>        private void FixedUpdate()
+        {
+            if (anim.GetBool("Death"))
+            {
+                myBody.velocity = Vector2.zero;
+                GetComponent&lt;Collider2D&gt;().enabl...(truncated, removed 243 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-09-26 10:25:48) [OTHER] Not sure but I would guess that `if (anim.GetCurrentAnimatorStateInfo(0).IsName("detect"))` returns false and the rest of your code is executed.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

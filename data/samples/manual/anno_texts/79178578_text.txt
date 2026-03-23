@@ -1,0 +1,97 @@
+Thread metadata:
+- QuestionId: 79178578
+- Tags: <python><pandas><matplotlib><nan>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+pandas fails to hide NaN entries from stacked line graphs
+
+<p>Say I have the following data:</p>
+<pre class="lang-none prettyprint-override"><code>Date,release,count
+2019-03-01,buster,0
+2019-03-01,jessie,1
+2019-03-01,stretch,74
+2019-08-15,buster,25
+2019-08-15,jessie,1
+2019-08-15,stretch,49
+2019-10-07,buster,35
+2019-10-07,jessie,1
+2019-10-07,stre...(truncated, removed 1062 chars)</code></pre>
+<p>And the following code:</p>
+<pre class="lang-py prettyprint-override"><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('subset.csv')
+
+# Pivot the data to a suitable format for plotting
+df = df.pivot_table(index=&quot;Date&quot;, colu...(truncated, removed 281 chars)</code></pre>
+<p>It generates the following graph:</p>
+<p><a href="https://i.sstatic.net/z1ldPR25.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/z1ldPR25.png" alt="enter image description here" /></a></p>
+<p>In the above graph, the <code>jessie</code> line should have stopped after <code>2020-05-25</code>, in the middle of the graph. But it just keeps going, a little energizer bunny of a line, all the way to the right of the graph, even though it's actually <code>NaN</code>. In the <code>print(df)</code> output, we can see this is the underlying dataframe after the pivot:</p>
+<pre><code>release     bullseye  buster  jessie  stretch
+Date                                         
+2019-03-01       NaN     0.0     1.0     74.0
+2019-08-15       NaN    25.0     1.0     49.0
+2019-10-07...(truncated, removed 241 chars)</code></pre>
+<p>Interestly, if you look closely, you can also see the &quot;bullseye&quot; (blue) line is actually present since the beginning of the graph as well.</p>
+<p>So, what's going on? Is matplotlib or pandas or <em>something</em> in there plotting NaN as &quot;zero&quot; instead of &quot;not in this graph?</p>
+<p>And <code>dropna</code> is not the answer here: it drops entires rows or columns, I would need to drop  <em>cell</em> which makes no sense here.</p>
+<p>Note that my previous iteration of this graph, using bars, doesn't have that issue:</p>
+<p><a href="https://i.sstatic.net/omlLddA4.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/omlLddA4.png" alt="enter image description here" /></a></p>
+<p>Simply replace <code>area</code> with <code>bar</code> in the above to reproduce. The problem with the bar graph is it doesn't respect the scale of the X axis (time).</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You should set the line width to zero:</p>
+<pre><code>ax = plt.subplot()
+df.plot(ax=ax, kind='area', lw=0, stacked=True)
+</code></pre>
+<p>Output:</p>
+<p><a href="https://i.sstatic.net/QI25hDnZ.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/QI25hDnZ.png" alt="pandas stacked area plot with NaN" /></a></p>
+<h4>with a line plot</h4>
+<p>The same issue also happens with a line plot, in which case the above would evidently not be a solution.</p>
+<p>In this case, on can compute the stacked data with <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.cumsum.html" rel="nofollow noreferrer"><code>cumsum</code></a>:</p>
+<pre><code>df.cumsum(axis=1).plot()
+</code></pre>
+<p>Output:</p>
+<p><a href="https://i.sstatic.net/iVJJs9wj.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/iVJJs9wj.png" alt="pandas stacked line plot with NaN" /></a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2024-11-11 17:57:42) [ASKER] amazing, i had *just* thought of this as you answered, but *thanks* that's exactly it!
+
+that said, i wonder if this is a bug in matplotlib, because the same issue happens with the line plot, when stacked...
+- (2024-11-11 18:25:20) [OTHER] @anarcat that's true, a workaround in this case would be to compute that stacked values yourself: `df.cumsum(axis=1).plot()`
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-11-11 17:29:13) [ASKER] target=question
+- (2024-11-11 18:27:34) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

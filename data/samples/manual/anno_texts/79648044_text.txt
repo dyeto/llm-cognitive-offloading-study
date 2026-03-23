@@ -1,0 +1,66 @@
+Thread metadata:
+- QuestionId: 79648044
+- Tags: <c#><unity-game-engine>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+New Input system error: GetComponent requires that the requested component 'PlayerInput' derives from MonoBehaviour or Component or is an interface
+
+<p>I have looked at other posts about this topic, but I do not know how to find whether or not <code>PlayerInput</code> is referencing something else. When I hover over it with my mouse, it shows this:</p>
+<p><code>&quot;Provides programmatic access to &quot;InputActionAsset&quot;, &quot;InputActionMap&quot;, and &quot;InputAction&quot; and InputControlScheme instances defined in asset &quot;Assets/PlayerInput.i...(truncated, removed 18 chars)</code></p>
+<p>and then under that it says: <code>UNT0014: 'PlayerInput' is not a unity component.</code></p>
+<p>Here is the code with the <code>PlayerInput</code> Variable</p>
+<pre class="lang-cs prettyprint-override"><code>public PlayerInput playerInput;
+playerInput = GetComponent&lt;PlayerInput&gt;();
+</code></pre>
+<p>Any help would be greatly appreciated. Thanks.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-06-01 23:59:31) [OTHER] Well the error is true.... Components do have to inherit from Components, however, the input system is not a component, its the input system, have you read the documentation on it
+- (2025-06-02 02:30:11) [OTHER] @BugFinder `PlayerInput` inherits from `MonoBehaviour` and is definitely a component.
+- (2025-06-02 02:31:43) [OTHER] Is that your whole code? Because that wouldn't compile as is.
+- (2025-06-03 06:50:59) [OTHER] @EtiennedeMartel if that was the case then `GetComponent` wouldn't complain about it not being the case ;) I'm sure there is a naming conflict as OP names the Input Actions Asset `PlayerInput` .. exactly the same as the built-in component ( ...[TRUNCATED, removed 20 chars]
+
+[ACCEPTED ANSWER]
+<pre><code>Assets/PlayerInput.inputactions
+</code></pre>
+<p>tells us that you have named your <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/ActionAssets.html" rel="nofollow noreferrer">Input Actions Asset</a> <code>PlayerInput</code>, exactly the same as the built-in component <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/api/UnityEngine.InputSystem.PlayerInput.html" rel="nofollow noreferrer"><code>PlayerInput</code></a> you are trying to use <code>GetComponent</code> for. As the Input Actions Asset (if enabled - which here is the case) is <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.5/manual/ActionAssets.html#auto-generating-script-code-for-actions" rel="nofollow noreferrer">auto-generated into a c# class with the same name</a> you now have two classes with the same name and the compiler picks up the one that has no namespace (the auto-generated one by default).</p>
+<hr />
+<p>So it depends a bit on what you actually wanted to do with the <code>GetComponent</code> in thee first place.</p>
+<p>If it is actually for getting your Input Actions =&gt; well then <code>GetComponent</code> is simply wrong! You don't want to get a component but an instance of the auto-generated input class so you rather could use e.g.</p>
+<pre><code>public readonly PlayerInput playerInput = new();
+</code></pre>
+<p>Or if it is actually rather getting the <code>PlayerInput</code> component =&gt; you have basically three choices</p ...[TRUNCATED, removed 863 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-06-04 03:07:00) [ASKER] This was correct! Thank you for answering and solving my problem. :D
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-06-02 04:43:29) [OTHER] target=answer
+- (2025-06-03 01:04:30) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

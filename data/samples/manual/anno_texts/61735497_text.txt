@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 61735497
+- Tags: <javascript><json>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Facing errors while running and NPM script
+
+<p>When I try to run the script, the CLI returns some weird error I am not able to understand. Can someone explain what has happened? TIA.
+<a href="https://i.sstatic.net/qxmd0.png" rel="nofollow noreferrer">CLI error message</a></p>
+
+<p><a href="https://i.sstatic.net/1gfKP.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/1gfKP.png" alt="file directory"></a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-05-11 17:26:20)
+<p>your webpack output path is wrong, use</p>
+
+<pre><code>module.exports = {
+  entry: path.join(path.resolve(__dirname, "src/js"), "index.js"),
+
+  output: {
+    path: path.resolve(__dirname, "dist"),
+    filename: "js/bundle.js",
+    publicPath: "/"
+  },
+}
+</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-05-11 17:27:23) [ASKER] `const path = require("path");
+
+module.exports = {
+	entry: "./src/js/index.js",
+	output: {
+		path: path.resolve(__dirname, "dist"),
+		filename: "js/bundle.js"
+	},
+	devServer: {
+		contentBase: "./dist"
+	}
+}` The code is correct i guess, even ...[TRUNCATED, removed 25 chars]
+  - (2020-05-11 17:29:57) [OTHER] output: { path: path.resolve(__dirname, './public/dist'), ..}
+  - (2020-05-11 17:36:28) [ASKER] sorry, does not work.... i added my file directory for further clarification though
+  - (2020-05-11 18:06:12) [ASKER] no, does not work either; what additional information should i put?
+
+[EDIT EVENTS] (limited)
+- (2020-05-11 17:27:25) [OTHER] target=answer
+- (2020-05-11 17:35:58) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

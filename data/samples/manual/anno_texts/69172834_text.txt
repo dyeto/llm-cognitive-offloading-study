@@ -1,0 +1,63 @@
+Thread metadata:
+- QuestionId: 69172834
+- Tags: <python><python-3.x><python-typing><mypy>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Python get type of a field of a class?
+
+<p>Is there a way to get the field type of a class in Python, for use as a type annotation?</p>
+<pre><code>import dataclasses
+
+@dataclasses.dataclass
+class A:
+  field: str
+
+def main() -&gt; None:
+  value: A.field = 123  # Want mypy to flag an error here
+</code></pre>
+<p>Where <code>A.field</code> is meant to refer to the type <code>str</code>, the type of <code>A.field</code>.</p>
+<p>I'd like to do this to capture errors earlier for variables that may eventually be assigned to fields.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-09-14 06:57:41) [OTHER] Nope. I don't think there is.
+- (2021-09-14 07:21:16) [OTHER] This is much too dynamic for a static type-checker to comprehend, I think.
+- (2021-09-14 09:28:44) [ASKER] @AlexWaygood I'm asking since I use a similar syntax from TypeScript, and was used to using it in C++. So in the general case it is something a static type checker could do.
+- (2021-09-14 09:30:00) [OTHER] Nonetheless, I don't think this is something that any of Python's static type-checkers are currently capable of. Happy to be proven wrong! :)
+- (2021-09-14 22:18:56) [OTHER] can you say more about why you need the errors to be caught earlier? Why not have them raised when you're making an `A`? I think the answer to this question may answer your question
+- (2021-09-15 08:25:37) [ASKER] @joel I want `value` to be the same type as `A.field` so that I can catch any potential type mismatches. I want the type dependent on the `field.A` type, in case it changes, or it's a complex type.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

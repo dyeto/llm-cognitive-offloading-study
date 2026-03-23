@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 79647014
+- Tags: <javascript><html><dom>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+HTML - Make an Iframe hide a loader
+
+<p>I have a simple html file and I have a loader (div .loader) from UIVerse to cover until the iframe for a google form loads in then my javascript code</p>
+<pre class="lang-js prettyprint-override"><code>const iframe = document.querySelector('iframe');
+    const loader = document.querySelector('.loader');
+
+    iframe.onload = function() {
+      loader.remove();
+    }
+</code></pre>
+<p>There is a noticable time where (due to the nature of the google doc) the loader is visible.</p>
+<p>I tried to move the iframe div(#iframe-wrapper) to the top with a relative position and z-index 1000. However there is now a time where the loader can be seen behind it (
+<a href="https://i.sstatic.net/XIhsunTc.png" rel="nofollow noreferrer">Google doc with loader text visible behind it</a>).
+Is there any way to make either my loader disappear quicker or for my iframe to completely hide the loader until the javascript removes it?
+(Feel free to request more information, I am new to Stack Overflow)</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-06-01 02:58:29)
+<p>I fixed this by changing my javascript function and my css
+My javascript removed the loader then enabled visibility on the iframe</p>
+<pre class="lang-js prettyprint-override"><code>const iframe = document.querySelector('iframe');
+const loader = document.querySelector('.loader');
+
+iframe.onload = function() {
+  loader.remove()
+  iframe.setAttribute('style','visibility: visible;')...(truncated, removed 3 chars)</code></pre>
+<p>and my initial css as follows</p>
+<pre class="lang-css prettyprint-override"><code>#iframe-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: aliceblue;
+    visibility: hidden;
+}
+</code></pre>
+<p>this produces the effect of the loader remaining on the screen until the iframe has fully loaded</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

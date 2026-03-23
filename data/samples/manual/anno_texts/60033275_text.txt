@@ -1,0 +1,90 @@
+Thread metadata:
+- QuestionId: 60033275
+- Tags: <c#><asp.net-core><.net-core><httpresponse><qr-code>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How can i accept and return image in dotnet core API
+
+<p>I have a dotnet core api that accepts string and returns a qr code(as image). I can see the image on the browser.
+I have another project that consumes the api but i don't know how to get the image</p>
+
+<pre><code>    //This the code that accepts string and retuns image as qr code
+    [Route("generate")]
+    [HttpGet]
+    public IActionResult Process(string context = "play")
+    {
+
+        var content = context...(truncated, removed 246 chars)</code></pre>
+
+<p><a href="https://i.sstatic.net/z4dD0.png" rel="nofollow noreferrer">AS you can see i can get the image in the api how can i retrieve it from the http rsponse message</a></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-02-03 13:23:23)
+<p>one thing you can do is to read your image from HttpResponseMessage's content as byteArray</p>
+
+<p>var image = response.Content.ReadAsByteArrayAsync().Result;</p>
+
+<p>then return it as byte[] property in json to you UI side as</p>
+
+<p>public byte[] barCodeImage { get; set; } </p>
+
+<p>In More detail:</p>
+
+<p>Add one response dto class which will have image property and other property base you requirements like this </p>
+
+<pre><code>    public class ResponseDTO
+    {
+     public int statuscode { get; set; }
+     public string errormessage { get; set; }
+     public string someproperty { get; set; }
+     public byte[] barCodeImage...(truncated, removed 51 chars)</code></pre>
+
+<p>then your </p>
+
+<pre><code>    public async Task&lt;ActionResult&lt;ResponseDTO&gt;&gt; Index()
+    {
+        var resp = new ResponseDTO() { statuscode = 200 };//creating response object
+        try
+        {
+            HttpCl...(truncated, removed 245 chars)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2020-02-03 17:39:25) [ASKER] how can i "return it byte[] property in json?"
+  - (2020-02-04 06:44:35) [OTHER] Dawit I have Updated my answer,please check will it work or not for you
+
+[EDIT EVENTS] (limited)
+- (2020-02-04 06:43:04) [OTHER] target=answer
+- (2020-02-10 22:20:19) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

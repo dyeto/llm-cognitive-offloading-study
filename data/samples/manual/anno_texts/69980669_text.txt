@@ -1,0 +1,71 @@
+Thread metadata:
+- QuestionId: 69980669
+- Tags: <python><postgresql><amazon-web-services><amazon-s3><amazon-rds>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Using python, standard approach to load data from S3 to AWS RDS Postgres?
+
+<p>Per <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.S3Import.html" rel="nofollow noreferrer">these AWS Amazon RDS docs</a>, it looks like AWS offers an <code>aws_s3</code> PostgreSQL extension for transferring data from S3 to Postgres in RDS.</p>
+<p>We're using airflow to orchestrate our data ingestion pipelines, and it would be great if there was a python solution here. I have little experience with PostgreSQL and I've never used any PostgreSQL extensions, and being able to move data around using python is going to help us a ton. For the time being, we are avoiding AWS tools such as <code>AWS Data Pipeline</code> and <code>AWS Glue</code> in favor of building our own architecture with python and airflow.</p>
+<p>For reference, we have the following for our GCP architecture for ingesting data from GCS into BigQuery using python:</p>
+<pre><code>from google.cloud import bigquery
+
+# create BiqQuery client object + load job config
+client = bigquery.Client()
+job_config = bigquery.LoadJobConfig(
+    schema=None, # autodetech for now
+    source_fo...(truncated, removed 245 chars)</code></pre>
+<p>We're pretty much looking to port this code from GCS/BigQuery into S3/Postgres RDS, and want to get started in the right direction.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-11-15 20:56:00) [OTHER] S3/Redshift looks more appropriate as the equivalent to GCS/BigQuery. You can use SQL commands to ingest data from S3 to Redshift.
+- (2021-11-15 21:16:29) [ASKER] What would you say is the difference between Redshift and Postgres for this?
+- (2021-11-15 21:18:09) [OTHER] Postgres is a transactional SQL database. Redshift is a Data Warehouse, similar to BigQuery. You shouldn't expect to be able to process big data with Postgres.
+- (2021-11-15 21:37:43) [ASKER] We're using postgres because we need to connect this database to our web application, to showcase data on our web app. (unlike our bigquery database,) this is not for big data analysis.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2021-11-15 21:16:13)
+<p>You have the option in PostgreSQL to invoke Lambda functions.</p>
+<p><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL-Lambda.html" rel="nofollow noreferrer">PostgreSQL-Lambda</a></p>
+<p>The Lambda Runtime can be set to use Python and you can use the Boto3 library to access the AWS services (Like S3) from the Lambda.</p>
+<p><a href="https://boto3.amazonaws.com/v1/documentation/api/latest/index.html" rel="nofollow noreferrer">Boto3</a></p>
+<p>Be aware of the limitations of Lambda like the maximum 15 minute run time and payload sizes.</p>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html" rel="nofollow noreferrer">Lambda Limits</a></p>
+<p>Also when creating a Lambda that needs access to the DB you will need to create a layer that contains the drivers that you can assign to your Lambda.</p>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html" rel="nofollow noreferrer">Lambda Layers</a></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,82 @@
+Thread metadata:
+- QuestionId: 77095278
+- Tags: <python><image-processing><computer-vision><opticalflow>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Farneback's optical flow implementation
+
+<p>I want to integrate Farneback's optical flow in my framework and I started with a Python prototype.</p>
+<p>I tried to follow the steps described in <a href="https://link.springer.com/content/pdf/10.1007/3-540-45103-X_50.pdf" rel="nofollow noreferrer">this paper</a> and I compared to OpenCV's output, but I get far worse results.</p>
+<p>Here is how I proceeded:</p>
+<ol>
+<li><p>I have a multiscale approach, with an initial guess dx = dy = 0 by default for each pixel,</p>
+</li>
+<li><p>I estimate the optical flow at the current scale. Just like OpenCV, I perform the estimation several times at each scale. The estimation consists of:</p>
+</li>
+</ol>
+<ul>
+<li><p>Second order polynomial expansion for each image, i.e. locally estimate the parameters A and b in the equation
+<img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=x%5ET%20A%20x%20%2B%20b%5ET%20x%20%2B%20c" alt="eq1" /> for eah image</p>
+</li>
+<li><p>Combine the parameters of both images as suggested in the paper:</p>
+</li>
+</ul>
+<p><img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=A(x)%20%3D%20%5Cfrac%7BA_1(x)%20%2B%20A_2(x%2Bd)%7D%7B2%7D%5C%5C%0A%5CDelta%20b(x)%20%3D%20-%20%5Cfrac%7B1%7D%7B2%7D%5Cleft(%20b_2(x%20%2B%20d)%20-%20b_1(x)%20%5Cright)%20%2B%20A(x)%20d(x)" alt="eq2" /></p>
+<ol start="3">
+<li><p>Compute <img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=A%5ET(x)A(x)" alt="eq3.1" /> and <img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=A%5ET(x)%20%5CDelta%20b(x)" alt="eq3.2" /></p>
+</li>
+<li><p>Average <img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=A%5ET(x)A(x)" alt="eq3.1" /> and <img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=A%5ET(x)%20%5CDelta%20b(x)" alt="eq3.2" /> in a neighbourhood</p>
+</li>
+<li><p>Solve the system :
+<img src="https://chart.googleapis.com/chart?cht=tx&amp;chl=%5Chat%7Bd%7D(x)%20%3D%20%20%5Cleft(%20A%5ET(x)A(x)%20%5Cright)%5E%7B-1%7D%20A%5ET(x)%20%5CDelta%20b(x)" alt="eq4" /></p>
+</li>
+</ol>
+<p>Here is my complete code</p>
+<pre><code>import numpy as np
+import math
+import cv2
+# --------------------------------------------------------------------------- #
+def conjgrad(A, b, x0):
+    r = b - np.dot(A, x0)
+    p = r
+    rsold = np.dot...(truncated, removed 246 chars)</code></pre>
+<p>I know there is a difference in the way the parameters A and b are calculated between my implementation and OpenCV's code. I just do not understand this step and the explanations in Farneback's  ...[TRUNCATED, removed 414 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-10-20 11:20:16) [OTHER] This repo might be helpful: [https://github.com/ericPrince/optical-flow](https://github.com/ericPrince/optical-flow)
+- (2023-10-24 08:12:26) [ASKER] Thanks, I already found this implementation, as well as a 3D version (https://github.com/yongxb/OpticalFlow3d/tree/master) and the OpenCV code. But I still can't figure out the maths behind this polynomial expansion and  the reason it is ca ...[TRUNCATED, removed 36 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

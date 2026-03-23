@@ -1,0 +1,89 @@
+Thread metadata:
+- QuestionId: 79108680
+- Tags: <c#><reactjs><blazor><blazor-webassembly>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Integrating Blazor Web Assembly into ReactJS
+
+<p><strong>Task:</strong>
+There is a class library written in C#. It is necessary to make one method available for calling from ReactJS. I decided to use Blazor WebAssembly for this task. My intention was to <code>dotnet publish</code> a project written in BWASM. After that, it was necessary to connect the published files via ReactJS for further calling of functions from these published files.</p>
+<p>It is necessary to call the MdProcessor.ParseAndRender function, passing it a string as input, and get the result from it as a string</p>
+<p><strong>Solution:</strong>
+Program.cs of BWASM:</p>
+<pre><code>using MarkdownProcessorWasm;
+using MdPWASM;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.JSInterop;
+using System;
+using System....(truncated, removed 246 chars)</code></pre>
+<p>index.html of WASM:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale...(truncated, removed 245 chars)</code></pre>
+<p>The idea was to add the parseMarkdown property for window, so that later through DOM we could call the required function in the JS.</p>
+<p>And this is the code for the client side in React:</p>
+<pre><code>useEffect(() =&gt; {
+        const loadBlazor = async () =&gt; {
+            try {
+                await import('http://localhost:8080/_framework/blazor.webassembly.js');
+
+                await window...(truncated, removed 239 chars)</code></pre>
+<p>Through localhost:8080 we receive dotnet published files necessary for integration of the written code in C# into JS. WebAssembly is loaded successfully, even the console.log call function written in Blazor works successfully, but an error occurs on the next line:
+ManagedError: One or more errors occurred. (Could not find 'blazorInterop.registerProcessor' ('blazorInterop' was undefined).
+Error: Could not find 'blazorInterop.registerProcessor' ('blazorInterop' was undefined).</p>
+<p><strong>Problem:</strong>
+The problem is that by the time we try to call
+<code>await jsRuntime.InvokeVoidAsync(&quot;blazorInterop.registerProcessor&quot;, DotNetObjectReference.Create(jsInterop));</code>
+in BWASM, the blazorInterop property has not yet been created on window. I tried to delay the moment of accessing blazorInterop until it is declared, but I got into ...[TRUNCATED, removed 341 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I solved the problem by adding</p>
+<pre><code>&lt;script&gt;
+      window.blazorInterop = {
+        registerProcessor: function (processor) {
+          window.processor = processor;
+        },
+        parseMarkdown: async function (markdownText)...(truncated, removed 244 chars)</code></pre>
+<p>in index.html in client code on React
+so by the time Blazor tries to register processor using
+<code>await jsRuntime.InvokeVoidAsync(&quot;blazorInterop.registerProcessor&quot;, DotNetObjectReference.Create(jsInterop));</code> processor will be already in DOM.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2024-10-21 18:51:33) [OTHER] Your answer could be improved with additional supporting information. Please [edit] to add further details, such as citations or documentation, so that others can confirm that your answer is correct. You can find more information on how to  ...[TRUNCATED, removed 61 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

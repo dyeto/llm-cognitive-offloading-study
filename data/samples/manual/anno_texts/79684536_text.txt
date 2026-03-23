@@ -1,0 +1,79 @@
+Thread metadata:
+- QuestionId: 79684536
+- Tags: <c++><synchronization><sycl>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+SYCL avoiding unnecessary memory transfers and Intel oneAPI guide examples
+
+<p>I'd like to clarify which memory transfers are done in two examples of SYCL code in <a href="https://www.intel.com/content/www/us/en/docs/oneapi/optimization-guide-gpu/2025-0/buffer-accessor-modes.html" rel="nofollow noreferrer" title="oneAPI GPU Optimization Guide, Buffer Accessor Modes">Intel's oneAPI guide</a>. The guide makes one point that contradicts my impression about when memory transactions are triggered between the host and the device in SYCL.</p>
+<p>The first example is given after &quot;A better way to write the code that avoids these unnecessary memory transfers is shown below&quot;. It defines <code>sycl::buffer</code>s at <code>main</code> scope, all memory dependencies are set up with <code>sycl::accessor</code>s, i.e. without relying on destruction of buffers when going out of scope. I looks like this:</p>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sycl/sycl.hpp&gt;
+
+constexpr int N = 64;
+
+int main() {
+  int AData[N];
+  int CData[N];
+
+  std::cout &lt;&lt; &quot;AData:\n&quot;;
+  for(int i=0; i&lt;N; i++)...(truncated, removed 245 chars)</code></pre>
+<p>From my understanding, there should be no memory transfers from the host to the device and back, <em>neither before Kernel1 nor between Kernel1 and Kernel2</em>. I.e. this example performs only 1 memory transfer: from the device to the host on construction of the <code>host_accessor h_acc</code> for the <code>CData</code> i.e. only the output of the program get transferred.</p>
+<p>And that's basically what I see with the printouts when running it on Intel's Tiber cloud (on a Xeon + Max GPU): <code>CData</code> contains the right values <code>11 12 13 ...</code>, <code>AData</code> contains random stuff. There is something strange when <code>N</code> is less than 64. The first printout of <code>AData</code> shows it filled with the same value. I guess, that's something to do with memory initialization by Linux? Other than the case of <code>N &lt; 64</code>, <code>AData</code> printouts show indeed the same values at the beginning and the end of the program, most of which are zeros.</p>
+<p>But then the guide makes this point which can be understood that some memory transfers did happen between the kernels in the previous example:</p>
+<blockquote>
+<p>The following example shows another way to run the same code with different scope blocking. In this case, there will not be a copy of buffers from host to device  ...[TRUNCATED, removed 1075 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2025-07-09 17:33:25)
+<blockquote>
+<p>From my understanding, there should be no memory transfers from the host to the device and back, neither before Kernel1 nor between Kernel1 and Kernel2. I.e. this example performs only 1 memory transfer: from the device to the host on construction of the host_accessor h_acc for the CData i.e. only the output of the program get transferred.</p>
+</blockquote>
+<p>Yes, you are right. Note that while this is what SYCL implementations optimized for performance will most likely do, it is not strictly a required behavior by the SYCL specification.</p>
+<p>I can guarantee you that AdaptiveCpp will behave as you describe, so if you see DPC++ do the same thing, then both major implementations implement this well here.</p>
+<blockquote>
+<p>And that's basically what I see with the printouts when running it on Intel's Tiber cloud (on a Xeon + Max GPU): CData contains the right values 11 12 13 ..., AData contains random stuff. There is something strange when N is less than 64. The first printout of AData shows it filled with the same value. I guess, that's something to do with memory initialization by Linux?</p>
+</blockquote>
+<p>The memory is not initialized, so the values really are undefined here.</p>
+<blockquote>
+<p>But then the guide makes this point which can be understood that some memory transfers did happen between the kernels in the previous example:</p>
+</blockquote>
+<p>If the guide was really referring to the first example that you showed, it is wrong.</p>
+<blockquo ...[TRUNCATED, removed 1967 chars]
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

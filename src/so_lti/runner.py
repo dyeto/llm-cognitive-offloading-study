@@ -84,7 +84,7 @@ def run_annotation(
 
     with Mistral(
         api_key=api_key
-    ) as llm_client:  #  [oai_citation:3‡GitHub](https://github.com/mistralai/client-python?utm_source=chatgpt.com)
+    ) as llm_client:  #  
         processed = 0
 
         for idx in range(i0, i_end):
@@ -123,6 +123,7 @@ def run_annotation(
                     "LTIv2": ltiv2,
                     "prompt_version": PROMPT_VERSION,
                     "model_name": MODEL_NAME,
+                     "llm_json": json.dumps(llm_json)
                 }
 
                 append_row(row,out_csv)

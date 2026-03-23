@@ -1,0 +1,68 @@
+Thread metadata:
+- QuestionId: 75731508
+- Tags: <java><java.util.scanner>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How do I enter control characters through the scanner?
+
+<p>I want to print out &quot;ENTER&quot; When I typing enter +if I press Control C to exit.</p>
+<pre><code>package project;
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+            
+            
+        while(tru...(truncated, removed 239 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2023-03-14 09:53:59) [OTHER] `nextLine()` only returns if enter was pressed, so you don't need to check for that. Ctrl+c is worse since it's not something that ends up in `System.in` and thus cannot be detected in your Scanner.
+- (2023-03-14 09:55:36) [OTHER] Does this answer your question? [Catching Ctrl+C in Java](https://stackoverflow.com/questions/1611931/catching-ctrlc-in-java)
+- (2023-03-14 09:56:56) [OTHER] @f1sh That question focuses only on one control character and thus cannot answer this question.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2023-03-14 09:55:52)
+<p>System.in is a stream you can read bytes from. The enter key usually delivers a linefeed character (0x0A) on Un*x-ish systems and and carriage return/linefeed characters on Windows (0x0D 0x0A).</p>
+<p>Using the scanner.nextLine() reads all characters up to the linefeed/cariage return. These characters may not be delivered in the result as they get already stripped off.</p>
+<p>So after having read the next line you can be sure there was some ENTER involved.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-03-14 10:17:58) [OTHER] target=answer
+- (2023-03-14 10:20:27) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

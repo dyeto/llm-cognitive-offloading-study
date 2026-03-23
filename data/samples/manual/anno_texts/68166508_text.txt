@@ -1,0 +1,85 @@
+Thread metadata:
+- QuestionId: 68166508
+- Tags: <css><nested><html-lists><nav>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Does anyone know where the error is in this CSS code?
+
+<p>I copied this code as an example of a nested ul and li inside a nav, but my vs code is showing me there is an error, can anyone point it out to me?</p>
+<pre><code>nav {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline-block;
+  }
+  a {
+    display: block;
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+}
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-06-28 16:00:44) [OTHER] That's not CSS. That's SASS or LESS
+- (2021-06-28 16:04:12) [OTHER] Do you want to convert it to CSS? Since this is not CSS.
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-06-28 16:30:36)
+<p>It is not valid CSS syntax, since CSS does not support nesting blocks like that. Your code is written in a <a href="https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor" rel="nofollow noreferrer">CSS preprocessor</a> syntax like <a href="https://sass-lang.com/" rel="nofollow noreferrer">SASS</a> or <a href="https://lesscss.org/" rel="nofollow noreferrer">LESS</a>.</p>
+<p>It is equivalent to this vanilla CSS code:</p>
+<pre><code>nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav li {
+  display: inline-block;
+}
+nav a {
+  display: block;
+  padding: 6px 12px;
+  text-decoration: none;
+}
+
+</code></pre>
+<p>Your editor is probably complaining because you included this inside a file with the .css extension. It needs to be saved as .scss or .less depending on flavor and then you need a compiler to turn it into vanilla CSS.</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

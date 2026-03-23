@@ -1,0 +1,81 @@
+Thread metadata:
+- QuestionId: 57500770
+- Tags: <python><pandas>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Removing some characters from cell values in a column by index in pandas?
+
+<p>I want to remove some characters from 'name' columns, in a way to keep the very first characters and remove the rest </p>
+
+<p>So this is my data: </p>
+
+<pre><code>   name   id
+0  ABC-G  3
+1  ERT-R  4
+2  IGF    2
+</code></pre>
+
+<p>The result should be: </p>
+
+<pre><code>   name   id
+0  AB     3
+1  ER     4
+2  IG     5
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-08-14 19:19:03) [OTHER] So the first two?
+- (2019-08-14 19:19:59) [OTHER] `df.name.str[:2]`
+- (2019-08-14 19:21:44) [OTHER] The dupe is how to extract `8`, but should be straightforward to change for `2`
+- (2019-08-14 20:04:21) [ASKER] thanks for you answer ,
+- (2019-08-14 20:04:58) [ASKER] Yes i need to keep the very first characters
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2019-08-14 19:20:28)
+<p>You can <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.str.slice.html" rel="nofollow noreferrer"><strong><code>str.slice(..)</code></strong> [pandas-doc]</a> the column, like:</p>
+
+<pre><code>df['name'] = df['name']<b>.str.slice(stop=2)</b></code></pre>
+
+<p>Or if you use some sort of filtering:</p>
+
+<pre><code>df.loc[<i>some_filter</i>, 'name'] = df[<i>some_filter</i>]['name'].str.slice(stop=2)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2019-08-14 20:15:59) [ASKER] ":\ProgramData\Anaconda3\lib\site-packages\ipykernel_launcher.py:1: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead" this is the message  i  ...[TRUNCATED, removed 28 chars]
+  - (2019-08-14 20:20:00) [OTHER] @zahirsafaa: yes, that is a common warning. Did you by any chance used a filter on this line? See https://stackoverflow.com/q/20625582/67579
+
+[EDIT EVENTS] (limited)
+- (2019-08-14 19:18:45) [OTHER] target=question
+- (2019-08-14 20:20:42) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

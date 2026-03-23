@@ -1,0 +1,83 @@
+Thread metadata:
+- QuestionId: 77350933
+- Tags: <php><linux><laravel><ubuntu><xdebug>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to enable XDebug in VSCode with Ubuntu 22.04
+
+<p>I have followed multiple guides, but it seems none of them provide correct solution and most of them are outdated. XDebug is not working.</p>
+<p>Environment: Ubuntu 22.04, PHP 8.1, Laravel 10.</p>
+<p>I have working laravel installation, that I develop with:</p>
+<pre><code>php artisan serve
+</code></pre>
+<p>I've installed XDebug PHP extension:</p>
+<pre><code>sudo apt install php-xdebug
+</code></pre>
+<p>Configuration file seems to be at <code>/etc/php/8.1/mods-available/xdebug.ini</code>.</p>
+<p>I have installed <a href="https://marketplace.visualstudio.com/items?itemName=xdebug.php-debug" rel="nofollow noreferrer">XDebug VSCode plugin</a> and I have created <code>launch.json</code> with default content in VSCode.</p>
+<pre><code>{
+  &quot;version&quot;: &quot;0.2.0&quot;,
+  &quot;configurations&quot;: [
+    {
+      &quot;name&quot;: &quot;Listen for Xdebug&quot;,
+      &quot;type&quot;: &quot;php&quot;,
+      &quot;request&qu...(truncated, removed 68 chars)</code></pre>
+<p>What changes I need to make changes to <code>launch.json</code> or <code>xdebug.ini</code> to enable XDebug &quot;step debugging&quot;?</p>
+<p><strong>Edit:</strong> Xdebug started working after I set <code>xdebug.mode = debug</code> and <code>xdebug.start_with_request = yes</code> in <code>xdebug.ini</code>.</p>
+<p>After changes my <code>/etc/php/8.1/mods-available/xdebug.ini</code> content was:</p>
+<pre><code>zend_extension=xdebug.so
+xdebug.mode = debug
+xdebug.start_with_request = yes
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>You need to start the debugger in VS Code - press F5. Then make sure you have Xdebug helper Browser extension installed, activate it and reload your Laravel page.</p>
+<p>If that does not work, add a <code>xdebug_info();</code> to the top of your index.php or other PHP file you can load via browser and see if there are any errors, or if the Xdebug debugger is activated.</p>
+<p>Alternatively to the Browser extension, you could put <code>xdebug.start_with_request=1</code> in your <code>xdebug.ini</code>.</p>
+<p>It could also be you are missing <code>xdebug.mode=debug</code> in your <code>xdebug.ini</code>.</p>
+<p>If that does not work post you xdebug.ini and the output of <code>xdebug_info()</code> here for further help.</p>
+<p>There are also other ways how to make it work but these conditions need to be satisfied:</p>
+<ul>
+<li>VS Code is listening on Xdebug port (usually 9003)</li>
+<li>PHP has Xdebug loaded</li>
+<li>PHP has xdebug.mode=debug - either via .ini or XDEBUG_MODE env</li>
+<li>PHP knows to start debugging (Browser extension or <code>xdebug.start_with_request=1</code>)</li>
+<li>PHP can connect to VS Code (usually not a problem when everything is on localhost without Docker)</li>
+</ul>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2023-10-24 12:19:30) [ASKER] Thx. I added `xdebug.mode = debug` and `xdebug.start_with_request = yes` to xdebug.ini and xdebug started working.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2023-10-24 12:28:19) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

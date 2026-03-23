@@ -1,0 +1,118 @@
+Thread metadata:
+- QuestionId: 69164313
+- Tags: <javascript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+How to dynamically change the css style in javascript
+
+<p>I need to dynamically change the css padding. So every tenth number, I want to increase the padding. Here is my code</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>    var padding = 200
+    Object.keys(MassAddressDict).forEach(function(key) {
+        console.log(key + " " + MassAddressDict[key]);
+
+        var recieverData = MassAddressDict[key]
+
+        var send...(truncated, removed 664 chars)</code></pre>
+</div>
+</div>
+</p>
+<p>what I want to do is at every tenth item in the dictionary, increase the padding by say 20px. How can I implement this?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-09-13 14:23:13) [OTHER] I believe `.forEach()` optionally passes in an index, you shouldn't need to work it out for yourself.
+- (2021-09-13 14:25:05) [ASKER] @ChrisG yea that was an error. it should be outside the .forEach()
+- (2021-09-13 14:30:14) [OTHER] @e.iluf Are you saying that on every 10th item, you want extra padding?
+
+[ACCEPTED ANSWER]
+<p>Try this, I think this will solve your problem</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>    
+    var padding = 200;
+    Object.keys(MassAddressDict).forEach(function(key) {
+        console.log(key + " " + MassAddressDict[key]);
+
+        var recieverData = MassAddressDict[key]
+
+        va...(truncated, removed 668 chars)</code></pre>
+</div>
+</div>
+</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-09-13 14:28:36) [OTHER] Please try to explain your answer. Just solving it in code makes it a spot-the-difference to see what has changed, and then the asker has to work out **why** that fixes the problem (Or they just copy-paste, and no one learns anything)
+- (2021-09-13 14:32:19) [OTHER] On the above solution, I have declared `padding` variable before the loop, then the available is persistence, and it increases when satisfy the condition.
+And on this line 
+`
+printWindow.document.write(`<p style='padding-bottom: ${padding}p ...[TRUNCATED, removed 75 chars]
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-09-13 14:32:41)
+<p>First you'll need to get your padding out of your forEach, now it's resetting to 200 for each new object.</p>
+<p>Then simply add your padding in your style (you can easily add a variable in a string in javascript using backticks and putting your var inside ${} <code>`This is your var =&gt; ${myVar}`</code>).</p>
+<p>Your code should look like that :</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>var padding = 200
+Object.keys(MassAddressDict).forEach(function(key, index) {
+    console.log(key + " " + MassAddressDict[key]);
+
+    var recieverData = MassAddressDict[key]
+
+    var senderInfo = comb...(truncated, removed 526 chars)</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 1 Comments]
+  - (2021-09-13 15:41:17) [OTHER] You don't need to keep finding `indexOf` inside of the for loop. The second parameter of the `forEach` callback is the index of the item.
+  - (2021-09-13 15:56:20) [OTHER] Your answer could be improved with additional supporting information. Please [edit] to add further details, such as citations or documentation, so that others can confirm that your answer is correct. You can find more information on how to  ...[TRUNCATED, removed 58 chars]
+  - (2021-09-14 07:00:09) [OTHER] @AbirTaheer Yes you're right, I was focused on the padding thing but there sure is other ways to improve this code. I edited the answer to use the index given by the forEach.
+
+[Other Answer 2] (score=0, created_at=2021-09-13 14:37:29)
+<p>here is some way of the dynamic CSS style</p>
+<pre><code>  1 var div = document.getElementById('div1');
+    
+    // Clear Value
+    div.setAttribute('style','');
+      // OR
+    div.removeAttribute('style');
+    
+    // Set Style / Append Style
+  2  div.sty...(truncated, removed 244 chars)</code></pre>
+<p>you should read this for complete reference
+<a href="https://www.w3.org/wiki/Dynamic_style_-_manipulating_CSS_with_JavaScript" rel="nofollow noreferrer">https://www.w3.org/wiki/Dynamic_style_-_manipulating_CSS_with_JavaScript</a></p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-09-13 14:24:15) [ASKER] target=question
+- (2021-09-14 06:58:30) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,116 @@
+Thread metadata:
+- QuestionId: 79362167
+- Tags: <javascript><html><css>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Image Counter moving when I write more text in the paragraph<p>, but is fine when there is short text
+
+<p><a href="https://i.sstatic.net/QeA76EnZ.png" rel="nofollow noreferrer">short text</a>
+<a href="https://i.sstatic.net/EDpLrEeZ.png" rel="nofollow noreferrer">long text</a></p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-css lang-css prettyprint-override"><code>/* Photo grid */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 40px;
+  background-color: black;
+}
+
+.image-item {
+  text-align: center;
+  color: white;...(truncated, removed 3226 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;!-- Carousel 2 --&gt;
+&lt;div class="image-item"&gt;
+  &lt;div class="carousel"&gt;
+    &lt;div class="carousel-container"&gt;
+      &lt;div class="image-wrapper"&gt;
+        &lt;div class="carous...(truncated, removed 1791 chars)</code></pre>
+</div>
+</div>
+</p>
+<p>this is where you can see the problem
+<a href="https://codepen.io/Ultraspyware/pen/GgKMRQe" rel="nofollow noreferrer">codepen</a></p>
+<p>--if you're on mobile might not see it correctly i have not optimized for mobile yet--</p>
+<p>i have tried wrap the image and the carousel counter in a new relatively positioned element, tried repositioning .carousel-counter in the css. i probably did not wrap correctly but i cannot find the mistake.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-01-16 18:44:49) [OTHER] The problem is with the size of your image not with the size of the text below. You can use your dev tool to see that as well
+- (2025-01-16 19:13:32) [OTHER] What you can do is either replace the image or maybe remove the class='vertical' and replace it with class='horizontal' in the img tag of that image and then either add object:cover or fill both will not give a nice render but will fill the ...[TRUNCATED, removed 17 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2025-01-16 18:30:49)
+<p>modify this lines of code in your CSS file :</p>
+<pre><code>   .carousel-slide img.horizontal {
+      aspect-ratio: 3 / 2; 
+      object-fit: contain; /* Delete this line*/
+      width: 100%; 
+      height: auto; 
+      border-radius: 10px;
+      box-shadow: 0...(truncated, removed 237 chars)</code></pre>
+<p>if you also want to stop paragraph element from affecting parent width apply this to the paragraph:</p>
+<pre><code>min-width: 100%;
+width: 0;
+</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2025-01-17 11:32:19)
+<p>A simple way is to edit CSS carousel-slides Class and carousel-dots Class. I recommend to use images with same width.</p>
+<p><div class="snippet" data-lang="js" data-hide="false" data-console="true" data-babel="false" data-babel-preset-react="false" data-babel-preset-ts="false">
+<div class="snippet-code">
+<pre class="snippet-code-js lang-js prettyprint-override"><code>document.addEventListener("DOMContentLoaded", function () {
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav__links");
+
+  hamburger.addEventLis...(truncated, removed 3702 chars)</code></pre>
+<pre class="snippet-code-css lang-css prettyprint-override"><code>@import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&amp;family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;display=swap");
+
+/* De...(truncated, removed 8543 chars)</code></pre>
+<pre class="snippet-code-html lang-html prettyprint-override"><code>&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge" /&gt;
+    &lt;meta name="viewport" content="width=device-width, ini...(truncated, removed 7224 chars)</code></pre>
+</div>
+</div>
+</p>
+
+[Other Answer 2 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-01-17 11:58:10) [OTHER] target=answer
+- (2025-01-17 15:04:14) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,122 @@
+Thread metadata:
+- QuestionId: 54414047
+- Tags: <javascript>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to remove a callback registered with a pub/sub datastore?
+
+<p>See the following simple pub/sub-type dataStore which I have implemented:</p>
+
+<pre><code>class DataStore {
+    constructor() {
+        this.store = {};
+        this.callbacks = {};
+    }
+
+    getState(key) {
+        return this.store[key];
+    }
+
+    setState(key, value) {
+        this.st...(truncated, removed 244 chars)</code></pre>
+
+<p>I am trying to figure out how to implement a <code>removeCallback</code> method for this class, and I am not really getting anywhere. I can call <code>filter</code> on the <code>callbacks</code> and use <code>!==</code> to find the exact function and remove it, i.e.:</p>
+
+<pre><code>removeCallback(key, callback) {
+    this.callbacks[key].filter( cb =&gt; cb !== callback );
+}
+</code></pre>
+
+<p>--but that approach is dependent on having the callback saved, which I wouldn't. See below:</p>
+
+<pre><code>store.onChange('someValue', val =&gt; { /* do something with val */ });
+store.removeCallback('someValue', ???);
+</code></pre>
+
+<p>Since the function passed to <code>onChange</code> was effectively anonymous, how can I identify it?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>The caller of <code>removeCallback</code> <em>needs</em> to have something that uniquely identifies the callback. The easiest way would be to store the callback in a variable first:</p>
+
+<pre><code>const cb = val =&gt; { /* do something with val */ };
+store.onChange('someValue', cb);
+store.removeCallback('someValue', cb);
+</code></pre>
+
+<p>Also note that <code>.filter</code> does not mutate the existing array - you'd need to assign the result of <code>.filter</code> to <code>this.callbacks[key]</code>:</p>
+
+<pre><code>removeCallback(key, callback) {
+  this.callbacks[key] = this.callbacks[key].filter( cb =&gt; cb !== callback );
+}
+</code></pre>
+
+<p>You also probably want to change</p>
+
+<pre><code>this.callbacks[key] = this.callbacks.key || [];
+</code></pre>
+
+<p>to</p>
+
+<pre><code>this.callbacks[key] = this.callbacks[key] || [];
+                                    ^^^^^
+</code></pre>
+
+<p>Or, you might use a <code>Set</code> instead, removing the need for <code>.filter</code> and iteration:</p>
+
+<pre><code>onChange(key, callback) {
+  this.callbacks[key] = this.callbacks[key] || new Set();
+  this.callbacks[key].add(callback);
+}
+removeCallback(key, callback) {
+  this.callbacks[key].delete(callback);
+}
+</code></pre>
+
+<p>If you wanted to be slightly terser, you could have <code>onChange</code> return the passed callback:</p>
+
+<pre><code>const cb = store.onChange('someValue', (val) =&gt; { ... });
+</code></pre>
+
+<p>with</p>
+
+<pre><code>onChange(key, callback) {
+  this.callbacks[ke ...[TRUNCATED, removed 111 chars]
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2019-01-29 04:57:04) [ASKER] Sure, but what if the callback-creating code is called twice, and then you want to remove the first one? Or, to be clearer and jump to the true core of that question, what if the callback-creating code is called N times, and then you want t ...[TRUNCATED, removed 23 chars]
+- (2019-01-29 04:58:16) [OTHER] So `onChange` is called with the same callback multiple times? That's kind of odd, do you *want* the callback to run twice when triggered in that situation? (note that similar mechanisms, like `addEventListener`, will *ignore* duplicate add ...[TRUNCATED, removed 90 chars]
+- (2019-01-29 04:59:24) [ASKER] In a situation where the nature of the attached callback is run-time user-choice dependent, then it would not be a duplicate.
+- (2019-01-29 05:01:00) [OTHER] If the passed callback is not the same, then there shouldn't be an issue - just save the callbacks in variables and call `removeCallback` with those variables when you want to remove them. (feel free to use an object or array of such callba ...[TRUNCATED, removed 70 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-01-29 05:03:46) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

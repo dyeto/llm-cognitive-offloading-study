@@ -1,0 +1,95 @@
+Thread metadata:
+- QuestionId: 78960710
+- Tags: <python><arrays><optimization><variance>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to optimally stretch and uniformize 1-dimensional integer points?
+
+<p><strong>The data:</strong></p>
+<p>Let <code>X</code> be an array of labeled integers roughly in the domain <code>[0, 2000000]</code>. The size <code>|X|</code> is around 3000 elements. The labels are in the domain <code>[A, B, C]</code>.</p>
+<p>For example: <code>[(13, A), (16, B), (32, A), (84, C), ...]</code></p>
+<hr />
+<p><strong>The constraints:</strong></p>
+<p>Every data point can be moved by <code>±50</code> on the axis, but the final ordering <em>must</em> respect the following criteria:</p>
+<ul>
+<li>The integer values must remain in increasing order;</li>
+<li>The labels must remain in the same order as the initial array.</li>
+<li>The integer values must remain integers, no floats.</li>
+</ul>
+<hr />
+<p><strong>The goal:</strong></p>
+<p>There are 2 metrics to optimize with variable weight:</p>
+<ol>
+<li>The variance of the integers, to minimize. <em>(Weighted strongly, say 1.0)</em></li>
+<li>The average distance of the integers, to maximize. <em>(Weighted lightly, say 0.1)</em></li>
+</ol>
+<hr />
+<p><strong>What I've tried:</strong></p>
+<p>I initially went for <code>scipy.optimize.minimize()</code> but turns out that doesn't work on integer-only:</p>
+<pre class="lang-py prettyprint-override"><code>def stretch_optimization(initial_array: np.ndarray, weight_variance=1.0, weight_average=0.1):
+    ms_data = initial_array[:, 0]
+    
+    def objective_function(ms_data):
+        gaps = np.diff(ms_data...(truncated, removed 612 chars)</code></pre>
+<p>I'm not entirely sure where to go from there. I read that maybe I should use <code>scipy.optimize.milp</code> (?) but it's not clear to me what I should do with that.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-09-07 17:36:28) [OTHER] What do you mean "doesn't work on integer-only"? Integers can be converted to floats and your requirement that the output be integers is trivially resolved by, for example, rounding the output values and converting to integers.
+- (2024-09-07 17:46:35) [ASKER] @Ouroborus You mean I can round the values of `ms_data` directly in the objective function?
+- (2024-09-07 18:24:26) [ASKER] In any case, I'm not getting results that make sense. After running for a few minutes, it spits out the same array as the initial one and the optimization result object's message is that is completed successfully.
+- (2024-09-07 20:58:33) [OTHER] IIUC, `np.mean(gaps)` is gonna be dependent only on first and last element values. Sum of (positive) diffs works like that.
+- (2024-09-07 21:03:13) [OTHER] Not sure if this will give best variance, but I would try treating all numbers as positions of identical objects with some mass, connected by same type of strings. Those strings want to "stabilize" whole system. And we also have +-50 constr ...[TRUNCATED, removed 161 chars]
+- (2024-09-08 15:24:49) [ASKER] @dankal444 Ahh that would make sense (re: gaps mean), I guess naturally it's just optimal to put the first and last element on their respective min/max bound and the major part of the optimization is gonna be about the variance. Interesting ...[TRUNCATED, removed 52 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2024-09-07 22:21:27)
+<p>Maybe you can use <a href="/questions/tagged/pulp" class="s-tag post-tag" title="show questions tagged &#39;pulp&#39;" aria-label="show questions tagged &#39;pulp&#39;" rel="tag" aria-labelledby="tag-pulp-tooltip-container" data-tag-menu-origin="Unknown">pulp</a> module:</p>
+<p>Example with array of 20 variables (from 0 to 100, contstraint is +/-5):</p>
+<pre class="lang-py prettyprint-override"><code>import pulp
+import numpy as np
+
+np.random.seed(42)
+# X = np.sort(np.random.randint(0, 2_000_000, size=3000))
+X = np.sort(np.random.randint(0, 100, size=20))
+
+prob = pulp.LpProblem(&quot;stretch&quot;,...(truncated, removed 1932 chars)</code></pre>
+<p>Prints:</p>
+<pre class="lang-none prettyprint-override"><code>Welcome to the CBC MILP Solver                                                                                                                                                                
+Version:...(truncated, removed 1189 chars)</code></pre>
+
+[Other Answer 1 Comments]
+  - (2024-09-08 15:28:55) [ASKER] It's really interesting how the "1" became "2" in order to minimize the variance. That looks promising though I'll give it a shot. Hopefully it works with thousands of data points.
+  - (2024-09-08 15:57:39) [ASKER] Wait are you actually able to run this with the `X = np.sort(np.random.randint(0, 2_000_000, size=3000))` data? I ran it with my 6000 data points and it's still running after 15-20 minutes.
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

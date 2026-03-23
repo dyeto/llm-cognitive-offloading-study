@@ -1,0 +1,59 @@
+Thread metadata:
+- QuestionId: 68266525
+- Tags: <reactjs><react-hooks><state>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+React state not updating after filtering the data
+
+<p>I am making an application that should filter images by their tags using a drop down list. I am initially setting my images in state, and mapping through them to display them. There is also a dropdown list that shows a list of tags a user can filter from. On change of the select box, I am resetting the state to have all the images, then filtering the images, then setting the state again to reflect the new filtered image list. The problem I am having is that when I initially select a filter, it shows me the correct images based on their tag, but when I try selecting another filter, it sets my state to an empty array, even though I am resetting the state to it's original state. Here is the current file I am working with:</p>
+<pre><code>
+// Dependencies
+import { getTags, getAllImages } from '../../utils/API';
+import styled from 'styled-components';
+
+// Components
+import EachImageComponent from '../sub-components/Images/EachImageCompo...(truncated, removed 246 chars)</code></pre>
+<p>I am not sure if I am using state here incorrectly but I can not seem to get my state back to it's original form. I am pretty sure this is happening because on the second go around, it is trying to filter and already filtered array, which in turn will return just an empty array, but I am unsure as to why the state is getting reset when I run setImages(allImages) before I filter again. Here is an <a href="https://i.sstatic.net/oi2yi.png" rel="nofollow noreferrer">image of data I am getting for Images</a> if this helps any</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-07-06 08:37:17) [OTHER] The `setImages()` function does not immediately change state. Rather than setting state based on other state, you can store the selected tag in state and show the filtered results based on that tag. If computing the values is potentially ex ...[TRUNCATED, removed 121 chars]
+
+[ACCEPTED ANSWER]
+<p>Instead of changing the array every time you choose a value on the dropdown, you have to render the images like so:</p>
+<pre><code>{images.filter(image =&gt; image.tags.tagName === tag).map(image =&gt; (&lt;EachImageComponent.../&gt;))}
+</code></pre>
+<p>this way you don't have to fetch images each time you change tags, and it also work as expected</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-07-06 07:52:26) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

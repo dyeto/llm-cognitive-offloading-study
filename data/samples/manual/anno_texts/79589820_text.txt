@@ -1,0 +1,98 @@
+Thread metadata:
+- QuestionId: 79589820
+- Tags: <javascript><html>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 7
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Javascript Assign same string to multiple Properties
+
+<p>I'm building a form where the user selects drop downs 1 - 5.  Based on what they select for Drop Down 1, Drop Down 2 will display specific options, selecting Drop Down 2 will set Drop Down 3, etc.</p>
+<p>Once you get to Drop Down 3, some of those options in Drop Down 3 use the same options for Drop Down 4.</p>
+<p>Currently writing out an array of when you select a specific option, but instead of repeating the text for Drop Down 4 multiple times to go with each option of Drop Down 3, is there a way to write the strings once and apply them to multiple properties.</p>
+<p>Here is how I have it for displaying options and want to write out the &quot;Account Creation&quot;, &quot;Account Deletion&quot; &quot;Account Modification&quot;, only once but have them apply to Choice 1, 2, 3, etc.</p>
+<pre><code>var Tier4ByTier3 = {
+   &quot;Choice 1&quot;: [
+       &quot; &quot;;
+       &quot;Account Creation&quot;,
+       &quot;Account Deletion&quot;,
+       &quot;Account Modification&quot;,
+   ],
+   &quot;...(truncated, removed 245 chars)</code></pre>
+<p>This is my JavaScript that pulls those options:</p>
+<pre><code>function ChangeDropdown4(value) {
+     if (value.length == 0) document.getElementById(&quot;Tier4&quot;).innerHTML = &quot;&lt;option&gt;&lt;/option&gt;&quot;;
+        else {
+           var Tier4Optio...(truncated, removed 234 chars)</code></pre>
+<p>Here is what the HTML looks like:</p>
+<pre><code>&lt;input type=&quot;text&quot; list=&quot;Tier4List&quot; id=&quot;Tier4&quot; onChange=&quot;ChangeDropdown4(this.value);&quot;&gt;
+</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-04-24 04:42:25) [OTHER] First, do you understand that `DropDown3` is not `var`? It is a constant, even if you are going to change the properties. Why do you hard-code identical property values? What's the value in having them? There is one word for you: D.R.Y. (do ...[TRUNCATED, removed 49 chars]
+- (2025-04-24 05:29:30) [ASKER] Sorry I meant to put it as const not var.  As for my problem I am wanting to find a way to apply the three choices I listed Account Creation, Account Deletion and Account Modification to Choice 1, 2 and 3 without having to write them out th ...[TRUNCATED, removed 107 chars]
+- (2025-04-24 05:41:34) [OTHER] Seems like you're trying to optimize broken code... maybe you typed this in from a phone and made typos? Check out the spread operator. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+- (2025-04-24 06:33:35) [ASKER] Yes I was on my phone as I was typing so may have missed something so I apologize for that.
+- (2025-04-24 06:58:36) [OTHER] So why haven't you edited your post to fix the mentioned issues? Your HTML is broken (unblanaced quotes), `DropDown3` is defined but never used, `Tier4ByTier3` is undefined, `Tier4Id` is not defined (and so implicitly declared as global in  ...[TRUNCATED, removed 139 chars]
+- (2025-04-24 07:20:11) [ASKER] The main question I had was about the common options and the script was just to show how they were being implemented.  My question has been answered however but will be more mindful at putting everything in the future.
+
+[ACCEPTED ANSWER]
+<p>It's a classic example of dont make the code duplication. Due to the same options are used in multiple places, define them once and use them when required:</p>
+<pre><code>// Define common account options as a reusable array
+const accountOptions = [
+  &quot;&quot;,
+  &quot;Account Creation&quot;, 
+  &quot;Account Deletion&quot;, 
+  &quot;Account Modification&quot;
+];
+
+/...(truncated, removed 244 chars)</code></pre>
+<p>In this way, you only need to update these options in one place if you have to change them (add another one, change one, etc.).</p>
+<p>Also, your change function needs to get fixed. The latest version is as below:</p>
+<pre><code>function changeDropdown4(value) {
+  const tier4List = document.getElementById(&quot;Tier4List&quot;);
+  
+  if (!value || value.length === 0) {
+    tier4List.innerHTML = &quot;&lt;option&gt;&lt;/option...(truncated, removed 244 chars)</code></pre>
+<p>also seen some issues in your HTML markup. Verify that the structure looks like this when using data list:</p>
+<pre><code>&lt;input type=&quot;text&quot; list=&quot;Tier4List&quot; id=&quot;Tier4&quot; onchange=&quot;changeDropdown4(this.value);&quot;&gt;
+&lt;datalist id=&quot;Tier4List&quot;&gt;&lt;/datalist&gt;
+</code></pre>
+<p>Instead of using datalists, you would want to use select dropdowns.</p>
+<pre><code>&lt;select id=&quot;Tier4&quot; onchange=&quot;changeDropdown4(this.value);&quot;&gt;
+  &lt;option&gt;&lt;/option&gt;
+&lt;/select&gt;
+</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2025-04-24 07:18:27) [ASKER] Perfect that's what I was looking for on the common options.  I was using Data lists though so users could add to the form their own option if it was missing but I'll work on updating my script.  Thank you very much!
+- (2025-04-24 09:09:06) [OTHER] `innerHTML` can be open to XSS attacks and is comparable slow to `createElement`.  Instead of a for-loop you could simply use `forEach`. you can also use `Tier4List` as a constant without declaring it in JS. JS references a "constant" by th ...[TRUNCATED, removed 24 chars]
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-04-24 07:03:05) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

@@ -1,0 +1,71 @@
+Thread metadata:
+- QuestionId: 78557374
+- Tags: <html><angular>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 4
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Angular - dynamic HTML element Id
+
+<p>I have template:</p>
+<pre><code>&lt;div
+*ngFor=&quot;let row of rows&quot;
+title=&quot;{{ row.text }}&quot;
+&lt;span
+    [id]=&quot;tag.index&quot; + {{ implementor }}
+    tabIndex=&quot;0&quot;&gt;
+    {{ row.text }}
+&lt;/span&gt;
+</code></pre>
+
+<p>Something like this works with no problem:</p>
+<pre><code>[id]=&quot;tag.index&quot;
+</code></pre>
+<p>Since I am implementing this template in a few places on the same screen
+I need to make id unique. The code above compiles, but the runtime gives this error:</p>
+<pre><code>Failed to execute 'setAttribute' on 'Element': '+' is not a valid attribute name.
+</code></pre>
+<p>Any idea how to make it work?</p>
+<p>Thanks</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-05-30 21:54:45) [OTHER] You don't have a < bracket for the div, even in the real code?, or is it a copying error?
+- (2024-05-30 21:55:25) [OTHER] use either `id="{{tag.index}}_text_{{anoOtherValue}}"` or `[id]="tag.index+"_text_"+anoOtherValue"`. `_text_` here is just an example of how to add a simple string
+- (2024-05-30 21:59:22) [ASKER] Copy and paste. @ Andrei Will try your code right away.
+- (2024-05-30 22:04:48) [ASKER] [id]="tag.index+"_text_"+anoOtherValue" is not compiling. Error:  Opening tag "span" not terminated. First example is not compiling either. Same error.
+- (2024-05-30 22:13:36) [ASKER] Actually this compiles: id="{{tag.index}}_{{implementor}}". Runtime error: Cannot read properties of undefined (reading 'index')
+- (2024-05-30 22:27:09) [OTHER] try `row.index`. it is a reference to the value. I though you have it but it seems you don't
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

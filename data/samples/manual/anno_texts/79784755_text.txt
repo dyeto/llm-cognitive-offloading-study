@@ -1,0 +1,64 @@
+Thread metadata:
+- QuestionId: 79784755
+- Tags: <python><amazon-eks><appdynamics>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+AppDynamics Python agent not working when migrating to EKS
+
+<p>I have a Python application that uses AppDynamics, that works on Rancher. Everything is ok, no errors of any kind and the data is sent correctly by the agent.</p>
+<p>I'm migrating it now to EKS and the agent is not initializing anymore.</p>
+<p>I'm seeing in the logs <code>&quot;event&quot;: &quot;Exception in agent startup.&quot;</code>
+and finally</p>
+<p><code>in _find_and_load_unlocked\nModuleNotFoundError: No module named 'appdynamics_bindeps'&quot;</code></p>
+<p>I've tried to add this package <a href="https://pypi.org/project/appdynamics-bindeps-linux-x64/" rel="nofollow noreferrer">https://pypi.org/project/appdynamics-bindeps-linux-x64/</a> In the last version, but nothing is working. The error is the same. The version of AppDynamics that I'm using is 24.11.0.7213 and for appdynamics-bindeps-linux-x64 25.6.0</p>
+<p>I'm using Python 3.8 but I've tested also Python 3.9 with the same result.</p>
+<p>Also I've played a bit with the annotations of my yaml where I deploy the project since it was giving problems with the telemetry</p>
+<p>Currently this is what I have, although I have tested several combinations:</p>
+<pre><code> annotations:
+   instrumentation.opentelemetry.io/inject-python: &quot;false&quot;
+   instrumentation.opentelemetry.io/inject-java: &quot;false&quot;
+</code></pre>
+<p>What's wrong?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2025-11-17 11:59:23)
+<p>I fixed this by using the installer of AppDynamics instead of installing it directly in my code. AppDynamics' docker image installs it if it isn't yet, so, the correct dependencies are injected without doing it explicitly</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2025-10-08 14:16:13) [OTHER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

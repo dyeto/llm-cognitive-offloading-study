@@ -1,0 +1,84 @@
+Thread metadata:
+- QuestionId: 79705360
+- Tags: <c++><c++11><shared-ptr><weak-ptr>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 3
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+How to create a std::shared_ptr with the same control block as an expired std::weak_ptr
+
+<p>TL;DR How can a <code>std::shared_ptr</code> be created from an <em>expired</em> <code>std::weak_ptr</code> so that it uses the <em>same</em> control block as the <code>std::weak_ptr</code>?</p>
+<hr />
+<p>I ran the following test case, and noticed two oddities:</p>
+<pre class="lang-cpp prettyprint-override"><code>#include &lt;memory&gt;
+#include &lt;cstdio&gt;
+
+#define TEST(a, b) printf(&quot;%14s has %9s control block as %s\n&quot;, #a, \
+  a.owner_before(b) || b.owner_before(a) ? &quot;different&quot; : &quo...(truncated, removed 572 chars)</code></pre>
+<p>Outputs:</p>
+<pre class="lang-none prettyprint-override"><code>locked_expired has different control block as expired
+locked_expired has      same control block as empty
+ null_nonempty has different control block as empty
+    null_empty has      same control block...(truncated, removed 10 chars)</code></pre>
+<p>There are two oddities:</p>
+<ol>
+<li><p><code>expired.lock()</code> creates a <code>std::shared_ptr</code> which has a different control block than <code>expired</code>, and which has the same (no) control block as an empty <code>std::weak_ptr</code> / <code>std::shared_ptr</code>.</p>
+</li>
+<li><p><code>null_empty</code> constructed from <code>nullptr</code> has the same (no) control block as an empty default-constructed <code>std::shared_ptr</code> / <code>std::weak_ptr</code>, while <code>null_nonempty</code> constructed from <code>static_cast&lt;int*&gt;(nullptr)</code> has a different control block than an empty <code>std::weak_ptr</code>.</p>
+</li>
+</ol>
+<p>This is different from what I would have expected:</p>
+<ol>
+<li><p>I would expect that it should create a <code>std::shared_ptr</code> with the <em>same</em> control block as <code>expired</code>, but of course with a null pointer stored in it (<code>.get() == nullptr</code>) since it was <em>expired</em>.</p>
+</li>
+<li><p>I would expect that a <code>std::shared_ptr</code> constructed from a <code>nullptr</code> to behave the same as a <code>std::shared_ptr</code> constructed from <code>static_cast&lt;element_type*&gt;(nullptr)</code> and create a <code>std::shared_ptr</code> with a new control block, different from a default-constructed <code>std::shared_ptr</code> with no control block.</p>
+</li>
+</ol>
+<p>I am not concerned with #2, since it is easily worked around. But #1 seems intractable.</p>
+<p>How can a <code>std::shared_ptr</code> be creat ...[TRUNCATED, removed 549 chars]
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-07-17 20:53:22) [OTHER] #1 doesn't seem desirable, since it might extend the lifetime of the now-useless expired control block.
+- (2025-07-18 03:50:11) [OTHER] Added the `c++` tag because the base language tag should always be added.
+- (2025-07-19 16:14:18) [OTHER] What would be the use case of this scenario?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=7, created_at=2025-07-17 21:00:13)
+<p>The <a href="https://en.cppreference.com/w/cpp/memory/owner_less.html" rel="nofollow noreferrer"><code>owner_less</code></a> relation is specified so that any two empty smart pointers compare equivalent.  This constrains the behavior that the result of <code>lock()</code> on an expired <code>weak_ptr</code> must be equivalent to all other default-constructed <code>shared_ptr</code>s.</p>
+<p>Additionally, the design of <code>shared_ptr</code> excludes the possibility of being attached to an expired control block.  Changing this would eliminate an important invariant and force expiration checks on all <code>shared_ptr</code> operations which currently are not needed, slowing down all users.</p>
+
+[Other Answer 1 Comments]
+  - (2025-12-03 02:12:00) [ASKER] By definition, a `shared_ptr` should not be expired.
+  - (2025-12-03 02:12:50) [ASKER] But an expired control block should be able to be re-attached to a new `shared_ptr`.
+  - (2025-12-03 02:21:25) [ASKER] If an expired control block has its `shared_ptr` reference count (`use_count`) increased to 1, it should have possibly have a new deleter and controlled storage pointer assigned to it, but all `weak_ptr` pointing to it should still point to ...[TRUNCATED, removed 357 chars]
+
+[EDIT EVENTS] (limited)
+- (2025-07-17 21:20:12) [OTHER] target=question
+- (2025-07-18 10:04:13) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

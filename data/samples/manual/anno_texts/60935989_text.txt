@@ -1,0 +1,63 @@
+Thread metadata:
+- QuestionId: 60935989
+- Tags: <java><spring><spring-security><authorization>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Spring Security headers filters and status codes response
+
+<p>I'm new for Spring and Spring Security.</p>
+
+<p>I implemented a custom filter to manage the custom Authentication.</p>
+
+<p>For this custom Authentication I used <code>org.springframework.web.filter.OncePerRequestFilter</code>
+and and I expect to find a token into the <code>Authorization</code> header.</p>
+
+<p>Is it a bad idea to add an other filter to check only if the <code>Authorization</code> header is filled?
+Is already there some filters to have this?</p>
+
+<p>For my custom <code>Authorization</code>, I already implemented a check for <code>Authorization</code> header. In case it not filled I will throw an '<code>AuthenticationCredentialsNotFoundException</code>'.  I expected to receive for this a <code>400</code> or <code>401</code> status but I'm receive <code>500</code> and I see my exception trace. 
+Probably is this exception not automatically handled by Spring Security?</p>
+
+<p>One more question, for a bad token (not <code>Authorized</code>) I'm using <code>BadCredentialsException</code> but I'm receiving <code>403</code>. </p>
+
+<p>Is it possible to have a <code>401</code> or have I to implement a custom Exceptions handing?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-03-30 17:29:52) [OTHER] chaining of filters is not a bad idea at all. Spring does this internally like many times
+- (2020-03-30 17:52:33) [OTHER] YOur filter should be part of the spring security filter chain and not a regular filter. Also you might want to extend (I strongly suggest it) one of the base filter from Spring Security as that will give you more integration into Spring Se ...[TRUNCATED, removed 51 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

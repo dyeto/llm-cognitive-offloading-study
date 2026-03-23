@@ -1,0 +1,91 @@
+Thread metadata:
+- QuestionId: 69188850
+- Tags: <node.js><reactjs><mern>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+is there a way i can handle file upload in react
+
+<p>iam trying to submit these fields to node server from react i can submit rest of the input fields and select options but i cannot upload the photo  plus i can upload all fields (including the photo) to the server using POSTMAN</p>
+<pre><code> // fields to submit to node server
+    state = {
+        data: {
+          fullName: '',
+          email: '',
+          phoneNumber: '',
+          branchId: '',
+          jobId: '',
+          salary:...(truncated, removed 246 chars)</code></pre>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>I'm guessing that the <code>image</code> input is a <code>file</code> field?</p>
+<p>You are now storing the <code>input#value</code> of the file field but you're actually looking for the <code>input#files[0]</code> value. This contains the reference to the actual file and can be appended to the form.</p>
+<pre><code>handleChange = ({ currentTarget: input }) =&gt; {
+    //clone the errors
+    const errors = { ...this.state.errors }
+    //validate the input
+    const errorMessage = this.validateProperty(input)...(truncated, removed 245 chars)</code></pre>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2021-09-15 07:49:19)
+<p>This can be achieved in the following way:</p>
+<p>In Server use &quot;<strong><strong>multer</strong></strong>&quot; to handle uploaded file:
+<a href="https://expressjs.com/en/resources/middleware/multer.html" rel="nofollow noreferrer">https://expressjs.com/en/resources/middleware/multer.html</a></p>
+<p>Now create an endpoint to handle your file upload.</p>
+<p>For instance(<strong>server</strong> code):</p>
+<pre><code>// Import Multer
+const multer = require(&quot;multer&quot;);
+
+// Express
+let app = express();
+
+// upload destination
+const uploadLocation = multer({ dest: &quot;uploads/&quot; });
+
+// Endpoint
+app.pos...(truncated, removed 245 chars)</code></pre>
+<p>Now use this endpoint to send your from data.</p>
+<p>For instance (<strong>client</strong> side code in Javascript):</p>
+<pre><code> const data = await fetch(
+        `${process.env.REACT_APP_SERVER_URL}/upload`,
+        {
+          method: &quot;POST&quot;,
+          credentials: &quot;include&quot;,
+          headers: {},...(truncated, removed 244 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2021-09-15 07:41:29) [ASKER] target=question
+- (2021-09-15 07:59:05) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

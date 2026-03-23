@@ -1,0 +1,96 @@
+Thread metadata:
+- QuestionId: 65880791
+- Tags: <python><bash>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+print all prefixes of a string - translate from python to bash
+
+<p>I have a shell script that needs to take an <code>.so</code> and get all its prefixes, where a prefix is the part of the name, up until the <code>&quot;.so&quot;</code> part + the next part up until the <code>&quot;.&quot;</code>.</p>
+<p>Example: for <code>'example.so.1'</code> we'll have the following prefixes: <code>'example.so', 'example.so.1'</code></p>
+<p>I have a python(3) code that does it, and I want to get a bash equivalent.</p>
+<hr />
+<p>Bash wrapper for the Python source:</p>
+<pre><code>#!/bin/bash
+
+
+dst='/tmp'
+for src in 'example.so' 'example.so.1' 'example.so.1.2' 'example.so.1.2.3'; do
+python3 -c &quot;
+import os, sys, itertools as it, re;
+so_path = os.path.abspath(sys.argv[1]);
+d...(truncated, removed 240 chars)</code></pre>
+<hr />
+<p>This is my tryout in bash using awk (it's not complete and only prints the source. I keep tweaking it, but can't get it do exactly what I want):</p>
+<pre><code>#!/bin/bash
+
+dst='/tmp'
+delimiter='.'
+for src in 'example.so' 'example.so.1' 'example.so.1.2' 'example.so.1.2.3'; do
+    for nubmer_of_delimiters in `seq $(echo ${src} | grep ${delimiter} | wc -l)`; d...(truncated, removed 89 chars)</code></pre>
+<hr />
+<p>What would be the best way to achieve this? (I'm guessing <code>awk</code>, though I did try to use a bit og <code>cut, sed, etc.</code></p>
+<p><em>The bash code must run on clean ubuntu18 with no extra installs</em></p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2021-01-25 09:10:28) [OTHER] Do it in `awk`. It will like 1:1  with awk.
+- (2021-01-25 09:38:29) [OTHER] @ClsForCookies : Have a look at `basename`. For instance, `basename example.so.1` writes _example_ to stdout. If you need more flexibility, look at the bash man-page to the section titles _Parameter Expansion_, in particular the _Remove mat ...[TRUNCATED, removed 27 chars]
+- (2021-01-25 12:39:49) [OTHER] You're probably looking for something like [this](https://ideone.com/BrorMk), I tried to make it as hard to understand as your question.
+- (2021-01-25 14:54:12) [ASKER] @oguzismail much appreciated :) Can you point out what was problematic in my question, so I'll know how to fix?
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2021-01-25 14:55:18)
+<p>Looks like you should be able to just shave in a loop.<br />
+given <code>f=example.so.1.2.3</code>, try</p>
+<pre><code>$: while [[ &quot;$f&quot; =~ [.]so[.] ]]; do echo &quot;$f&quot;; f=${f%.*}; done; echo &quot;$f&quot;
+example.so.1.2.3
+example.so.1.2
+example.so.1
+example.so
+</code></pre>
+<p>If you want the smaller ones first, pass it through a sort.</p>
+<pre><code>$: { while [[ &quot;$f&quot; =~ [.]so[.] ]]
+&gt;    do echo &quot;$f&quot;
+&gt;       f=${f%.*}
+&gt;    done
+&gt;    echo &quot;$f&quot;
+&gt;  } | sort
+example.so
+example.so.1
+example.so.1.2
+example.s...(truncated, removed 8 chars)</code></pre>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

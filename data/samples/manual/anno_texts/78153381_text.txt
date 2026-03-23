@@ -1,0 +1,126 @@
+Thread metadata:
+- QuestionId: 78153381
+- Tags: <python><docker><bitnami><deepspeed><uv>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Using uv to install packages in the bitnami/deepspeed:0.14.0 Docker image fails with 'uv: command not found'
+
+<p>If I use the following <code>Dockerfile</code>:</p>
+<pre><code>FROM python:3.11-bullseye
+
+ENV APP_HOME /app
+WORKDIR $APP_HOME
+
+COPY requirements.txt /app
+
+RUN pip install uv &amp;&amp; uv pip install --system --no-cache -r requirements.txt
+</code></pre>
+<p>Then the packages in <code>requirements.txt</code> install just fine. But if I change the first line to</p>
+<pre><code>FROM bitnami/deepspeed:0.14.0
+</code></pre>
+<p>Then suddenly I get the error</p>
+<pre><code>#8 [4/4] RUN pip install uv &amp;&amp; uv pip install --system --no-cache -r requirements.txt
+#8 0.629 Defaulting to user installation because normal site-packages is not writeable
+#8 0.807 Collecting...(truncated, removed 246 chars)</code></pre>
+<p><strong>Edit:</strong></p>
+<p>I can get it to work if I install the python packages as root:</p>
+<pre><code>FROM bitnami/deepspeed:0.14.0
+
+USER root
+
+ENV APP_HOME /app
+WORKDIR $APP_HOME
+
+COPY requirements.txt /app
+
+RUN pip install uv &amp;&amp; uv pip install --python $(which python) --no-cache -r requireme...(truncated, removed 8 chars)</code></pre>
+<p>But is there a way to use <a href="https://github.com/astral-sh/uv" rel="nofollow noreferrer"><code>uv</code></a>  to install python packages in the <a href="https://github.com/bitnami/containers/tree/main/bitnami/deepspeed" rel="nofollow noreferrer"><code>bitnami/deepspeed:0.14.0</code></a> Docker image as the <code>deepspeed</code> user?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-03-30 16:25:35)
+<h3>Installing <code>uv</code> globally without <code>pip</code></h3>
+<p>This is how you can install <code>uv</code> directly (without pip) into a Docker container:</p>
+<pre><code>FROM bitnami/deepspeed:0.14.0
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Copy your folder's files into the container.
+COPY . /app
+
+# go into the container
+WORKDIR /app
+
+#...(truncated, removed 243 chars)</code></pre>
+<p>build by</p>
+<pre><code>docker build -t fastapi-app .
+docker run --platform linux/amd64 -it fastapi-app # I am on a arm64 macos
+</code></pre>
+<pre><code> 16:28:00.95 INFO  ==&gt; 
+ 16:28:00.96 INFO  ==&gt; Welcome to the Bitnami deepspeed container
+ 16:28:00.98 INFO  ==&gt; Subscribe to project updates by watching https://github.com/bitnami/containers...(truncated, removed 245 chars)</code></pre>
+<pre><code>$ which uv
+/usr/bin/uv
+$ ls -hals /usr/bin/uv
+31M -rwxr-xr-x 1 0 deepspeed 31M Mar 26 00:57 /usr/bin/uv
+</code></pre>
+<p>So you are running uv as <code>deepspeed</code>.</p>
+<h3>Installing <code>uv</code> with <code>pip</code></h3>
+<p>This Dockerfile in which you use <code>pip</code> to install <code>uv</code> first, works, too.
+Here - as others pointed out, too - you have to make <code>uv</code> visible by
+adding <code>~/.local/bin</code> to your <code>PATH</code> variable.</p>
+<p>Another issue is that the user <code>deepspeed</code> runs into permission problems
+when installing the pip packages. Like in the solution given without <code>pip</code>, to ...[TRUNCATED, removed 2104 chars]
+[Other Answer 1 Comments]
+(none)
+
+[Other Answer 2] (score=0, created_at=2024-03-13 11:29:22)
+<p>The installed <code>uv</code> binary is not on PATH, and presumably since it's not a regular Python wrapper script, <code>pip</code> doesn't print out the helpful warning about that.</p>
+<p>Refer to the <code>.local</code>-installed <code>uv</code> manually:</p>
+<pre><code>RUN pip install uv &amp;&amp; ~/.local/bin/uv pip install --system --no-cache -r requirements.txt
+</code></pre>
+<p>Note that <code>--system</code> will likely fail since that image is clearly not running these commands as <code>root</code>.</p>
+<p>(Personally, I would probably not use a <code>bitnami/deepspeed</code> image.)</p>
+
+[Other Answer 2 Comments]
+  - (2024-03-13 11:46:10) [ASKER] That is running into some permission errors: `failed to create directory /opt/bitnami/python/lib/python3.10/site-packages/click` .  And I need to use the `bitname/deepspeed` image because the [`deepspeed/deeepspeed` image](https://hub.docke ...[TRUNCATED, removed 68 chars]
+  - (2024-03-13 13:13:10) [ASKER] I got it to work when installing as `root`, see my edit. but I would like to install the packages as the `deepspeed` user.
+  - (2024-03-13 14:17:03) [OTHER] As my answer says, `--system` will likely fail. You can create a virtualenv with `uv venv` and install packages in the virtualenv; as far as I know, `uv` doesn't support user-local installs (`pip`'s `--local`).
+  - (2024-03-13 14:17:47) [OTHER] Why do you need a specific Deepspeed image in the first place, though, is my question – why can't you just [`uv pip install deepspeed`](https://pypi.org/project/deepspeed/)?
+
+[EDIT EVENTS] (limited)
+- (2024-03-13 12:50:46) [OTHER] target=question
+- (2025-03-30 16:31:06) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

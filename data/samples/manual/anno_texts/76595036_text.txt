@@ -1,0 +1,77 @@
+Thread metadata:
+- QuestionId: 76595036
+- Tags: <node.js><socket.io><web-mediarecorder>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Streaming a MediaRecorder Blob via Socket.io
+
+<p>On a browser, we have created a <code>MediaRecorder</code> instance and are using it to record audio. When we stop recording we're then trying to upload the data (which is a Blob at this point) to a NodeJS service that then writes the data to a file.</p>
+<p>The upload works, but the file written to the server is not a valid audio file.</p>
+<p>We're writing the file up a Socket.IO socket like this:</p>
+<pre><code>  recorder.ondataavailable = async (chunk) =&gt; {
+    console.log(`Mime type: ${recorder.mimeType}`);
+    console.log(`blowing chunks`);
+    chunks.value.push(chunk.data);
+
+    const result = await s...(truncated, removed 70 chars)</code></pre>
+<p>and on the server receiving it like so:</p>
+<pre><code>  socket.on('data', async (data: Buffer, ack) =&gt; {
+    try {
+      writeFileSync('data/testfile.ogg', data);
+      ack('saved');
+    } catch (err) {
+      console.log(err);
+      // throw (err);...(truncated, removed 10 chars)</code></pre>
+<p>(We've also tried <code>appendFile</code> but the client's 'ondataavailable` only gets fired when we stop the recording at the moment so it makes no odds to use append or write, write saves us from deleting the file manually all the time.)</p>
+<p>The media type of the audio is <code>audio/ogg</code>, according to MediaRecorder.mimeType.</p>
+<p>The size of the data client &amp; server side are the same so it doesn't look like it's missing some of the data when it's saving.</p>
+<p>What is the correct way, with NodeJS, to save binary data that should be an encoded ogg audio file?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2024-03-24 16:03:03)
+<p>I know my answer is late, but according to <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/send" rel="nofollow noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/send</a>:</p>
+<blockquote>
+<p>Specifying a Blob enqueues the blob's raw data to be transmitted in a
+binary frame (the Blob.type is ignored). The value of bufferedAmount
+is increased by the byte size of that raw data.</p>
+</blockquote>
+<p>You will therefore have to add the mime type back to the raw data. Here is the accepted answer to do this: <a href="https://stackoverflow.com/a/50875615/1079320">https://stackoverflow.com/a/50875615/1079320</a></p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

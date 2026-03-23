@@ -1,0 +1,80 @@
+Thread metadata:
+- QuestionId: 79784503
+- Tags: <javascript><reactjs>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 5
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+React image drag function not working - function not detecting the mousedown on image
+
+<p>I am trying to build an image zoom / drag application but it is not working. I have a 'mousedown' event handler attached to the image I want to drag but it is not being detected. The mousedown is detected when I attached the document to the event handler but not the image, I'm struggling to understand why.</p>
+<blockquote>
+<pre><code>  document?.removeEventListener(&quot;mousedown&quot;, handleMouseDown);
+</code></pre>
+</blockquote>
+<p>If anyone has any suggestions I would be interested to hear them...
+Thank you.</p>
+<pre><code>import React from &quot;react&quot;;
+import ReactDOM from &quot;react-dom/client&quot;;
+import &quot;./index.css&quot;;
+import { useState, useEffect } from &quot;react&quot;;
+import { useRef } from &q...(truncated, removed 240 chars)</code></pre>
+<p><strong><strong>EDIT</strong></strong>*
+I just want to update the issue (7 days later).... I never found out what was causing React not to detect the mousedown event listener but discovered that Create React App has a huge amount of dependencies and vulnerabilites. I have changed to Vite and the exact code is working (not perfectly) but well enough and 0 vulnerabilties. I'm going to stay away from CRA from now on (I only used it because I understood it is suitable for small projects, and Vite better for bigger ones, but now will avoid completely as much more hassle than it's worth!).</p>
+<p>Thank you to all who helped especially Drew Reese. If not for your insights with codesandbox I would still be at a loss. Thank you.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2025-10-07 14:29:37) [OTHER] Please [edit] your question to ***specifically and clearly define the problem*** that you are trying to solve. Keep in mind that "it's not working" is not a helpful problem statement, be more specific. Additional details — including all rel ...[TRUNCATED, removed 178 chars]
+- (2025-10-07 15:06:45) [ASKER] Ok. I am not receiving any error messages. In order to debug I have included a console.log('hi') so I know that React has registered the mousedown click event but nothing displays in the console when I mouse-down. When I change the code to  ...[TRUNCATED, removed 206 chars]
+- (2025-10-07 15:43:19) [OTHER] I copy/pasted your code into a running sandbox and added a log in the `handleMouseDown` handler and I see the callback called when mousing down on the image. As far as I can tell your stated problem of "mousedown is not detected" is not rep ...[TRUNCATED, removed 108 chars]
+- (2025-10-07 16:14:18) [ASKER] Ok thanks for checking. I will explain a  bit more: image.addEventListener("mousedown", handleMouseDown) should display 'hi' in the console so there is something in the code that is causing this to not happen. When the event listener is add ...[TRUNCATED, removed 282 chars]
+- (2025-10-07 16:53:00) [OTHER] I'm saying that I could see "hi" logged out to the console when clicking the image. I also added a console log to `handleMouseDown` and see ***that log*** also when clicking the image. In other words, clicking the image is calling the expec ...[TRUNCATED, removed 292 chars]
+- (2025-10-07 17:57:31) [ASKER] Wow this is not at all what I am getting. This is a Create React App v5, the html and the JS is all in one page. My browser is Firefox 143.0.4. My pc is hp14s. When I do a console.log in the mousedown function nothing displays at all but wh ...[TRUNCATED, removed 239 chars]
+
+[ACCEPTED ANSWER]
+(no accepted answer in provided data)
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=1, created_at=2025-10-07 13:11:24)
+<p>I think the issue is in your useEffect as you have some typo mistakes and some define error<br />
+So the correct code will be as below</p>
+<pre><code>useEffect(() =&gt; {
+  const image = imageRef.current;
+  let isDragging = false;
+  let prevPosition = { x: 0, y: 0 };
+
+  const handleMouseDown = (e) =&gt; {
+    isDragging = true;
+    prevPosition = {...(truncated, removed 243 chars)</code></pre>
+<p>Try replacing this useEffect with your current one.</p>
+
+[Other Answer 1 Comments]
+  - (2025-10-07 14:56:29) [ASKER] Yes I did have a few typos, thank you for amending but still doesn't work. React still not detecting the mousedown.
+
+[EDIT EVENTS] (limited)
+- (2025-10-07 13:00:11) [ASKER] target=question
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

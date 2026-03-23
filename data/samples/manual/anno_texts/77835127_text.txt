@@ -1,0 +1,71 @@
+Thread metadata:
+- QuestionId: 77835127
+- Tags: <python><python-typing><pyright>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 0
+- asker_commented_within_24h: False
+- asker_commented_within_7d: False
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Pyright exhaustive check on literal only works for parameter, not properties
+
+<p>This works:</p>
+<pre class="lang-py prettyprint-override"><code>def test(it: Literal['a', 'b']) -&gt; str:
+    if it == 'a':
+        return 'a'
+    elif it == 'b':
+        return 'b'
+    # No error, exhaustive
+</code></pre>
+<p>But this doesn't:</p>
+<pre class="lang-py prettyprint-override"><code>@dataclass
+class Foo:
+    foo:  Literal['a', 'b']
+
+def test(it: Foo) -&gt; str:
+    foo = it.foo
+    if foo == 'a':
+        return 'a'
+    elif foo == 'b': # Correctly infers that foo is Literal['b']...(truncated, removed 67 chars)</code></pre>
+<p>Why?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2024-01-17 19:52:12) [OTHER] `pyright` bug? Seems to work in `mypy`; no error reported on this code, but does report a missing `return` statement if the type is changed to `Literal['a', 'b', 'c']`.
+- (2024-01-17 19:53:46) [OTHER] (`mypy` also correctly infers the type of `foo` as demonstrated by using `reveal_type`; can you use that with `pyright`?)
+
+[ACCEPTED ANSWER]
+<p>It's apparent that this is a PyRight bug that it can't infer the type of <code>foo</code> from <code>foo = it.foo</code>.</p>
+<p>For now, you would have to explicitly type hint <code>foo</code> with:</p>
+<pre><code>foo: Literal['a', 'b'] = it.foo
+</code></pre>
+<p>Demo <a href="https://pyright-play.net/?code=GYJw9gtgBALgngBwJYDsDmUkQWEMoAySMApiAIYA2AsAFCiRQAm5M5AxpeQM7cneZsufCzace3OnQACojl151xvKADEwYAFx0ouqMA2bdRUhUoBtAOTlLAGiiWARpYC6U2kxLBY-GAApiI3UwAEooAFoAPihuGBBtWj19Q0JiMiorG3snVygAXkwYADoDMB09JG9S-ILrSwSkpJASGABXEBQHG3LdEkpK5LAah2cGxt1mto6RyyA" rel="nofollow noreferrer">here</a></p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2024-01-18 09:07:40) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

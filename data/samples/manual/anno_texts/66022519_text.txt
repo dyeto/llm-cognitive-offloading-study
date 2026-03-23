@@ -1,0 +1,59 @@
+Thread metadata:
+- QuestionId: 66022519
+- Tags: <c++><arduino><esp32><micropython><e-ink>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: False
+- asker_commented_within_7d: True
+- asker_edits_count: 0
+- asker_edit_within_24h: False
+- asker_edit_within_7d: False
+
+
+[QUESTION]
+Is it possible to pass data between MicroPython and C++ in ESP32?
+
+<p>We are working on a prototype using the ESP32-DevKitC-VE and e-paper.
+The e-paper manufacturer provided C++ sample programs for Arduino and we were able to get the ESP32-DevKitC-VE and e-paper to work as expected.</p>
+<p>We want to generate the data to be displayed on the e-paper in MicroPython.
+Is it possible to somehow pass it to the C++ programs for Arduino to display on the e-paper?
+If so, how can I do that?</p>
+<p>Can the MicroPython and Arduino C++ programs coexist, or can only one exist?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+(none)
+
+[ACCEPTED ANSWER]
+<p>Just to be clear: C++ programs don't &quot;exist&quot; on the ESP32. Only the compiled code is running on the microcontroller. MicroPython, however, is an interpreted language and does &quot;exist&quot; in source on the controller.</p>
+<p>To answer your question: Yes, it is possible to call specialized libraries (C++ source code) from MicroPython, but you have to compile your own library &quot;into&quot; MicoPython. There is a good description on how to do this (with example) in MicroPython documentation pages: <a href="https://docs.micropython.org/en/latest/develop/cmodules.html" rel="nofollow noreferrer">MicroPython external C modules</a></p>
+<p>I would suggest that you create your ePaper library in C++, integrate it with MicroPython source code and build a specialized version of MicroPython to be flashed to the ESP32</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+- (2021-02-04 23:36:18) [ASKER] Of course we understand the difference between compiled code and an interpreted language.
+
+What we wanted to know was exactly this procedure.
+Let us try this right away.
+Thank you very much.
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+(none)
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

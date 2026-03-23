@@ -1,0 +1,82 @@
+Thread metadata:
+- QuestionId: 64444648
+- Tags: <php><precision><floating-accuracy><epsilon>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 2
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+Best way to calculate machine epsilon in PHP?
+
+<p>What is best / most correct way of <strong>directly calculating</strong> machine epsilon (floating point rounding error) in PHP, not using built-in constant <code>PHP_FLOAT_EPSILON</code> ? Currently, I've managed to research two ways, &quot;standard&quot; and asymptotically approaching epsilon :</p>
+<pre><code>    // Standard way
+    $x=1.0;
+    $dx=2.0; 
+    while (($x/=$dx)+1.0!=1.0); 
+    echo &quot;EPSILON : $x&quot;.&quot;, DEFINED/CALC : &quot;.round(PHP_FLOAT_EPSILON/$x).&quot;x\n&quot;;
+
+    // Asym...(truncated, removed 243 chars)</code></pre>
+<p>The problem is, that they gives answers with different errors :</p>
+<p><code>EPSILON : 1.1102230246252E-16, DEFINED/CALC : 2x</code><br>
+<code>EPSILON : 5.6311222663283E-17, DEFINED/CALC : 4x</code></p>
+<p>So standard gives ε = 1/2ε<sub>0</sub> and other algo gives ε = 1/4ε<sub>0</sub>. I'm not sure how epsilon should be calculated right.</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2020-10-20 12:05:17) [OTHER] It may be better to ask this on anothe stack site, maybe https://math.stackexchange.com/
+- (2020-10-20 12:07:53) [ASKER] Maybe, or maybe not. It may depend also on language implementation of floating point format. In any case, it's not just math floating point format implementation is computer stuff.
+- (2020-10-20 15:33:24) [OTHER] @RiggsFolly: No, the issues involved here are computing issues. In particular, rounding causes `($x/=$dx)+1.0` not to equal `1.0` even when `($x/=$dx)` is less than the “machine epsilon” (but above half it). This is a computing issue, not a ...[TRUNCATED, removed 25 chars]
+- (2020-10-20 15:37:25) [OTHER] If you have seen a definition of the “machine epsilon” as the smallest value x for which `1+x` is not equal to `1`, that is incorrect. The correct definition of “machine epsilon” is that it is the difference between 1 and the next represent ...[TRUNCATED, removed 324 chars]
+- (2020-10-20 15:40:01) [OTHER] So, that is why the first definition is wrong. A second is that your code shows the value of `$x` **after** the loop terminates, meaning it shows the first value of `$x` for which the two expressions were equal instead of showing the last v ...[TRUNCATED, removed 56 chars]
+- (2020-10-20 17:57:13) [ASKER] @EricPostpischil Thanks, showing one value after $x, was main cause of fault. When I print previous value which was !=1, those both cases reports `1ε` and `2ε`. It's ok for me, at least first case corresponds to an epsilon definition in PHP ...[TRUNCATED, removed 204 chars]
+
+[ACCEPTED ANSWER]
+<p>Thanks to @EricPostpischil, main cause of error was printing first value of x for which <code>x+1=1</code> and instead of that I should be printing last value of x for which <code>x+1≠1</code>. Fixed code :</p>
+<pre><code>// Standard way
+$x=1.0;
+$dx=2.0; 
+while (true) {
+  $px = $x;
+  $x/=$dx;
+  if ($x+1.0==1.0) 
+    break;
+} 
+printf (&quot;ε = $x ≈ %.1f ε₀ \n&quot;, $px/PHP_FLOAT_EPSILON);
+
+// Asymptotically approachin...(truncated, removed 176 chars)</code></pre>
+<p>Reports =&gt;</p>
+<blockquote>
+<p>ε = 1.1102230246252E-16 ≈ 1.0 ε₀<br>
+ε = 5.6311222663283E-17 ≈ 0.5 ε₀</p>
+</blockquote>
+<p>It's good enough now, because first -standard case- reports epsilon to be the same as in PHP documentation.As about second algo, it maybe due to rounding issues and can be interpreted somewhat differently. I.e. if ±ε gets you to the next <strong>representable</strong> float number, then representation error is half epsilon, because any change greater than |0.5 ε₀| will be rounded to next representable number. It's similar like physicists counts for measurement errors. Say that you have a ruler with smallest measurement unit of 1 mm. Then adding ±0.5 mm to the current reading and rounding will get you to the next representable reading on the ruler. Thus some says that real measurement error is 0.5 mm, and some that it's 1 mm, depends on definition. Same here.</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+(none)
+
+[EDIT EVENTS] (limited)
+- (2020-10-21 08:09:38) [ASKER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}

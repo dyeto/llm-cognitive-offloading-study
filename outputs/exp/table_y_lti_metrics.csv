@@ -1,0 +1,3 @@
+Metric,Pre-LLM Mean,Post-LLM Mean,Difference (Post − Pre),Test,p-value
+LTI,3.1319,3.2968,0.1649,Mann–Whitney U,0.0001
+LTIv2,1.932,1.9978,0.0658,Mann–Whitney U,0.0010

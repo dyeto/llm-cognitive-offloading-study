@@ -1,0 +1,107 @@
+Thread metadata:
+- QuestionId: 58532854
+- Tags: <java><android><google-maps>
+
+
+[ASKER INTERACTION SIGNALS]
+- asker_comments_count: 1
+- asker_commented_within_24h: True
+- asker_commented_within_7d: True
+- asker_edits_count: 1
+- asker_edit_within_24h: True
+- asker_edit_within_7d: True
+
+
+[QUESTION]
+GeoAPIContext Crashes
+
+<p>I am new to android programming. I am creating a project that needs to calculate the route between two geo points. I have both points and my google map correctly but when I call GeoApiContext my program crashes. This is the error:</p>
+
+<pre><code>D/DockFinderActivity: calculateDirections: calculating directions.
+D/AndroidRuntime: Shutting down VM
+E/AndroidRuntime: FATAL EXCEPTION: main
+Process: com.anchor.demo, PID: 21685
+java.lang.BootstrapMe...(truncated, removed 246 chars)</code></pre>
+
+<p>I am calling geoApiContext like this:</p>
+
+<pre><code>if(mGeoApiContext == null){
+        mGeoApiContext = new GeoApiContext.Builder()
+                .apiKey(getString(R.string.google_map_api_key))
+                .build();
+    }
+</code></pre>
+
+<p>mGeoApiContext is a global:</p>
+
+<pre><code>private GeoApiContext mGeoApiContext = null;
+</code></pre>
+
+<p>Inside my gradle:</p>
+
+<pre><code>// Google Maps Services (needed for directions)
+implementation 'com.google.maps:google-maps-services:0.10.1'
+implementation 'org.slf4j:slf4j-simple:1.7.25'
+</code></pre>
+
+<p>My manifest has these permissions:</p>
+
+<pre><code>&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt;
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-permission android:name="android.permis...(truncated, removed 245 chars)</code></pre>
+
+<p>Am I missing a permission? Am I calling GeoApiContext wrong or could it be an issue with my API key?</p>
+
+
+[QUESTION COMMENTS] (showing up to 6)
+- (2019-10-24 04:11:03) [OTHER] Can you post the entire stack trace?
+- (2019-10-24 13:12:12) [ASKER] @Dinesh I just edited the question, if that's not what you meant by full stack trace please explain more.
+- (2019-10-30 09:27:41) [OTHER] What API key are you using to geocode? Is it the same one you use to load your Android map, and if so, is it Android restricted? Note that you need to use different API keys as you're using the Geocoding web service. See https://stackoverfl ...[TRUNCATED, removed 96 chars]
+
+[ACCEPTED ANSWER]
+<p>I ran into the same error when I tested your code so after a lot of research I found <a href="https://github.com/square/okhttp/issues/4597" rel="nofollow noreferrer">this issue</a>. You need to set both source compatibility and target compatibility to 1.8 (Java 8).</p>
+
+<p>build.gradle</p>
+
+<pre><code>android {
+    compileOptions {
+        targetCompatibility = 1.8
+        sourceCompatibility = 1.8
+    }
+}
+</code></pre>
+
+<p>Or if you use Android Studio, go to <code>File &gt; Project Structure &gt; Modules &gt; Properties tab</code>.</p>
+
+<p>After making the above change I was able to use <code>GeoApiContext</code> in my Android app without problem so I hope this helps you too!</p>
+
+
+[ACCEPTED ANSWER COMMENTS] (up to 6)
+(none)
+
+[OTHER ANSWERS] (up to 2)
+[Other Answer 1] (score=0, created_at=2020-04-02 03:16:27)
+<p>I dont know if its any help but just talked to the guys from google and they said that <code>GeoApiContext</code> is not ment to be used directly on android phones since if you try to restrict the key and limit it to your app it will not work and you will not get authorization, and without  restriction you run into risk of potential abuse of your key, so the api is ment to be used mainly by web services</p>
+
+<p>anyway it may change in future so mark the date of my post</p>
+
+[Other Answer 1 Comments]
+(none)
+
+[EDIT EVENTS] (limited)
+- (2019-10-24 13:11:11) [ASKER] target=question
+- (2019-10-30 19:13:52) [OTHER] target=answer
+- (2020-04-02 14:40:40) [OTHER] target=answer
+
+------------------------------------
+Result:
+{
+  "TA": {"value": 0, "evidence": "" },
+  "PL": {"value": 0, "evidence": "" },
+  "EN": {"value": 0, "evidence": "" },
+  "MO": {"value": 0, "evidence": "" },
+  "EV": {"value": 0, "evidence": "" },
+  "SC": {"value": 0, "evidence": "" },
+  "HR": {"value": 0, "evidence": "" },
+  "RF": {"value": 0, "evidence": "" }
+}
